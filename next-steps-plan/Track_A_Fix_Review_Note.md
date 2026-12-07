@@ -1,6 +1,6 @@
 # Track A fix: what changed and how to run it
 
-Code: built on top of `codex/scientific-consolidation-20261122` but not pushed yet (saved locally as `Track_A_v2_code.patch`). Reviewer: Vaishak, since this code is in his area (parser, planner, pipeline).
+Code: built on top of `codex/scientific-consolidation-20261122` and included as `next-steps-plan/Track_A_v2_code.patch`; not yet applied. Apply it with `git apply next-steps-plan/Track_A_v2_code.patch`. Reviewer: Vaishak, since this code is in his area (parser, planner, pipeline).
 
 ## What changed (defaults keep the original behaviour)
 

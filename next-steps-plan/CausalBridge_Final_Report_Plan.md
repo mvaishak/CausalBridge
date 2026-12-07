@@ -1,56 +1,48 @@
-# CausalBridge: Final Report Plan (DSC 261)
-
-*Written Sun Dec 6, 2026. Assumes the report is due Wed Dec 9. Check the exact time on Canvas today.*
-*Sources: repo branch `codex/scientific-consolidation-20261122`, the saved Track A traces, the final deck and script, the submitted midterm (Drive), the "Fill me up" roles doc, both ChatGPT/Codex chats, and the course page.*
-
----
-
-# PART 1: ONE-PAGE PLAN
+# CausalBridge Final Report — Part 1: One-Page Plan
 
 ## Where we stand
-- **Course requirements for the final:** a reproducible implementation plus a report of **at most 4 pages, not counting references**. The report is worth 35%. It needs a "defensible conclusion with explicit boundaries" and full provenance: prompts, seeds, configs, and raw outputs.
-- **Professor's feedback still open:** (1) the scope is too narrow, and given a DAG it is reasonable for an LLM to say X→Y; (2) use less jargon and more examples. We broadened the scope with Tübingen at the midterm. The final must also add **a dataset the model has not seen and a stronger model**, both of which the midterm promised in §5.2.
-- **TA's question:** "Is Track A just bad prompting?" **The saved traces say: largely yes. We have to measure this and report it honestly.**
+- **Final deliverable:** reproducible code + a report of **at most 4 pages** (excluding references), worth 35%. It needs a defensible conclusion with explicit boundaries and full provenance (prompts, seeds, configs, raw outputs).
+- **Professor's open feedback:** the scope is narrow (given a DAG, saying X→Y is reasonable) and the writing needs less jargon and more examples. The midterm promised **a dataset the model has not seen and a stronger model**.
+- **TA's question:** "Is Track A just bad prompting?" **The saved traces say: largely yes.** We must measure this and report it honestly.
 
-## What the Track A traces actually show (checked against `traces.jsonl.gz`)
-| Finding | Number | What it means |
+## What the Track A traces show
+| Finding | Number | Why |
 |---|---|---|
-| The causal tool **actually ran** | **2 of 50** questions | We barely tested tool-assisted reasoning at all. |
-| The model chose "abstain" **at the planning step, before any tool call** | **23 of 29** answerable questions | `pipeline.py` exits before execution whenever `plan.response_action=="abstain"`. The plan prompt also says "use null for proposed_answer until the tool has run", which the model treats as a reason to abstain. |
-| `compute_effect`, the tool needed for 37 of 50 questions, was requested | **0 of 50** | The planning prompt never tells the model which question type maps to which tool. That mapping exists only in code (`CANONICAL_OPERATION` in `tool_planner.py`). |
-| "Does X increase Y?" was parsed as `effect_direction` | **3 of 37** | The parse prompt never defines the 5 question types and gives no examples. |
-| Path questions parsed and planned correctly but then abstained anyway | **5 of 6** | Pure protocol loss. |
+| The causal tool **actually ran** | **2 / 50** | We barely tested tool-assisted reasoning. |
+| Model abstained **at planning, before any tool** | **23 / 29** answerable | `pipeline.py` stops on a plan-stage abstain; the prompt's "null until the tool has run" reads as a cue to abstain. |
+| `compute_effect` (needed for 37/50) was chosen | **0 / 50** | The prompt never shows the question-type → tool mapping; it exists only in code. |
+| "Does X increase Y?" parsed as `effect_direction` | **3 / 37** | Question types are never defined; no examples. |
+| Path questions parsed and planned right, then abstained | **5 / 6** | Pure protocol loss. |
 
-**Bottom line:** Track A's 1/29 result is mostly a **prompt and interface design** failure, not evidence about causal reasoning. Our current claim, "the LLM picked the wrong calculation", is true but incomplete. A strict professor will ask "why?", and we now have the answer.
+**Bottom line:** the 1/29 result is mostly a **prompt and interface design** failure, not evidence about causal reasoning.
 
-## The five things we must do (priority order)
-1. **Track A "is it prompting?" ablation on a fresh test set** (P0). Write a fixed prompt v2: define the question types with examples, include the type→tool mapping, and move abstention to *after* the tool runs. Run a ladder of single changes on **new graph groups with paraphrased questions** (G001–G010 becomes the dev set). Prompt v2 was designed after looking at the old results, so we must not evaluate it on them.
-2. **Stronger model** (P0). Use `qwen3:32b` (same family, so the comparison isolates model size), with thinking on and off. A different-family model is optional (P2).
-3. **New real-world dataset with intervention-backed labels** (P0). Use **Sachs et al. 2005 protein signalling**: 853 observational rows, 11 proteins, and a consensus network whose edges were validated by experimental interventions. This fixes two gaps at once: it is fresh data, and its labels come from experiments, which Tübingen's do not. Run the **unchanged** E1–E4 pipeline and the frozen ANM on it.
-4. **Freeze a one-page protocol before running anything** (P0, tonight). Fix the hypotheses, conditions, metrics, and success thresholds, and commit them with a timestamp. This answers the repo's own warning about tuning on the test set.
-5. **Rewrite the report into 4 plain-language pages** (P0). Reuse the midterm LaTeX (acmart). Add one running example per track, answer the TA's question in its own subsection, and state the trust claim and its boundary explicitly.
+## The five must-dos (priority order)
+1. **Track A "is it prompting?" test on fresh questions.** Prompt v2 (types defined with examples, type → tool table, abstain only *after* the tool runs), then change one thing at a time on **new graphs with reworded questions**. G001–G010 become practice data only.
+2. **Stronger model:** `qwen3:32b`, thinking on and off (same family, so only size changes).
+3. **New real dataset:** **Sachs et al. 2005** protein signalling (853 rows, 11 proteins, edges backed by lab interventions). Run the unchanged E1–E4 pipeline and frozen ANM.
+4. **Freeze a one-page test plan before any run:** hypotheses, settings, metrics, success thresholds.
+5. **Rewrite the report in 4 plain-language pages** from the midterm LaTeX: one running example per track, a subsection answering the TA, and an explicit trust claim with its limits.
 
-P1 (if time): a pre-registered "ANM + assumption warning" condition on Sachs (with thinking on it cut wrong answers 11→4 in the cue study); pass `package_digest` through code, not the model (fixes D1016); a declared citation tolerance (fixes D1018).
-P2: a different-family model (e.g., `gpt-oss:20b` via Ollama); extra baselines such as RECI or IGCI.
+*If time:* ANM + assumption-warning condition on Sachs; pass `package_digest` through code (D1016); citation tolerance (D1018); a second model family.
 
 ## Who does what (same owners as before)
 | Person | Previous role | Final-report job |
 |---|---|---|
-| **Vaishak** | LLM parser/planner/verifier, pipeline, live studies, cue study | Prompt v2 + post-tool abstention + optional deterministic planner; run **all** live jobs (8B and 32B); Track A ablation runs |
-| **Arunima** | DAGs, witnesses, Track A benchmark (Track A presenter) | Fresh Track A holdout + paraphrases + named-variable examples; Track A analysis; **lead editor** of the report |
-| **Anish** | Interventions engine, ANM, diagnostics (presenter) | Frozen ANM on Sachs pairs; assumption (noise-spread) check; diagnostics section |
-| **Faizah** | Data roster and evaluation (Track B presenter) | Sachs roster + labels + eligibility; scoring for all new runs; Track B results section |
-| **Kris** | Evidence packages, runner, checking (intro presenter) | E1–E4 packages for Sachs; Track B runner for both models; P1 binding/citation fixes; intro, related work, reproducibility README |
+| **Vaishak** | Parser, planner, verifier, live runs | Prompt v2 + abstain-after-check; runs **all** live jobs (8B, 32B) |
+| **Arunima** | DAGs, witnesses, Track A benchmark | New Track A test questions; Track A analysis; **lead editor** |
+| **Anish** | Interventions, ANM, diagnostics | Frozen ANM on Sachs; noise check; diagnostics section |
+| **Faizah** | Data roster, evaluation | Sachs pairs + labels; scoring; Track B section |
+| **Kris** | Packages, runner, checking | Sachs E1–E4 packages and runs; intro; rerun README; merge + tag |
 
-## Timeline (hard deadlines)
+## Timeline
 | When | Milestone |
 |---|---|
-| **Sun Dec 6, 11 pm** | Protocol frozen and committed. Holdout generated, oracle hashed. Sachs roster frozen. GPU/model availability confirmed. |
-| **Mon Dec 7, 11 pm** | All P0 runs complete, raw outputs saved. Prompt v2 merged. |
-| **Tue Dec 8, 6 pm** | **Results freeze**: no new runs after this. Tables and figures final. Full draft by 11 pm. |
-| **Wed Dec 9** | Cut to 4 pages, jargon pass, `verify-final.sh` passes on a clean clone, merge to `main`, tag `v1.0-final`, submit. |
+| **Sun Dec 6, 11 pm** | Test plan frozen; new questions generated; Sachs pairs frozen; GPU confirmed |
+| **Mon Dec 7, 11 pm** | All must-do runs done, raw outputs saved; prompt v2 merged |
+| **Tue Dec 8, 6 pm** | **Results freeze** (no new runs); full draft by 11 pm |
+| **Wed Dec 9** | Cut to 4 pages, jargon pass, clean-clone check, merge to `main`, tag `v1.0-final`, submit |
 
----
+<div style="page-break-before: always"></div>
 
 # PART 2: DETAILED PLAN
 
@@ -107,7 +99,7 @@ These are the questions the professor or TA will ask, and where each one gets an
 - `src/causalbridge/cli.py`: add flags `--prompt-version`, `--abstain-stage`, `--tool-selection canonical`, `--gold-queries` (oracle query, which already exists via `run(query=...)` as `public_query_spec`).
 - **New configs:** `configs/track-a-v2-{8b,8b-think,32b,32b-think}.json`.
 - **New scripts:** `scripts/run_track_a_ladder.sh` (runs R0–R5, O1, O2) and `scripts/analyze_track_a_ablation.py` (still to write).
-- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built but not pushed yet (saved locally as `Track_A_v2_code.patch`). The answer-form check in `contracts.py` is not done yet.
+- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built and included as `next-steps-plan/Track_A_v2_code.patch` (not yet applied to the code). The answer-form check in `contracts.py` is not done yet.
 
 ### 2c. Ablation ladder on the holdout. Runs: **Vaishak**. Analysis: **Arunima**
 Each rung changes one thing, so each difference has a clear cause.

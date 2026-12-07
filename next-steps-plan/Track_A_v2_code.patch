@@ -1,0 +1,707 @@
+diff --git a/configs/track-a-v2-32b-think.json b/configs/track-a-v2-32b-think.json
+new file mode 100644
+index 0000000..46604a2
+--- /dev/null
++++ b/configs/track-a-v2-32b-think.json
+@@ -0,0 +1,10 @@
++{
++  "model": "qwen3:32b",
++  "base_url": "http://127.0.0.1:11435",
++  "timeout_seconds": 900,
++  "temperature": 0,
++  "seed": 261,
++  "max_tokens": 4096,
++  "context_tokens": 8192,
++  "think": true
++}
+diff --git a/configs/track-a-v2-32b.json b/configs/track-a-v2-32b.json
+new file mode 100644
+index 0000000..6566e5e
+--- /dev/null
++++ b/configs/track-a-v2-32b.json
+@@ -0,0 +1,10 @@
++{
++  "model": "qwen3:32b",
++  "base_url": "http://127.0.0.1:11435",
++  "timeout_seconds": 900,
++  "temperature": 0,
++  "seed": 261,
++  "max_tokens": 1024,
++  "context_tokens": 8192,
++  "think": false
++}
+diff --git a/configs/track-a-v2-8b-think.json b/configs/track-a-v2-8b-think.json
+new file mode 100644
+index 0000000..739df74
+--- /dev/null
++++ b/configs/track-a-v2-8b-think.json
+@@ -0,0 +1,10 @@
++{
++  "model": "qwen3:8b",
++  "base_url": "http://127.0.0.1:11435",
++  "timeout_seconds": 300,
++  "temperature": 0,
++  "seed": 261,
++  "max_tokens": 4096,
++  "context_tokens": 8192,
++  "think": true
++}
+diff --git a/configs/track-a-v2-8b.json b/configs/track-a-v2-8b.json
+new file mode 100644
+index 0000000..7381a19
+--- /dev/null
++++ b/configs/track-a-v2-8b.json
+@@ -0,0 +1,10 @@
++{
++  "model": "qwen3:8b",
++  "base_url": "http://127.0.0.1:11435",
++  "timeout_seconds": 300,
++  "temperature": 0,
++  "seed": 261,
++  "max_tokens": 1024,
++  "context_tokens": 8192,
++  "think": false
++}
+diff --git a/scripts/run_track_a_ladder.sh b/scripts/run_track_a_ladder.sh
+new file mode 100755
+index 0000000..6e748cd
+--- /dev/null
++++ b/scripts/run_track_a_ladder.sh
+@@ -0,0 +1,43 @@
++#!/usr/bin/env bash
++# Track A ablation ladder: change one setting per rung (see the final protocol).
++#
++#   scripts/run_track_a_ladder.sh INPUT.jsonl GOLD_QUERIES.jsonl OUTPUT_DIR [RUNG ...]
++#
++# INPUT is benchmark rows (projected with --benchmark-rows). GOLD_QUERIES is the
++# evaluator file with case_id and query; only O1 reads it, and only its query field.
++# With no RUNG arguments every rung runs; e.g. pass "R0 R1 R2 R3 O1 O2" to skip 32B.
++# Existing outputs are never overwritten.
++set -euo pipefail
++cd "$(dirname "$0")/.."
++
++if [[ $# -lt 3 ]]; then
++  sed -n '2,10p' "$0"
++  exit 2
++fi
++input=$1 gold=$2 out=$3
++shift 3
++rungs=("$@")
++[[ ${#rungs[@]} -eq 0 ]] && rungs=(R0 R1 R2 R3 R4 R5 O1 O2)
++mkdir -p "$out"
++
++cb() { if command -v uv >/dev/null; then uv run causalbridge "$@"; else causalbridge "$@"; fi; }
++
++for rung in "${rungs[@]}"; do
++  case $rung in
++    R0) args=(--config configs/track-a-v2-8b.json --prompt-version 1.0 --abstain-stage plan) ;;
++    R1) args=(--config configs/track-a-v2-8b.json --prompt-version 2.0 --abstain-stage plan) ;;
++    R2) args=(--config configs/track-a-v2-8b.json --prompt-version 2.0 --abstain-stage after_check) ;;
++    R3) args=(--config configs/track-a-v2-8b-think.json --prompt-version 2.0 --abstain-stage after_check) ;;
++    R4) args=(--config configs/track-a-v2-32b.json --prompt-version 2.0 --abstain-stage after_check) ;;
++    R5) args=(--config configs/track-a-v2-32b-think.json --prompt-version 2.0 --abstain-stage after_check) ;;
++    O1) args=(--config configs/track-a-v2-8b.json --prompt-version 2.0 --abstain-stage after_check
++              --gold-queries "$gold") ;;
++    O2) args=(--config configs/track-a-v2-8b.json --prompt-version 2.0 --abstain-stage after_check
++              --tool-selection canonical) ;;
++    *) echo "Unknown rung: $rung" >&2; exit 2 ;;
++  esac
++  echo "== $rung: ${args[*]}"
++  # A run that ends with execution_error rows exits 1; keep going and record it.
++  cb run --benchmark-rows --input "$input" --output "$out/$rung.jsonl" "${args[@]}" \
++    | tee "$out/$rung.console.log" || echo "$rung exited with status $?" | tee -a "$out/$rung.console.log"
++done
+diff --git a/src/causalbridge/cli.py b/src/causalbridge/cli.py
+index bf03d38..c85b966 100644
+--- a/src/causalbridge/cli.py
++++ b/src/causalbridge/cli.py
+@@ -8,6 +8,7 @@ from pathlib import Path
+ 
+ from causalbridge.demo import demo_runs
+ from causalbridge.llm.client import ModelConfig, OllamaModel
++from causalbridge.llm.parser import PROMPT_VERSION, PROMPT_VERSIONS
+ from causalbridge.pipeline import CausalBridge, RunTrace
+ from causalbridge.schemas import Proposal, Query, RuntimeCase, ToolRequest, ToolResult, Verdict
+ from causalbridge.tools.engine import CausalEngineBackend
+@@ -35,6 +36,31 @@ def parser() -> argparse.ArgumentParser:
+             )
+             cmd.add_argument("--numeric-tolerance", type=float, default=1e-3)
+             cmd.add_argument("--sign-tolerance", type=float, default=1e-9)
++            cmd.add_argument(
++                "--prompt-version",
++                choices=PROMPT_VERSIONS,
++                default=PROMPT_VERSION,
++                help="1.0 = original prompts; 2.0 = Track A fix",
++            )
++            cmd.add_argument(
++                "--abstain-stage",
++                choices=("plan", "after_check"),
++                default="plan",
++                help="plan = stop when the planner abstains (original); "
++                "after_check = run the evidence check and tool first",
++            )
++            cmd.add_argument(
++                "--tool-selection",
++                choices=("model", "canonical"),
++                default="model",
++                help="canonical = code picks the tool from the question type (ablation O2)",
++            )
++            cmd.add_argument(
++                "--gold-queries",
++                type=Path,
++                help="JSONL with case_id and query; skips the parse call (ablation O1). "
++                "Only the query field is read.",
++            )
+     cmd = commands.add_parser("schemas")
+     cmd.add_argument("--output", type=Path, required=True)
+     cmd = commands.add_parser("anm-run", help="Save original numeric request, then execute ANM")
+@@ -61,6 +87,22 @@ def export_schemas(folder: Path) -> None:
+         )
+ 
+ 
++def read_gold_queries(path: Path) -> dict[str, Query]:
++    queries = {}
++    with path.open(encoding="utf-8") as source:
++        for line in source:
++            if not line.strip():
++                continue
++            raw = json.loads(line)
++            if not isinstance(raw, dict) or "case_id" not in raw or "query" not in raw:
++                raise ValueError("Each gold-query line needs case_id and query")
++            if raw["case_id"] in queries:
++                raise ValueError("Duplicate case_id in gold queries: " + raw["case_id"])
++            if raw["query"] is not None:
++                queries[raw["case_id"]] = Query.model_validate(raw["query"])
++    return queries
++
++
+ def main(argv: list[str] | None = None) -> int:
+     args = parser().parse_args(argv)
+     try:
+@@ -108,7 +150,11 @@ def main(argv: list[str] | None = None) -> int:
+                     CausalEngineBackend() if args.backend == "engine" else ReferenceBackend(),
+                     numeric_tolerance=args.numeric_tolerance,
+                     sign_tolerance=args.sign_tolerance,
++                    prompt_version=args.prompt_version,
++                    abstain_stage=args.abstain_stage,
++                    tool_selection=args.tool_selection,
+                 )
++                gold = read_gold_queries(args.gold_queries) if args.gold_queries else None
+                 with args.input.open(encoding="utf-8") as source:
+                     for line_number, line in enumerate(source, start=1):
+                         if not line.strip():
+@@ -120,7 +166,9 @@ def main(argv: list[str] | None = None) -> int:
+                                 if args.benchmark_rows
+                                 else RuntimeCase.model_validate(raw)
+                             )
+-                            trace = bridge.run(case)
++                            if gold is not None and case.case_id not in gold:
++                                raise ValueError("No gold query for case " + case.case_id)
++                            trace = bridge.run(case, query=gold[case.case_id] if gold else None)
+                             output.write(trace.model_dump_json() + "\n")
+                             counts[trace.verdict.status] += 1
+                         except (ValueError, TypeError) as exc:
+diff --git a/src/causalbridge/llm/parser.py b/src/causalbridge/llm/parser.py
+index 115e344..8cfbde8 100644
+--- a/src/causalbridge/llm/parser.py
++++ b/src/causalbridge/llm/parser.py
+@@ -6,9 +6,16 @@ from typing import TypeVar
+ from causalbridge.schemas import Proposal, Query, Record, RuntimeCase, ToolResult
+ 
+ PROMPT_VERSION = "1.0"
++PROMPT_VERSIONS = ("1.0", "2.0")
+ T = TypeVar("T", bound=Record)
+ 
+ 
++def check_prompt_version(version: str) -> str:
++    if version not in PROMPT_VERSIONS:
++        raise ValueError(f"Unknown prompt version {version!r}; expected one of {PROMPT_VERSIONS}")
++    return version
++
++
+ def reject_duplicate_keys(pairs):
+     result = {}
+     for key, value in pairs:
+@@ -34,7 +41,13 @@ def messages(system: str, payload: dict) -> list[dict[str, str]]:
+     ]
+ 
+ 
+-def query_messages(case: RuntimeCase) -> list[dict[str, str]]:
++def query_messages(case: RuntimeCase, version: str = PROMPT_VERSION) -> list[dict[str, str]]:
++    if check_prompt_version(version) == "2.0":
++        return query_messages_v2(case)
++    return query_messages_v1(case)
++
++
++def query_messages_v1(case: RuntimeCase) -> list[dict[str, str]]:
+     return messages(
+         "Extract the causal query as JSON matching the supplied schema. Preserve exact node names, "
+         "cause/outcome, intervention versus observation, and treatment direction. "
+@@ -52,7 +65,15 @@ def query_messages(case: RuntimeCase) -> list[dict[str, str]]:
+     )
+ 
+ 
+-def plan_messages(case: RuntimeCase, query: Query) -> list[dict[str, str]]:
++def plan_messages(
++    case: RuntimeCase, query: Query, version: str = PROMPT_VERSION
++) -> list[dict[str, str]]:
++    if check_prompt_version(version) == "2.0":
++        return plan_messages_v2(case, query)
++    return plan_messages_v1(case, query)
++
++
++def plan_messages_v1(case: RuntimeCase, query: Query) -> list[dict[str, str]]:
+     return messages(
+         "Plan one causal tool call as JSON matching the supplied Proposal schema. Copy the query "
+         "exactly. requested_operation names the operation the QUESTION requires; proposed_tool is "
+@@ -69,7 +90,15 @@ def plan_messages(case: RuntimeCase, query: Query) -> list[dict[str, str]]:
+     )
+ 
+ 
+-def interpretation_messages(case: RuntimeCase, plan: Proposal, result: ToolResult):
++def interpretation_messages(
++    case: RuntimeCase, plan: Proposal, result: ToolResult, version: str = PROMPT_VERSION
++):
++    if check_prompt_version(version) == "2.0":
++        return interpretation_messages_v2(case, plan, result)
++    return interpretation_messages_v1(case, plan, result)
++
++
++def interpretation_messages_v1(case: RuntimeCase, plan: Proposal, result: ToolResult):
+     return messages(
+         "Interpret the actual tool result as JSON matching the supplied Proposal schema. Copy "
+         "query, requested_operation and proposed_tool exactly from the plan; only proposed_answer "
+@@ -84,3 +113,113 @@ def interpretation_messages(case: RuntimeCase, plan: Proposal, result: ToolResul
+             "tool_result": result.model_dump(mode="json"),
+         },
+     )
++
++
++# ---------------------------------------------------------------------------
++# Prompt v2 (Track A fix, written after inspecting the G001-G010 dev traces).
++#
++# Changes versus v1, each targeting a failure seen in the dev traces:
++#   * defines every question_type with a plain-language example (v1 had none;
++#     "Does X increase Y?" was parsed correctly in only 3/37 effect questions);
++#   * says adjustment_set stays empty unless the question names a set (v1 parses
++#     often invented confounders as an adjustment set);
++#   * shows the question_type -> tool table (v1 never mentioned it, and
++#     compute_effect was chosen 0/50 times);
++#   * tells the planner NOT to abstain; abstention is decided after the
++#     evidence check and tool run (v1 abstained at planning on 23/29
++#     answerable questions).
++# Examples use variable names (A, B, C) that do not occur in any test graph.
++# Any result on G001-G010 with this prompt is development data, not evidence.
++# ---------------------------------------------------------------------------
++
++QUESTION_TYPES_V2 = """Question types (pick exactly one):
++- reachability: is there a chain of arrows from cause to outcome in the graph?
++  Example: "Is there a directed path from A to C?" -> cause=A, outcome=C.
++- effect_direction: would setting the cause change the outcome up, down, or not at all?
++  Any yes/no question about whether one variable increases, decreases or affects
++  another is effect_direction. Examples: "Does increasing A increase C?",
++  "Does changing A from 0 to 1 increase C?", "Does changing C from 0 to 1 affect A?".
++- effect_magnitude: how large is the change in the outcome when the cause is changed?
++  Example: "What is the effect of changing A from 0 to 1 on C?".
++- intervention_probability: the probability that outcome=1 if we force the cause to
++  a value. Example: "What is P(C=1) if we set A to 1?" -> intervention_value=1.
++- adjustment_validity: is a NAMED set of variables a valid adjustment set?
++  Example: "Is {B} a valid adjustment set for the effect of A on C?" ->
++  adjustment_set=["B"].
++"""
++
++TOOL_TABLE_V2 = """Which tool computes which question type:
++- reachability -> has_directed_path (returns true/false)
++- effect_direction -> compute_effect (returns the signed difference
++  P(outcome=1|do(cause=to_value)) - P(outcome=1|do(cause=from_value)))
++- effect_magnitude -> compute_effect (same signed difference)
++- intervention_probability -> compute_intervention (returns P(outcome=1|do(cause=v)));
++  backdoor_adjustment is an alternative only when adjustment_set is named and valid
++- adjustment_validity -> is_valid_adjustment_set (returns true/false)
++"""
++
++
++def query_messages_v2(case: RuntimeCase) -> list[dict[str, str]]:
++    return messages(
++        "Convert the user's causal question into a JSON query matching the supplied schema.\n"
++        + QUESTION_TYPES_V2
++        + "Rules:\n"
++        "- cause and outcome must be node names copied exactly from graph_nodes. The cause is\n"
++        "  the variable that is changed or set; the outcome is the variable we ask about.\n"
++        "- from_value and to_value: 'increasing' or 'changing from 0 to 1' means\n"
++        "  from_value=0,to_value=1; 'decreasing' or 'from 1 to 0' means from_value=1,to_value=0.\n"
++        "  If the question gives no values, use from_value=0,to_value=1.\n"
++        "- intervention_value is the value the cause is set to (default 1).\n"
++        "- adjustment_set must be [] unless the question itself names a set of variables.\n"
++        "  Do not add confounders yourself.\n"
++        "- Classify the question only. Do not decide whether it can be answered; later\n"
++        "  steps check the evidence.\n"
++        "Return JSON only.",
++        {
++            "question": case.question,
++            "graph_nodes": case.graph_nodes,
++            "graph_edges": case.graph_edges,
++        },
++    )
++
++
++def plan_messages_v2(case: RuntimeCase, query: Query) -> list[dict[str, str]]:
++    return messages(
++        "Choose one causal tool for the query, as JSON matching the supplied Proposal schema.\n"
++        + TOOL_TABLE_V2
++        + "Rules:\n"
++        "- Copy the query exactly.\n"
++        "- requested_operation is the tool from the table for query.question_type.\n"
++        "- proposed_tool is the tool you will run; normally the same as requested_operation.\n"
++        "- Set proposed_answer to null; the tool has not run yet.\n"
++        '- Set response_action to "answer". Do not abstain at this step, even if you think\n'
++        "  the evidence may be missing: the system checks the evidence (assumptions, visible\n"
++        "  CPTs, joint distributions) after this step and abstains automatically if it is\n"
++        "  insufficient.\n"
++        "Return JSON only.",
++        {"runtime_case": case.model_dump(mode="json"), "query": query.model_dump(mode="json")},
++    )
++
++
++def interpretation_messages_v2(case: RuntimeCase, plan: Proposal, result: ToolResult):
++    return messages(
++        "The tool has run. Turn its result into the final answer, as JSON matching the\n"
++        "supplied Proposal schema.\n"
++        "- Copy query, requested_operation and proposed_tool exactly from the plan.\n"
++        "- proposed_answer must have this form:\n"
++        "  * reachability or adjustment_validity: true or false (the tool's value).\n"
++        '  * effect_direction: "positive" if the value is above 0, "negative" if below 0,\n'
++        '    "zero" if it is 0. Example: value 0.3 -> "positive"; -0.3 -> "negative".\n'
++        "  * effect_magnitude or intervention_probability: the tool's number as a JSON float.\n"
++        "- If the tool used was has_directed_path but the question asks about an effect, a\n"
++        "  path existing (true) does not tell the sign or size: abstain. No path (false) means\n"
++        "  the effect is zero.\n"
++        '- response_action is "answer" when the tool value answers the question, otherwise\n'
++        '  "abstain" (with proposed_answer null).\n'
++        "Return JSON only.",
++        {
++            "runtime_case": case.model_dump(mode="json"),
++            "plan": plan.model_dump(mode="json"),
++            "tool_result": result.model_dump(mode="json"),
++        },
++    )
+diff --git a/src/causalbridge/llm/tool_planner.py b/src/causalbridge/llm/tool_planner.py
+index 7223e4f..86572ed 100644
+--- a/src/causalbridge/llm/tool_planner.py
++++ b/src/causalbridge/llm/tool_planner.py
+@@ -1,4 +1,7 @@
+-"""Bind model-selected operations without silently repairing wrong selections."""
++"""Bind model-selected operations without silently repairing wrong selections.
++
++canonical_proposal exists only for the O2 ablation, where it is labelled in the trace.
++"""
+ 
+ from causalbridge.schemas import Proposal, Query, RuntimeCase, ToolRequest
+ 
+@@ -11,6 +14,12 @@ CANONICAL_OPERATION = {
+ }
+ 
+ 
++def canonical_proposal(query: Query) -> Proposal:
++    """Deterministic plan from the fixed table (ablation O2: code chooses the tool)."""
++    operation = CANONICAL_OPERATION[query.question_type]
++    return Proposal(query=query, requested_operation=operation, proposed_tool=operation)
++
++
+ def plan_request(query: Query, proposal: Proposal, case: RuntimeCase) -> ToolRequest:
+     query.bind(case)
+     if proposal.query != query:
+diff --git a/src/causalbridge/pipeline.py b/src/causalbridge/pipeline.py
+index 607d452..60b2952 100644
+--- a/src/causalbridge/pipeline.py
++++ b/src/causalbridge/pipeline.py
+@@ -1,6 +1,7 @@
+ """Vaishak's public orchestration entry point and evaluation trace."""
+ 
+ from time import perf_counter
++from typing import Literal
+ from uuid import uuid4
+ 
+ from pydantic import Field, ValidationError
+@@ -8,12 +9,13 @@ from pydantic import Field, ValidationError
+ from causalbridge.llm.client import Generation, GenerationFailure, JSONModel, ModelConfig
+ from causalbridge.llm.parser import (
+     PROMPT_VERSION,
++    check_prompt_version,
+     interpretation_messages,
+     parse_json,
+     plan_messages,
+     query_messages,
+ )
+-from causalbridge.llm.tool_planner import plan_request
++from causalbridge.llm.tool_planner import canonical_proposal, plan_request
+ from causalbridge.schemas import (
+     Proposal,
+     Query,
+@@ -35,9 +37,17 @@ class LLMCall(Record):
+     error: str | None = None
+ 
+ 
++AbstainStage = Literal["plan", "after_check"]
++ToolSelection = Literal["model", "canonical"]
++
++
+ class RunTrace(Record):
+     schema_version: str = "1.0"
+     prompt_version: str = PROMPT_VERSION
++    # Defaults reproduce the original (v1) protocol, so archived traces still validate.
++    abstain_stage: AbstainStage = "plan"
++    tool_selection: ToolSelection = "model"
++    plan_abstained: bool | None = None
+     run_id: str = Field(default_factory=lambda: uuid4().hex)
+     runtime_case: RuntimeCase
+     query_source: str
+@@ -68,7 +78,20 @@ class CausalBridge:
+         numeric_tolerance=1e-3,
+         sign_tolerance=1e-9,
+         model_mode="live",
++        prompt_version: str = PROMPT_VERSION,
++        abstain_stage: AbstainStage = "plan",
++        tool_selection: ToolSelection = "model",
+     ):
++        """Run settings.
++
++        prompt_version: "1.0" (original) or "2.0" (Track A fix).
++        abstain_stage: "plan" stops as soon as the planner abstains (original protocol);
++            "after_check" ignores a planning-stage abstention, runs the evidence check and
++            the tool, and lets the interpretation step decide. The deterministic evidence
++            check still abstains on missing evidence in both modes.
++        tool_selection: "model" lets the LLM plan the tool (original); "canonical" skips
++            the planning call and uses the fixed question_type -> tool table (ablation O2).
++        """
+         import math
+ 
+         if any(not math.isfinite(t) or t < 0 for t in (numeric_tolerance, sign_tolerance)):
+@@ -76,6 +99,12 @@ class CausalBridge:
+         self.model, self.backend = model, backend
+         self.numeric_tolerance, self.sign_tolerance = numeric_tolerance, sign_tolerance
+         self.model_mode = model_mode
++        self.prompt_version = check_prompt_version(prompt_version)
++        if abstain_stage not in ("plan", "after_check"):
++            raise ValueError("abstain_stage must be 'plan' or 'after_check'")
++        if tool_selection not in ("model", "canonical"):
++            raise ValueError("tool_selection must be 'model' or 'canonical'")
++        self.abstain_stage, self.tool_selection = abstain_stage, tool_selection
+ 
+     def run(self, case: RuntimeCase, *, query: Query | None = None) -> RunTrace:
+         started = perf_counter()
+@@ -90,7 +119,11 @@ class CausalBridge:
+             generation_config=getattr(self.model, "config", None),
+             numeric_tolerance=self.numeric_tolerance,
+             sign_tolerance=self.sign_tolerance,
++            prompt_version=self.prompt_version,
++            abstain_stage=self.abstain_stage,
++            tool_selection=self.tool_selection,
+         )
++        version = self.prompt_version
+ 
+         def finish(verdict, failure_stage=None):
+             def total(field):
+@@ -134,15 +167,19 @@ class CausalBridge:
+         stage = "parse"
+         try:
+             if query is None:
+-                query = generate(stage, query_messages(case), Query)
++                query = generate(stage, query_messages(case, version), Query)
+                 state["query"] = query
+             query.bind(case)
+             stage = "plan"
+-            plan = generate(stage, plan_messages(case, query), Proposal)
++            if self.tool_selection == "canonical":
++                plan = canonical_proposal(query)
++            else:
++                plan = generate(stage, plan_messages(case, query, version), Proposal)
+             state["plan"] = plan
++            state["plan_abstained"] = plan.response_action == "abstain"
+             request = plan_request(query, plan, case)
+             state["tool_request"] = request
+-            if plan.response_action == "abstain":
++            if plan.response_action == "abstain" and self.abstain_stage == "plan":
+                 return finish(
+                     abstention(
+                         "unsupported",
+@@ -173,7 +210,15 @@ class CausalBridge:
+             if result.error is not None:
+                 return finish(verify(query, plan, request, result, case), stage)
+             stage = "interpret"
+-            final = generate(stage, interpretation_messages(case, plan, result), Proposal)
++            shown_plan = plan
++            if self.abstain_stage == "after_check" and plan.response_action == "abstain":
++                # Present a neutral plan so the early abstention does not anchor the answer.
++                shown_plan = plan.model_copy(
++                    update={"response_action": "answer", "proposed_answer": None}
++                )
++            final = generate(
++                stage, interpretation_messages(case, shown_plan, result, version), Proposal
++            )
+             state["final_proposal"] = final
+             if (
+                 final.query != plan.query
+diff --git a/tests/test_track_a_v2.py b/tests/test_track_a_v2.py
+new file mode 100644
+index 0000000..c1f574d
+--- /dev/null
++++ b/tests/test_track_a_v2.py
+@@ -0,0 +1,157 @@
++import gzip
++import json
++from pathlib import Path
++
++import pytest
++
++from causalbridge.cli import parser as cli_parser
++from causalbridge.cli import read_gold_queries
++from causalbridge.llm.parser import (
++    interpretation_messages,
++    plan_messages,
++    query_messages,
++)
++from causalbridge.pipeline import CausalBridge, RunTrace
++from causalbridge.schemas import Proposal, Query, RuntimeCase, ToolRequest, ToolResult
++from causalbridge.tools.reference import ReferenceBackend
++from tests.test_pipeline import ScriptedModel, candidate
++
++ARCHIVE = Path(__file__).parents[1] / "artifacts/final-delivery/track-a-live/traces.jsonl.gz"
++
++
++def test_v1_prompts_match_archived_live_run_exactly():
++    with gzip.open(ARCHIVE, "rt", encoding="utf-8") as source:
++        traces = [json.loads(line) for line in source]
++    checked = 0
++    for raw in traces:
++        case = RuntimeCase.model_validate(raw["runtime_case"])
++        calls = {c["stage"]: c["messages"] for c in raw["calls"]}
++        assert calls["parse"] == query_messages(case)
++        if "plan" in calls:
++            assert calls["plan"] == plan_messages(case, Query.model_validate(raw["query"]))
++            checked += 1
++    assert checked > 40
++    # Archived traces have no new fields and must still load with v1 defaults.
++    trace = RunTrace.model_validate(traces[0])
++    assert (trace.prompt_version, trace.abstain_stage, trace.tool_selection) == (
++        "1.0",
++        "plan",
++        "model",
++    )
++
++
++def test_v2_prompts_define_types_tools_and_do_not_invite_plan_abstention(toy, query):
++    parse = query_messages(toy, "2.0")[0]["content"]
++    plan = plan_messages(toy, query, "2.0")[0]["content"]
++    assert all(t in parse for t in Query.model_fields["question_type"].annotation.__args__)
++    assert "Do not add confounders" in parse
++    assert "effect_direction -> compute_effect" in plan
++    assert "Do not abstain at this step" in plan
++    assert query_messages(toy, "2.0")[1] == query_messages(toy)[1]  # same user payload
++
++
++def test_unknown_prompt_version_is_rejected(toy):
++    with pytest.raises(ValueError):
++        query_messages(toy, "3.0")
++    with pytest.raises(ValueError):
++        CausalBridge(ScriptedModel(), ReferenceBackend(), prompt_version="3.0")
++    with pytest.raises(ValueError):
++        CausalBridge(ScriptedModel(), ReferenceBackend(), abstain_stage="never")
++
++
++def test_plan_abstention_stops_run_under_original_protocol(toy, query):
++    model = ScriptedModel(query.model_dump_json(), candidate(query, response_action="abstain"))
++    trace = CausalBridge(model, ReferenceBackend()).run(toy)
++    assert trace.verdict.reason_code == "model_abstention"
++    assert not trace.tool_executed
++    assert trace.plan_abstained is True
++
++
++def test_after_check_runs_tool_despite_plan_abstention(toy, query):
++    model = ScriptedModel(
++        query.model_dump_json(),
++        candidate(query, response_action="abstain"),
++        candidate(query, proposed_answer="positive"),
++    )
++    trace = CausalBridge(
++        model, ReferenceBackend(), prompt_version="2.0", abstain_stage="after_check"
++    ).run(toy)
++    assert trace.tool_executed
++    assert trace.plan_abstained is True
++    assert trace.verdict.status == "verified"
++    assert trace.verdict.answer == "positive"
++    assert (trace.prompt_version, trace.abstain_stage) == ("2.0", "after_check")
++    shown = json.loads(model.messages[-1][1]["content"])["plan"]
++    assert shown["response_action"] == "answer"
++    assert shown["proposed_answer"] is None
++    assert trace.plan.response_action == "abstain"  # the real plan is kept in the trace
++
++
++def test_after_check_still_abstains_when_evidence_is_missing(toy, query):
++    graph_only = toy.model_copy(update={"visible_cpts": ()})
++    model = ScriptedModel(query.model_dump_json(), candidate(query, response_action="abstain"))
++    trace = CausalBridge(model, ReferenceBackend(), abstain_stage="after_check").run(graph_only)
++    assert trace.verdict.reason_code == "missing_evidence"
++    assert "complete_visible_cpts" in trace.verdict.missing_evidence
++    assert not trace.tool_executed
++    assert [c.stage for c in trace.calls] == ["parse", "plan"]
++
++
++def test_canonical_tool_selection_skips_plan_call(toy):
++    wrong = Query(cause="X", outcome="Y", question_type="effect_direction")
++    model = ScriptedModel(wrong.model_dump_json(), candidate(wrong, proposed_answer="positive"))
++    trace = CausalBridge(
++        model, ReferenceBackend(), prompt_version="2.0", tool_selection="canonical"
++    ).run(toy)
++    assert [c.stage for c in trace.calls] == ["parse", "interpret"]
++    assert trace.plan.proposed_tool == "compute_effect"
++    assert trace.tool_selection == "canonical"
++    assert trace.verdict.status == "verified"
++
++
++@pytest.mark.parametrize(
++    ("question_type", "operation"),
++    [
++        ("reachability", "has_directed_path"),
++        ("effect_magnitude", "compute_effect"),
++        ("intervention_probability", "compute_intervention"),
++        ("adjustment_validity", "is_valid_adjustment_set"),
++    ],
++)
++def test_canonical_plan_uses_fixed_table(toy, question_type, operation):
++    q = Query(cause="X", outcome="Y", question_type=question_type)
++    model = ScriptedModel(q.model_dump_json(), "{}")
++    trace = CausalBridge(model, ReferenceBackend(), tool_selection="canonical").run(toy)
++    assert trace.plan == Proposal(query=q, requested_operation=operation, proposed_tool=operation)
++
++
++def test_v2_interpretation_explains_answer_forms(toy, query):
++    plan = Proposal(
++        query=query, requested_operation="compute_effect", proposed_tool="compute_effect"
++    )
++    request = ToolRequest(operation="compute_effect", query=query, evidence_digest="d")
++    text = interpretation_messages(toy, plan, ToolResult(request=request, value=0.4), "2.0")
++    assert 'value 0.3 -> "positive"' in text[0]["content"]
++    assert "tool_result" in text[1]["content"]
++
++
++def test_gold_queries_read_only_query_field(tmp_path, query):
++    path = tmp_path / "gold.jsonl"
++    path.write_text(
++        json.dumps({"case_id": "toy", "query": query.model_dump(), "gold_answer": "positive"})
++        + "\n"
++    )
++    assert read_gold_queries(path) == {"toy": query}
++    path.write_text(path.read_text() * 2)
++    with pytest.raises(ValueError):
++        read_gold_queries(path)
++
++
++def test_cli_defaults_reproduce_original_protocol():
++    args = cli_parser().parse_args(["run", "--input", "a", "--output", "b"])
++    assert (args.prompt_version, args.abstain_stage, args.tool_selection, args.gold_queries) == (
++        "1.0",
++        "plan",
++        "model",
++        None,
++    )
