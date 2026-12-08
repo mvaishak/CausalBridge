@@ -9,9 +9,9 @@
 - **Track B (which way does cause run, from real data).** The model copied the statistical tool (ANM) every time, and ANM was right only half the time on real pairs (13 right, 13 wrong). The checker confirms that citations are accurate, not that answers are true.
 
 ## What we will do
-1. **Separate "prompting" from "misreading" in Track A** on ~120 brand-new questions (25 new graphs), some reworded, changing one thing at a time: a better prompt; giving up only after the calculator runs; handing the model the correct reading (to measure what misreading costs). We also rerun the old 50 pilot questions on the stronger model, to see whether it reads them better than the small one.
+1. **Track A in four steps, on OpenAI `gpt-5.6-luna` and Grok:** (1) rerun the old 50 questions unchanged: 8B vs. OpenAI vs. Grok; (2) the same 50 with a better prompt; (3) the same 50 with the correct reading handed over, to split misreading from wrong tool; (4) ~150 new questions on 30 new graphs, some reworded, to check the fixes hold.
 2. **The question check (built).** It compares the model's reading with the question's own words and stops mismatches. On the old 50 questions it stopped the one wrong answer and blocked no right ones. Those are the questions it was written from, so the new reworded questions are the real test.
-3. **Stronger model: `gpt-5.6-luna`**, which Kris set up (Grok as a second model if time). Every run happens 3 times, since answers vary slightly. Nothing runs on the small model or DSMLP; we reuse its saved results. Estimated cost: well under $30.
+3. **Each run 3 times** (hosted models vary slightly). No small-model or DSMLP runs; we reuse its saved results. About $40–50, mostly Grok.
 4. **A new real dataset: Sachs (2005) protein signalling.** Its links were confirmed in the lab, and we have tuned nothing on it.
 5. **Write the 4 pages** around one honest claim: what works, what doesn't, and where the limits are.
 

@@ -30,7 +30,7 @@
    - Every run writes to a **new** output path.
    - Save raw model responses, tool results, checker decisions, configs, and the model ID the API returned, with the run date.
 4. **Don't invent decisions.** If a choice is not written here or by the team, stop and ask the human owner.
-   - Example: the models are the ones Kris set up and tested: **`gpt-5.6-luna`** (main) and **`grok-4.20-0309-non-reasoning`** (second). Don't substitute another model, and don't run Qwen3-8B or anything on DSMLP.
+   - Example: the models are the ones Kris set up and tested: **`gpt-5.6-luna`** (OpenAI) and **`grok-4.20-0309-non-reasoning`** (Grok); Track A runs on both. Don't substitute another model, and don't run Qwen3-8B or anything on DSMLP.
 5. **Git hygiene.**
    - Commits are authored by the human owner's own git identity.
    - **No `Co-Authored-By` or AI attribution lines.**
@@ -81,7 +81,7 @@
 | `cli.py` | Flags: `--prompt-version {1.0,2.0}`, `--abstain-stage`, `--tool-selection`, `--gold-queries FILE` (O1), `--question-check {record,enforce}`, on top of Kris's hosted-model loading. |
 | `configs/track-a-gpt-5.6-luna.json` | Main model, frozen: `gpt-5.6-luna`, reasoning effort low, seed 261. |
 | `configs/track-a-grok-4.20.json` | Second model, frozen: `grok-4.20-0309-non-reasoning`, temperature 0. |
-| `scripts/run_track_a_ladder.sh` | Runs the rungs (§3.3). Never overwrites outputs. |
+| `scripts/run_track_a_ladder.sh` | `MODEL INPUT GOLD OUT [RUNG…]`, with MODEL `luna` or `grok`. Runs R0, R2, O1 and O2 by default. Never overwrites outputs. |
 | `scripts/replay_question_check.py` | Runs Fix 3 offline on any saved trace file. |
 | Tests | `test_track_a_v2.py`, `test_question_form.py`. One test checks that v1 reproduces the archived prompts **exactly**. |
 
@@ -92,6 +92,7 @@ uv sync --extra anm
 uv run --extra anm pytest
 uv run --extra anm ruff check src tests scripts
 uv run --extra anm causalbridge doctor --config configs/track-a-gpt-5.6-luna.json --probe
+uv run --extra anm causalbridge doctor --config configs/track-a-grok-4.20.json --probe
 ```
 
 ### 1.3 Evidence so far (exact counts; sources in the evidence ledger)
@@ -177,9 +178,8 @@ Every experiment is one of three types:
 | DX-A2 | DX | Fix 3 on the saved traces | saved 50 | **done** (§1.4) |
 | DX-B1 | DX | Does a bigger ANM margin go with fewer errors? (risk–coverage curve) | saved 17 + 38 | to do, offline |
 | DX-B2 | DX | The 3 correct E4 answers the checker removed: were the rules too strict? | saved 38 | to do, offline |
-| DEV-A | DEV | Prompt v2 sanity check | G001–G010 only | before the freeze |
-| CF-A0 | CF | P0: the old pilot setup (prompt v1) on `gpt-5.6-luna`, vs. the saved 8B traces. Does a stronger model read better? | pilot 50 | Wed Dec 9 |
-| CF-A | CF | Track A ladder (§3.3) | new holdout | Wed Dec 9 |
+| DEV-A1 | DEV | Track A steps 1–3: R0, R2, O1, O2 on OpenAI and Grok vs. the saved 8B. Shows where the failure is; in-sample for prompt v2 and Fix 3 | pilot 50 | Tue night – Wed morning |
+| CF-A | CF | Track A step 4: the same rungs on both models | new holdout (30 graphs, ~150 questions) | Wed Dec 9 |
 | CF-B | CF | Sachs E1–E4 × `gpt-5.6-luna` (and Grok if time); frozen ANM | new Sachs roster | Wed Dec 9 |
 | DX-C | DX | Prepared synthetic hint study v1. It is locked to the exact Qwen3-8B digest, so it is **dropped** this round (no 8B runs) | prepared ZIP | dropped |
 
@@ -192,8 +192,8 @@ Every experiment is one of three types:
 Write `docs/research/final-protocol.md` and commit it. It must contain everything below.
 
 **Hypotheses:**
-- **HA1:** prompt v2 + `after_check` raises correct yield on answerable holdout questions compared with R0.
-- **HA2:** on the 50 pilot questions with the original setup, `gpt-5.6-luna` (P0) reads the question type correctly more often than the saved 8B run (9 of 50).
+- **HA1:** prompt v2 + `after_check` (R2) raises correct yield on answerable holdout questions compared with R0, on each model.
+- **HA2:** on the 50 pilot questions with the original setup (R0), OpenAI and Grok each read the question type correctly more often than the saved 8B run (9 of 50).
 - **HA3:** Fix 3 in `enforce` mode stops releases from misread questions on **reworded** questions without blocking correct readings.
 - **HB1:** on Sachs, E4 doesn't lower wrong-answer yield compared with E3.
 - **HB2:** on Sachs, `gpt-5.6-luna` with E4 still copies ANM's arrow on most directional answers (compare the 8B's 26/26 on Tübingen).
@@ -219,8 +219,9 @@ Track A also reports:
 - **Fix 3 success:** on reworded questions it stops misread releases while blocking at most 1 correct answer for every 10 misread answers it stops, **and** it can read at least 75% of the reworded questions (`form_unrecognized` below 25%). Otherwise report it as "works only on the template wording".
 
 **Settings:**
-- **Main model:** `gpt-5.6-luna`, reasoning effort low, seed 261, 4,096 output tokens (`configs/track-a-gpt-5.6-luna.json`).
-- **Second model:** `grok-4.20-0309-non-reasoning`, temperature 0, seed 261 (`configs/track-a-grok-4.20.json`).
+- **OpenAI:** `gpt-5.6-luna`, reasoning effort low, seed 261, 4,096 output tokens (`configs/track-a-gpt-5.6-luna.json`).
+- **Grok:** `grok-4.20-0309-non-reasoning`, temperature 0, seed 261 (`configs/track-a-grok-4.20.json`).
+- **Both models run every Track A rung.**
 - **Repeats:** hosted models don't repeat exactly, even at temperature 0 with a seed. Every run is done **3 times**; report the mean and range.
 - **The 8B results are the saved pilot traces only.** Nothing is rerun on Qwen3-8B or DSMLP.
 - **ANM:** the existing 512-row config, threshold 0.001, **unchanged**.
@@ -231,10 +232,9 @@ Track A also reports:
 
 **Hashes:** record SHA-256 for the holdout cases, the holdout oracle and the Sachs roster/labels.
 
-### WP1 — Set up and smoke test (Arunima) — Tue Dec 8
-1. Get a personal key from Kris and pass `causalbridge doctor --probe` (§1.2).
-2. Smoke test on G001–G010 (development data, **not evidence**): R2 on 5 questions. Measure the cost per question.
-3. **Gate:** the smoke run finishes with fewer than 10% planning or schema errors. If the model rejects the schema, record it and ask Kris about `strict_schema`; don't change the prompt.
+### WP1 — Set up (Arunima) — Tue Dec 8
+1. Get personal OpenAI and xAI keys from Kris and pass `causalbridge doctor --probe` on both configs (§1.2).
+2. The first real run (OpenAI, R0, pilot 50) doubles as the smoke test. **Gate:** fewer than 10% planning or schema errors. If a model rejects the schema, record it and ask Kris about `strict_schema`; don't change the prompt.
 
 ### WP2 — Track A holdout (Arunima) — Tue Dec 8
 - **New file:** `src/causalbridge/benchmark/holdout.py`, reusing `generator.py` and `witness.py`.
@@ -242,7 +242,8 @@ Track A also reports:
   - `data/holdout/track_a_holdout.jsonl` (public fields only);
   - `data/oracle/track_a_holdout_oracle.jsonl` (kept separate).
 - **Spec:**
-  - **25 new graph groups (G011–G035)** with **unused seeds**, **about 120 questions** with the same answerable/unanswerable mix.
+  - **30 new graph groups (G011–G040)** with **unused seeds**, **about 150 questions** with the same answerable/unanswerable mix.
+  - **Fallback, fixed now:** if time runs short, report only the first 20 graph groups (~100 questions).
   - Every question type appears both in the old template wording **and in 2–3 rewordings** that are not in the prompt or in Fix 3's rule-writing set. Examples:
     - "If we set X to 1 instead of 0, does Y become more likely?"
     - "Would forcing X on raise the chance of Y?"
@@ -252,54 +253,45 @@ Track A also reports:
 - **Rewording rule:** write the rewordings **before** looking at Fix 3's code paths, and have someone other than the Fix 3 author review them. Don't edit them after any run.
 - **Tests:** `tests/test_holdout.py` for reproducibility, oracle separation and answerability labels. Run the existing leakage check.
 
-### WP3 — Track A runs (Arunima) — Wed Dec 9
+### WP3 — Track A runs (Arunima) — Tue night – Wed Dec 9
 
-Each rung changes one thing from the one before. All rungs use `gpt-5.6-luna` unless marked.
+Four steps, each building on the last. Every rung runs on **both** OpenAI and Grok, **× 3 repeats**.
 
-| Rung | Questions | Prompt | Abstain | What it isolates |
-|---|---|---|---|---|
-| **P0** | pilot 50 | v1 | plan | The **model** alone: same setup as the saved 8B pilot |
-| **R0** | holdout | v1 | plan | Replicates the original on new questions |
-| R1 | holdout | v2 | plan | The prompt wording |
-| **R2** | holdout | v2 | after_check | The abstention protocol |
-| **O1** | holdout | correct query given | after_check | **Interpretation:** the upper bound if the question were never misread |
-| O2 | holdout | v2 parse; code picks the tool | after_check | Parsing vs. planning |
-| G2 | holdout | v2 | after_check | R2 on Grok (second model) |
+| Step | Questions | Rungs | What it isolates |
+|---|---|---|---|
+| 1. Same test, new models | pilot 50 | **R0** (v1 prompt, give up at planning) | The **model** alone: three columns, 8B (saved) / OpenAI / Grok |
+| 2. Better prompting | pilot 50 | **R2** (v2 prompt, give up only after the tool) | The cost of **prompting** |
+| 3. Misreading vs. wrong tool | pilot 50 | **O1** (correct reading given), **O2** (code picks the tool); Fix 3 recorded | The cost of **misreading** vs. **tool choice** |
+| 4. Bigger, new test | holdout ~150 | **R0, R2, O1, O2** | Whether steps 1–3 hold on unseen and reworded questions |
 
-- **Core rungs (must run):** P0, R0, R2, O1, each **× 3 repeats**. The others only if time allows.
-- **Fix 3 runs in `record` mode on every rung.** It costs nothing extra and makes the "with check" columns possible.
+- R1 (v2 prompt, give up at planning) is an extra, only if time allows.
+- **Steps 1–3 are development evidence:** prompt v2 and Fix 3 were written from the pilot 50. Only step 4 is confirmatory.
+- **Before step 4 runs,** write into the protocol which rung is the main result, chosen from steps 1–3.
+- **Fix 3 runs in `record` mode on every rung.** "With the check" is computed offline.
 ```bash
-for rep in rep1 rep2 rep3; do
-  scripts/run_track_a_ladder.sh data/pilot/track_a_10_groups.jsonl \
-    artifacts/final-delivery/track-a-live/oracle.jsonl runs/track-a-pilot/$rep R0   # = P0
-  scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
-    data/oracle/track_a_holdout_oracle.jsonl runs/track-a/$rep R0 R2 O1
-done
+for m in luna grok; do for rep in rep1 rep2 rep3; do
+  scripts/run_track_a_ladder.sh $m data/pilot/track_a_10_groups.jsonl \
+    artifacts/final-delivery/track-a-live/oracle.jsonl runs/track-a-pilot/$m/$rep
+  scripts/run_track_a_ladder.sh $m data/holdout/track_a_holdout.jsonl \
+    data/oracle/track_a_holdout_oracle.jsonl runs/track-a/$m/$rep
+done; done
 ```
-- **Cost (estimate, checked by the smoke test):** `gpt-5.6-luna` costs $0.20 / $1.20 per million input / output tokens, so all core rungs should come to well under $20.
+- **Cost and time (estimates, checked on the first run):** 48 runs in total, about $40–50, mostly Grok. Pilot runs take ~10 min each and holdout runs ~20–40 min; run both models in parallel. If tight, cut Grok to 1 repeat before cutting graphs.
 - **Gate:** at the 11 pm freeze, any rung not finished is dropped from the tables, never partially reported.
 
 ### WP4 — Track A analysis (Arunima) — Wed night / Thu
-- **Write** `scripts/analyze_track_a_ablation.py`. It reads the rung traces and the holdout oracle (after the runs) and writes Table A plus Figure A.
-- **Table A** (one row per rung; mean and range over 3 repeats):
-  - correct / wrong releases on answerable questions;
-  - abstentions on unanswerable questions;
-  - execution errors;
-  - the tool-ran rate;
-  - parse accuracy;
-  - the same outcomes with Fix 3 enforced.
-- **P0 table:** parse accuracy and correct / wrong releases for P0 vs. the saved 8B pilot.
-- **Reporting rules:**
-  - Split the results by **template vs. reworded** wording. The reworded numbers are the evidence.
-  - Pair the comparisons by question. Use a bootstrap grouped by graph group.
-- **Interpretation:**
-  - P0 vs. 8B pilot = the effect of the **model**.
-  - R2 − R0 (and R1 − R0) = the cost of **prompting/protocol**.
-  - O1 − R2 = the cost of **misreading**.
-- **Wording for either outcome:**
-  - If prompting closes the gap: "most lost answers came from the interface."
-  - If O1 still beats R2: "even a stronger model misreads causal questions, so the system needs an independent check on the reading."
-  - Always include: "a tool is only as reliable as the reading of the question it is given."
+- **Write** `scripts/analyze_track_a_ablation.py`. It reads the rung traces and the oracles (after the runs) and writes Tables A1 and A2 plus Figure A.
+- **Table A1 (steps 1–3, pilot 50):** rows R0, R2, O1, O2; columns 8B (saved, R0 only) / OpenAI / Grok.
+- **Table A2 (step 4, holdout):** the same layout, split into template vs. reworded wording. The reworded numbers are the evidence.
+- **Each cell:** correct / wrong releases on answerable questions; releases on unanswerable questions; abstentions; execution errors; tool-ran rate; parse accuracy. Shown without and with Fix 3 enforced; hosted-model numbers are the mean and range over 3 repeats.
+- **Offline labels (DX-A1):** misread / right reading but wrong tool / needless abstention / malformed, for the 8B pilot traces and the R2 runs.
+- **Reporting rules:** pair the comparisons by question; use a bootstrap grouped by graph group.
+- **Interpretation (per model):**
+  - R0 vs. 8B = the effect of the **model**.
+  - R2 − R0 = the cost of **prompting/protocol**.
+  - O1 − R2 = the cost of **misreading**; O2 − R2 = the cost of **tool choice**.
+  - Pilot vs. holdout = how much of the gain carries over to new questions.
+- Always include: "a tool is only as reliable as the reading of the question it is given."
 
 ### WP5 — Sachs roster (Faizah) — Tue Dec 8
 - **Data:** the observational CD3/CD28 condition (853 rows, 11 proteins). Record the source URL and a hash. **Don't** mix in the interventional conditions.
@@ -348,7 +340,7 @@ done
 |---|---|---|---|
 | 1 | Intro: motivation, the drug example, the trust claim, responses to the professor | 0.6 | Kris / Vaishak |
 | 2 | System and setup in plain words; two-track figure | 0.4 | Kris / Arunima |
-| 3 | Track A: the witness example; the stronger model on the pilot (P0); **prompting vs. misreading** (Table A); the question check | 1.0 | Arunima / Anish |
+| 3 | Track A: the witness example; steps 1–3 on the pilot (Table A1: 8B / OpenAI / Grok); step 4 on new questions (Table A2); the question check | 1.0 | Arunima / Anish |
 | 4 | Track B: Tübingen + Sachs + model comparison (Table B) | 0.9 | Faizah / Kris |
 | 5 | Why answers go wrong: D1–D3 + the Sachs noise check | 0.6 | Anish (+Vaishak) / Faizah |
 | 6 | Limits, deployment implication, conclusion | 0.5 | Vaishak / Arunima |
@@ -385,7 +377,7 @@ done
 | **Thu Dec 10** | WP4, WP8 tables by noon; full draft 6 pm; 4-page cut, plain-language pass, clean-clone check, tag. **Done by night** |
 | **Fri Dec 11** | Buffer only; submit |
 
-**Budget:** hosted models, an estimated $10–30 in total across both tracks (measured in the smoke tests). The client gives soft reminders; each key's provider limit is the hard cap. No DSMLP.
+**Budget:** hosted models, an estimated $40–50 for Track A plus Track B's runs (measured in the smoke tests). The client gives soft reminders; each key's provider limit is the hard cap. No DSMLP.
 
 ---
 
@@ -393,8 +385,8 @@ done
 
 | Risk | Fallback |
 |---|---|
-| `gpt-5.6-luna` errors, rate limits or schema rejection | The client retries network errors; ask Kris about `strict_schema`; after Wed noon, run the core rungs on Grok and say so |
-| Key limit reached | Ask Kris to raise it; meanwhile finish the core rungs with fewer repeats and report how many |
+| One model errors, rate-limits or rejects the schema | The client retries network errors; ask Kris about `strict_schema`; after Wed noon, finish on the other model and say so |
+| Key limit reached | Ask Kris to raise it; cut Grok to 1 repeat before cutting graphs, and report it |
 | Sachs labels disputed | Keep only edges everyone agrees on; fewer pairs is fine; report the exact number |
 | v2 or Fix 3 doesn't help | That's a result. O1/O2 and the unrecognized rate show why |
 | Page overflow | Cut D2/D3 first, then related work. Keep Tables A and B and the witness example |
@@ -407,7 +399,7 @@ done
 |---|---|---|
 | F1 | Corrective feedback + retries | **Conflicts** with the "generate once, never retry" design, and risks leaking the right operation. Later: a separately logged stage whose feedback comes only from question-wording rules; report first-try and after-retry results separately |
 | F2 | Oracle rungs | **Already built** (O1/O2). Add an answerability rung only if needless abstention dominates |
-| F3 | Larger models / thinking | Track B thinking was done on the 8B (didn't fix copying); the stronger model is now `gpt-5.6-luna` (P0 and all rungs). Memorization risk: check E1 |
+| F3 | Larger models / thinking | Track B thinking was done on the 8B (didn't fix copying); the stronger models are now `gpt-5.6-luna` and Grok (every Track A rung). Memorization risk: check E1 |
 | F4 | Uncertainty warnings | **Duplicate** of cue study v3. Use its numbers as the baseline |
 | F5 | ANM withholding rules | **Duplicate and risky:** already replayed on opened data. Freeze on fresh synthetic data, then test on new real data (after the course) |
 | F6 | "Direction must follow the method output" | **Questionable:** rewards copying ANM. Instead: if the answer cites ANM, it must agree with the citation; disagreement is allowed when stated |
