@@ -7,11 +7,11 @@
 **Report:** at most 4 pages plus references. Plain language, one concrete example per section.
 
 **Team and owners:**
-- **Arunima:** Track A benchmark and analysis, lead editor.
-- **Vaishak:** parser, planner and verifier code; all live runs.
+- **Arunima:** all of Track A end to end (code, test set, runs, analysis); lead editor.
+- **Vaishak:** report writing and review only. No runs depend on him, and nothing runs on DSMLP.
 - **Anish:** ANM and diagnostics.
 - **Faizah:** data roster and scoring.
-- **Kris:** evidence packages, runner and reproducibility.
+- **Kris:** hosted-model client and keys, evidence packages, runner and reproducibility.
 
 ---
 
@@ -28,9 +28,9 @@
 3. **Preserve evidence.**
    - Never modify or overwrite existing `artifacts/`.
    - Every run writes to a **new** output path.
-   - Save raw model responses, tool results, checker decisions, configs, the Ollama model digest, and Claude's model ID and run date.
+   - Save raw model responses, tool results, checker decisions, configs, and the model ID the API returned, with the run date.
 4. **Don't invent decisions.** If a choice is not written here or by the team, stop and ask the human owner.
-   - Example: the stronger model is **Claude Sonnet 5.5** because the team chose it. Don't substitute another model.
+   - Example: the models are the ones Kris set up and tested: **`gpt-5.6-luna`** (main) and **`grok-4.20-0309-non-reasoning`** (second). Don't substitute another model, and don't run Qwen3-8B or anything on DSMLP.
 5. **Git hygiene.**
    - Commits are authored by the human owner's own git identity.
    - **No `Co-Authored-By` or AI attribution lines.**
@@ -38,7 +38,7 @@
    - Changes to another member's code area need that member's review.
 6. **Secrets.**
    - Never commit, print or save API keys.
-   - Claude credentials come from `ant auth login` or `ANTHROPIC_API_KEY` in the shell only.
+   - Each person uses their own key from Kris, kept only in `OPENAI_API_KEY` / `XAI_API_KEY` in the shell or a gitignored `.env`. Install the secret-scanning hook (`uvx pre-commit install`).
    - Don't put personal details (logins, emails) in commits, docs or artifacts.
 7. **Report honestly.**
    - Correct, wrong, abstain and failed are always separate counts.
@@ -52,23 +52,25 @@
 
 ---
 
-## 1. Current state (Dec 7)
+## 1. Current state (Dec 8)
 
 ### 1.1 Repository
 - **Repo:** `mvaishak/CausalBridge`.
 - **Working base:** `codex/scientific-consolidation-20261122` (commit `4007f03`).
-- **Plans and code patch:** branch `final-report-next-steps`, folder `next-steps-plan/`:
+- **Hosted-model client (Kris):** branch `kris/api-adapter`, draft PR #23 into the working base. It adds `llm/api_client.py` (OpenAI and xAI), `causalbridge doctor`, secret scanning and soft spend reminders. Setup: `docs/api-models.md`.
+- **Track A code (Arunima):** branch `arunima/track-a-hosted-model`, draft PR #24 into the working base. It is stacked on #23 and uses Kris's client unchanged. All 1,312 offline tests pass.
+- **Plans:** branch `final-report-next-steps`, folder `next-steps-plan/`:
   - `CausalBridge_Plan_Human.md`
   - this file
-  - `Track_A_v2_code.patch`
-- The patch is **not applied yet**. It applies cleanly to `4007f03`, and all 1,302 tests pass with it.
+  - `CausalBridge_TrackA_Next_Steps.md`
+  - `Track_A_v2_code.patch` (**superseded** by PR #24; kept only for the record)
 - **Research record** (read before changing anything):
   - `docs/research/experiment-registry.md`
   - `RESEARCH_EVIDENCE_LEDGER.md`
   - `limitations.md`
   - `docs/reviews/*`
 
-### 1.2 What the patch adds (owner: Vaishak to review and apply)
+### 1.2 What PR #24 adds (owner: Arunima)
 
 | File | What it does |
 |---|---|
@@ -76,22 +78,20 @@
 | `pipeline.py` | Adds three options. `abstain_stage` = `plan` (original) or `after_check` (run the evidence check and the tool first, then let the model decide). `tool_selection` = `model` or `canonical` (rung O2). `question_check` = `record` or `enforce` (Fix 3). The trace gains `plan_abstained`, `question_check` and `question_check_mode`. |
 | `llm/tool_planner.py` | `canonical_proposal()`, used by O2. |
 | `verifier/question_form.py` (new) | **Fix 3, the question check.** See §1.4. |
-| `llm/anthropic_client.py` (new) | Claude Sonnet 5.5 via the official `anthropic` SDK. Sends the same JSON schema as structured output. Thinking is `between_tools` (off) or `adaptive`. Sends **no temperature or seed**, because Claude rejects them. |
-| `llm/api_client.py` (new) | A generic OpenAI-compatible client (not used for the report), and `model_from_config_file()`, which picks Ollama, Claude or generic from the config's `endpoint`. |
-| `cli.py` | Flags: `--prompt-version {1.0,2.0}`, `--abstain-stage`, `--tool-selection`, `--gold-queries FILE` (O1), `--question-check {record,enforce}`. |
-| `configs/track-a-v2-8b{,-think}.json` | Qwen3-8B, same digest as the original run. |
-| `configs/track-a-v2-api{,-think}.json` | `claude-sonnet-5-5`, thinking off / adaptive. |
+| `cli.py` | Flags: `--prompt-version {1.0,2.0}`, `--abstain-stage`, `--tool-selection`, `--gold-queries FILE` (O1), `--question-check {record,enforce}`, on top of Kris's hosted-model loading. |
+| `configs/track-a-gpt-5.6-luna.json` | Main model, frozen: `gpt-5.6-luna`, reasoning effort low, seed 261. |
+| `configs/track-a-grok-4.20.json` | Second model, frozen: `grok-4.20-0309-non-reasoning`, temperature 0. |
 | `scripts/run_track_a_ladder.sh` | Runs the rungs (§3.3). Never overwrites outputs. |
 | `scripts/replay_question_check.py` | Runs Fix 3 offline on any saved trace file. |
-| Tests | `test_track_a_v2.py`, `test_api_client.py`, `test_anthropic_client.py`, `test_question_form.py`. One test checks that v1 reproduces the archived prompts **exactly**. |
+| Tests | `test_track_a_v2.py`, `test_question_form.py`. One test checks that v1 reproduces the archived prompts **exactly**. |
 
-**Apply and verify:**
+**Set up and verify:**
 ```bash
-git checkout -b final-report-runs codex/scientific-consolidation-20261122
-git apply next-steps-plan/Track_A_v2_code.patch
-uv sync --extra anm --extra claude
-uv run pytest
-uv run ruff check src tests scripts
+git checkout arunima/track-a-hosted-model
+uv sync --extra anm
+uv run --extra anm pytest
+uv run --extra anm ruff check src tests scripts
+uv run --extra anm causalbridge doctor --config configs/track-a-gpt-5.6-luna.json --probe
 ```
 
 ### 1.3 Evidence so far (exact counts; sources in the evidence ledger)
@@ -178,9 +178,10 @@ Every experiment is one of three types:
 | DX-B1 | DX | Does a bigger ANM margin go with fewer errors? (risk–coverage curve) | saved 17 + 38 | to do, offline |
 | DX-B2 | DX | The 3 correct E4 answers the checker removed: were the rules too strict? | saved 38 | to do, offline |
 | DEV-A | DEV | Prompt v2 sanity check | G001–G010 only | before the freeze |
+| CF-A0 | CF | P0: the old pilot setup (prompt v1) on `gpt-5.6-luna`, vs. the saved 8B traces. Does a stronger model read better? | pilot 50 | Wed Dec 9 |
 | CF-A | CF | Track A ladder (§3.3) | new holdout | Wed Dec 9 |
-| CF-B | CF | Sachs E1–E4 × 8B / Claude; frozen ANM | new Sachs roster | Wed Dec 9 |
-| DX-C | DX (optional) | Prepared synthetic hint study v1: 24 mechanisms, 4 arms, 96 calls. Locked to the exact Qwen3-8B digest, so it runs **as is on DSMLP only** (Claude would need a new frozen v2 protocol). | prepared ZIP | only if time |
+| CF-B | CF | Sachs E1–E4 × `gpt-5.6-luna` (and Grok if time); frozen ANM | new Sachs roster | Wed Dec 9 |
+| DX-C | DX | Prepared synthetic hint study v1. It is locked to the exact Qwen3-8B digest, so it is **dropped** this round (no 8B runs) | prepared ZIP | dropped |
 
 ---
 
@@ -192,10 +193,10 @@ Write `docs/research/final-protocol.md` and commit it. It must contain everythin
 
 **Hypotheses:**
 - **HA1:** prompt v2 + `after_check` raises correct yield on answerable holdout questions compared with R0.
-- **HA2:** Claude Sonnet 5.5 (R4) raises it further.
+- **HA2:** on the 50 pilot questions with the original setup, `gpt-5.6-luna` (P0) reads the question type correctly more often than the saved 8B run (9 of 50).
 - **HA3:** Fix 3 in `enforce` mode stops releases from misread questions on **reworded** questions without blocking correct readings.
 - **HB1:** on Sachs, E4 doesn't lower wrong-answer yield compared with E3.
-- **HB2:** Claude departs from ANM's arrow more often than the 8B model.
+- **HB2:** on Sachs, `gpt-5.6-luna` with E4 still copies ANM's arrow on most directional answers (compare the 8B's 26/26 on Tübingen).
 - **Safety constraint:** at most 1 release on unanswerable questions per condition.
 
 **Metrics** (as defined in the midterm):
@@ -214,13 +215,14 @@ Track A also reports:
 **Success criteria** (Track A, paired by question, interval grouped by graph group):
 - **Success:** more correct releases than R0, no more wrong releases, and the safety constraint holds.
 - **Failure:** more wrong releases, or the safety constraint is broken.
-- **Inconclusive:** the difference is 2 questions or fewer, or the interval includes 0.
+- **Inconclusive:** the difference is 2 questions or fewer, the interval includes 0, or it is smaller than the spread across repeats.
 - **Fix 3 success:** on reworded questions it stops misread releases while blocking at most 1 correct answer for every 10 misread answers it stops, **and** it can read at least 75% of the reworded questions (`form_unrecognized` below 25%). Otherwise report it as "works only on the template wording".
 
 **Settings:**
-- **8B:** `qwen3:8b` digest `500a1f06…`, temperature 0, seed 261.
-- **Claude:** `claude-sonnet-5-5`. It has no temperature or seed, so it runs **3 times**; report the mean and range.
-- **Token budgets:** Track A 8192 in / 1024 out (4096 out with thinking on; 8192 for Claude adaptive).
+- **Main model:** `gpt-5.6-luna`, reasoning effort low, seed 261, 4,096 output tokens (`configs/track-a-gpt-5.6-luna.json`).
+- **Second model:** `grok-4.20-0309-non-reasoning`, temperature 0, seed 261 (`configs/track-a-grok-4.20.json`).
+- **Repeats:** hosted models don't repeat exactly, even at temperature 0 with a seed. Every run is done **3 times**; report the mean and range.
+- **The 8B results are the saved pilot traces only.** Nothing is rerun on Qwen3-8B or DSMLP.
 - **ANM:** the existing 512-row config, threshold 0.001, **unchanged**.
 
 **Development/test rule:**
@@ -229,14 +231,10 @@ Track A also reports:
 
 **Hashes:** record SHA-256 for the holdout cases, the holdout oracle and the Sachs roster/labels.
 
-### WP1 — Apply the patch (Vaishak) — Tue Dec 8
-1. Apply the patch as in §1.2 and get all tests passing.
-2. Smoke test on G001–G010 (development data, **not evidence**):
-   - R2 on 8B: 5 questions.
-   - R4 on Claude: 5 questions. Measure the cost per question.
-3. **Gate:** the smoke runs finish with fewer than 10% planning or schema errors.
-   - If Claude rejects the JSON schema, set `"structured_output": "none"`; the pipeline still validates the schema itself.
-   - If Claude still fails by Wed noon, use R3 (8B with thinking) as the "stronger reasoning" arm and say so.
+### WP1 — Set up and smoke test (Arunima) — Tue Dec 8
+1. Get a personal key from Kris and pass `causalbridge doctor --probe` (§1.2).
+2. Smoke test on G001–G010 (development data, **not evidence**): R2 on 5 questions. Measure the cost per question.
+3. **Gate:** the smoke run finishes with fewer than 10% planning or schema errors. If the model rejects the schema, record it and ask Kris about `strict_schema`; don't change the prompt.
 
 ### WP2 — Track A holdout (Arunima) — Tue Dec 8
 - **New file:** `src/causalbridge/benchmark/holdout.py`, reusing `generator.py` and `witness.py`.
@@ -244,7 +242,7 @@ Track A also reports:
   - `data/holdout/track_a_holdout.jsonl` (public fields only);
   - `data/oracle/track_a_holdout_oracle.jsonl` (kept separate).
 - **Spec:**
-  - 20 new graph groups (G011–G030) with **unused seeds**, about 100 questions with the same answerable/unanswerable mix.
+  - **25 new graph groups (G011–G035)** with **unused seeds**, **about 120 questions** with the same answerable/unanswerable mix.
   - Every question type appears both in the old template wording **and in 2–3 rewordings** that are not in the prompt or in Fix 3's rule-writing set. Examples:
     - "If we set X to 1 instead of 0, does Y become more likely?"
     - "Would forcing X on raise the chance of Y?"
@@ -254,52 +252,53 @@ Track A also reports:
 - **Rewording rule:** write the rewordings **before** looking at Fix 3's code paths, and have someone other than the Fix 3 author review them. Don't edit them after any run.
 - **Tests:** `tests/test_holdout.py` for reproducibility, oracle separation and answerability labels. Run the existing leakage check.
 
-### WP3 — Track A ladder runs (Vaishak) — Wed Dec 9
+### WP3 — Track A runs (Arunima) — Wed Dec 9
 
-Each rung changes one thing from the one before.
+Each rung changes one thing from the one before. All rungs use `gpt-5.6-luna` unless marked.
 
-| Rung | Prompt | Abstain | Model / thinking | What it isolates |
+| Rung | Questions | Prompt | Abstain | What it isolates |
 |---|---|---|---|---|
-| **R0** | v1 | plan | 8B / off | Replicates the original on new questions |
-| R1 | v2 | plan | 8B / off | The prompt wording |
-| **R2** | v2 | after_check | 8B / off | The abstention protocol |
-| R3 | v2 | after_check | 8B / on | Thinking |
-| **R4** | v2 | after_check | **Claude Sonnet 5.5** / off | A stronger model |
-| R5 | v2 | after_check | Claude / adaptive | The best configuration |
-| **O1** | correct query given | after_check | 8B / off | **Interpretation:** the upper bound if the question were never misread |
-| O2 | v2 parse; code picks the tool | after_check | 8B / off | Parsing vs. planning |
+| **P0** | pilot 50 | v1 | plan | The **model** alone: same setup as the saved 8B pilot |
+| **R0** | holdout | v1 | plan | Replicates the original on new questions |
+| R1 | holdout | v2 | plan | The prompt wording |
+| **R2** | holdout | v2 | after_check | The abstention protocol |
+| **O1** | holdout | correct query given | after_check | **Interpretation:** the upper bound if the question were never misread |
+| O2 | holdout | v2 parse; code picks the tool | after_check | Parsing vs. planning |
+| G2 | holdout | v2 | after_check | R2 on Grok (second model) |
 
-- **Core rungs (must run):** R0, R2, O1, R4 (R4 × 3 repeats). The others only if time allows.
+- **Core rungs (must run):** P0, R0, R2, O1, each **× 3 repeats**. The others only if time allows.
 - **Fix 3 runs in `record` mode on every rung.** It costs nothing extra and makes the "with check" columns possible.
 ```bash
-scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
-  data/oracle/track_a_holdout_oracle.jsonl runs/track-a-ladder R0 R2 O1 R4
+for rep in rep1 rep2 rep3; do
+  scripts/run_track_a_ladder.sh data/pilot/track_a_10_groups.jsonl \
+    artifacts/final-delivery/track-a-live/oracle.jsonl runs/track-a-pilot/$rep R0   # = P0
+  scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
+    data/oracle/track_a_holdout_oracle.jsonl runs/track-a/$rep R0 R2 O1
+done
 ```
-- Repeat R4 into `runs/track-a-ladder-r2/` and `-r3/`.
-- **Compute:**
-  - 8B: about 11 s per question, so about 20 min per rung on DSMLP (small GPU class).
-  - Claude: about 300 calls per rung on 100 questions, about $4–6 per repeat.
+- **Cost (estimate, checked by the smoke test):** `gpt-5.6-luna` costs $0.20 / $1.20 per million input / output tokens, so all core rungs should come to well under $20.
 - **Gate:** at the 11 pm freeze, any rung not finished is dropped from the tables, never partially reported.
 
 ### WP4 — Track A analysis (Arunima) — Wed night / Thu
 - **Write** `scripts/analyze_track_a_ablation.py`. It reads the rung traces and the holdout oracle (after the runs) and writes Table A plus Figure A.
-- **Table A** (one row per rung):
+- **Table A** (one row per rung; mean and range over 3 repeats):
   - correct / wrong releases on answerable questions;
   - abstentions on unanswerable questions;
   - execution errors;
   - the tool-ran rate;
   - parse accuracy;
   - the same outcomes with Fix 3 enforced.
+- **P0 table:** parse accuracy and correct / wrong releases for P0 vs. the saved 8B pilot.
 - **Reporting rules:**
   - Split the results by **template vs. reworded** wording. The reworded numbers are the evidence.
   - Pair the comparisons by question. Use a bootstrap grouped by graph group.
 - **Interpretation:**
-  - O1 − R2 = the cost of **misreading**.
+  - P0 vs. 8B pilot = the effect of the **model**.
   - R2 − R0 (and R1 − R0) = the cost of **prompting/protocol**.
-  - R4 − R2 = the effect of the **model**.
+  - O1 − R2 = the cost of **misreading**.
 - **Wording for either outcome:**
   - If prompting closes the gap: "most lost answers came from the interface."
-  - If O1 still beats R2/R4: "even a stronger model misreads causal questions, so the system needs an independent check on the reading."
+  - If O1 still beats R2: "even a stronger model misreads causal questions, so the system needs an independent check on the reading."
   - Always include: "a tool is only as reliable as the reading of the question it is given."
 
 ### WP5 — Sachs roster (Faizah) — Tue Dec 8
@@ -311,7 +310,7 @@ scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
   - `data/sachs/README.md`, recording every inclusion and exclusion.
 - **Caveats for the report:**
   - It is **one source group**, so it is a case study, not broad confirmation.
-  - Claude may know this network from training (memorization risk), so E1 (names only) vs. E2 (anonymous data) becomes a finding.
+  - The hosted models may know this network from training (memorization risk), so E1 (names only) vs. E2 (anonymous data) becomes a finding.
   - Skewed data and feedback loops break ANM's assumptions.
 
 ### WP6 — Frozen ANM on Sachs (Anish) — Wed Dec 9
@@ -319,10 +318,10 @@ scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
 - Pre-register the noise-spread check (`evaluation/anm_real_noise.py`). Report how many pairs break the equal-noise assumption and whether ANM is wrong more often on them. Descriptive counts only.
 - **Offline (DX-B1):** a risk–coverage curve over margin size on the saved 17 + 38 decisions. State in the report that the margin is a **preference, not a probability**.
 
-### WP7 — Track B packages and runs (Kris: packages and runner; Vaishak: live runs) — Wed Dec 9
+### WP7 — Track B packages and runs (Kris: packages and runner; live runs: owner to confirm Tue, not Vaishak) — Wed Dec 9
 - Build E1–E4 for Sachs with `discovery/evidence.py` / `study.py`, using the same orientation rules and row display.
-- Generalize `scripts/run_final_track_b_38.py` into `scripts/run_track_b_holdout.py --dataset sachs --config …`. Use `model_from_config_file()` so the Claude configs work.
-- Run E1–E4 × S0 on 8B thinking-off and Claude thinking-off (Claude × 3 repeats if the budget allows): about 136 calls per model per repeat. Run S1/S2 only if time allows.
+- Generalize `scripts/run_final_track_b_38.py` into `scripts/run_track_b_holdout.py --dataset sachs --config …`. Use Kris's `model_from_config_file()` so the hosted-model configs work.
+- Run E1–E4 × S0 on `gpt-5.6-luna` × 3 repeats (Grok if time): about 136 calls per repeat. Compare with the saved 8B Tübingen runs; don't rerun the 8B. Run S1/S2 only if time allows.
 - Output to `artifacts/final-delivery/sachs/`.
 - **Optional, only if the core runs finish by Wed noon:**
   - **E4w arm:** ANM plus the cue-study-v3 warning wording.
@@ -337,7 +336,7 @@ scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
   - E1 vs. E2 (memorization).
 - Sachs has no source weights, so report unweighted counts with a bootstrap over pairs, labeled exploratory.
 
-### WP9 — Offline diagnostics (Arunima: DX-A1; Anish: DX-B1; Vaishak: DX-B2) — Tue/Wed, no compute
+### WP9 — Offline diagnostics (Arunima: DX-A1; Anish: DX-B1 and DX-B2) — Tue/Wed, no compute
 - **DX-A1:** hand-label the 48 traces using the categories in §2, with a second person checking 10 of them.
 - **DX-B2:** inspect the 3 correct answers the checker removed. If they were removed for number formatting, recommend a tolerance change for **future** runs only; don't apply it to frozen runs.
 - Diagnostics D1–D3 from the midterm go into the report at about 0.5 page with one figure, plus the Sachs noise check as their real-data link.
@@ -349,7 +348,7 @@ scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
 |---|---|---|---|
 | 1 | Intro: motivation, the drug example, the trust claim, responses to the professor | 0.6 | Kris / Vaishak |
 | 2 | System and setup in plain words; two-track figure | 0.4 | Kris / Arunima |
-| 3 | Track A: the witness example; **prompting vs. misreading** (Table A); the question check | 1.0 | Arunima (+Vaishak) / Anish |
+| 3 | Track A: the witness example; the stronger model on the pilot (P0); **prompting vs. misreading** (Table A); the question check | 1.0 | Arunima / Anish |
 | 4 | Track B: Tübingen + Sachs + model comparison (Table B) | 0.9 | Faizah / Kris |
 | 5 | Why answers go wrong: D1–D3 + the Sachs noise check | 0.6 | Anish (+Vaishak) / Faizah |
 | 6 | Limits, deployment implication, conclusion | 0.5 | Vaishak / Arunima |
@@ -368,11 +367,11 @@ scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
 ### WP11 — Reproducibility (Kris; final check by Vaishak) — Thu Dec 10
 1. Merge to `main` via a PR, fold `readme_new.md` into `README.md`, and tag `v1.0-final`.
 2. README "reproduce in 3 commands":
-   - `uv sync --extra anm --extra claude`
+   - `uv sync --extra anm`
    - `bash scripts/verify-final.sh` (no model calls)
    - one command per live experiment
 3. `verify-final.sh` checks the hashes of the holdout, the Sachs roster and the new artifacts. CI must pass.
-4. State in the README that Claude runs can't be made repeatable, so the saved outputs are the record.
+4. State in the README that hosted-model runs can't be made exactly repeatable, so the saved raw outputs are the record.
 
 ---
 
@@ -380,13 +379,13 @@ scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
 
 | When | Must be true |
 |---|---|
-| **Tue Dec 8, noon** | Decided: whose Claude account runs the jobs; DSMLP booked; whether an appendix is allowed |
+| **Tue Dec 8, noon** | Everyone running models has a personal key from Kris and passes `doctor --probe`; Track B live-run owner confirmed; whether an appendix is allowed |
 | **Tue Dec 8, night** | WP0 frozen and hashed; WP1 smoke passed; WP2 holdout + WP5 roster frozen; writing started |
 | **Wed Dec 9** | WP3, WP6, WP7 runs. **11 pm: results freeze** (unfinished runs are dropped) |
 | **Thu Dec 10** | WP4, WP8 tables by noon; full draft 6 pm; 4-page cut, plain-language pass, clean-clone check, tag. **Done by night** |
 | **Fri Dec 11** | Buffer only; submit |
 
-**Budget:** Claude about $20–40 in total (set a spending cap in the Claude Console). DSMLP about 4–6 GPU-hours.
+**Budget:** hosted models, an estimated $10–30 in total across both tracks (measured in the smoke tests). The client gives soft reminders; each key's provider limit is the hard cap. No DSMLP.
 
 ---
 
@@ -394,8 +393,8 @@ scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
 
 | Risk | Fallback |
 |---|---|
-| Claude errors, rate limits or schema rejection | The SDK retries; use `structured_output: none`; after Wed noon, fall back to R3 and say so |
-| DSMLP unavailable | Run R0/R2/O1 on Claude instead, so prompting vs. misreading is still measured within one model; state that the 8B comparison is missing |
+| `gpt-5.6-luna` errors, rate limits or schema rejection | The client retries network errors; ask Kris about `strict_schema`; after Wed noon, run the core rungs on Grok and say so |
+| Key limit reached | Ask Kris to raise it; meanwhile finish the core rungs with fewer repeats and report how many |
 | Sachs labels disputed | Keep only edges everyone agrees on; fewer pairs is fine; report the exact number |
 | v2 or Fix 3 doesn't help | That's a result. O1/O2 and the unrecognized rate show why |
 | Page overflow | Cut D2/D3 first, then related work. Keep Tables A and B and the witness example |
@@ -408,7 +407,7 @@ scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
 |---|---|---|
 | F1 | Corrective feedback + retries | **Conflicts** with the "generate once, never retry" design, and risks leaking the right operation. Later: a separately logged stage whose feedback comes only from question-wording rules; report first-try and after-retry results separately |
 | F2 | Oracle rungs | **Already built** (O1/O2). Add an answerability rung only if needless abstention dominates |
-| F3 | Larger models / thinking | Track B thinking was done (didn't fix copying); Track A is in R3/R5. Memorization risk: check E1 |
+| F3 | Larger models / thinking | Track B thinking was done on the 8B (didn't fix copying); the stronger model is now `gpt-5.6-luna` (P0 and all rungs). Memorization risk: check E1 |
 | F4 | Uncertainty warnings | **Duplicate** of cue study v3. Use its numbers as the baseline |
 | F5 | ANM withholding rules | **Duplicate and risky:** already replayed on opened data. Freeze on fresh synthetic data, then test on new real data (after the course) |
 | F6 | "Direction must follow the method output" | **Questionable:** rewards copying ANM. Instead: if the answer cites ANM, it must agree with the citation; disagreement is allowed when stated |
@@ -422,7 +421,7 @@ scripts/run_track_a_ladder.sh data/holdout/track_a_holdout.jsonl \
 
 ## 7. After the course (not for this report)
 - **ANM reliability:** freeze release/withhold rules on a fresh synthetic panel (assumptions held vs. broken), then test once on new real data with a coverage floor fixed in advance (for example ≥ 40%).
-- **Across models:** full Track B on Claude, plus a second model family; hint study v2 under a new frozen protocol.
+- **Across models:** full Track B on more model families; hint study v2 under a new frozen protocol on the hosted models.
 - **Verification levels 3–5 (Track B):**
   - the answer agrees with its own justification;
   - statistical adequacy, reusing the ANM adequacy outputs;
