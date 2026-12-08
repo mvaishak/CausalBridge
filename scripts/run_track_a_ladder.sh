@@ -4,7 +4,8 @@
 #   scripts/run_track_a_ladder.sh MODEL INPUT.jsonl GOLD_QUERIES.jsonl OUTPUT_DIR [RUNG ...]
 #
 # MODEL is luna (configs/track-a-gpt-5.6-luna.json, needs OPENAI_API_KEY) or
-# grok (configs/track-a-grok-4.20.json, needs XAI_API_KEY).
+# grok (configs/track-a-grok-4.20.json, needs XAI_API_KEY). luna-strict is luna with
+# OpenAI's strict format mode on (configs/track-a-gpt-5.6-luna-strict.json).
 # INPUT is benchmark rows (projected with --benchmark-rows). GOLD_QUERIES is the
 # evaluator file with case_id and query; only O1 reads it, and only its query field.
 # With no RUNG arguments all four core rungs run: R0 R2 O1 O2. Extra: R1.
@@ -24,7 +25,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [[ $# -lt 4 ]]; then
-  sed -n '2,24p' "$0"
+  sed -n '2,26p' "$0"
   exit 2
 fi
 model=$1 input=$2 gold=$3 out=$4
@@ -32,7 +33,8 @@ shift 4
 case $model in
   luna) config=configs/track-a-gpt-5.6-luna.json ;;
   grok) config=configs/track-a-grok-4.20.json ;;
-  *) echo "MODEL must be luna or grok, not: $model" >&2; exit 2 ;;
+  luna-strict) config=configs/track-a-gpt-5.6-luna-strict.json ;;
+  *) echo "MODEL must be luna, luna-strict or grok, not: $model" >&2; exit 2 ;;
 esac
 rungs=("$@")
 [[ ${#rungs[@]} -eq 0 ]] && rungs=(R0 R2 O1 O2)
