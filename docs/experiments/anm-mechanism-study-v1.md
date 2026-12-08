@@ -110,3 +110,7 @@ All 16 preflight and 192 main cells succeeded. The [interpretation report](../re
 and [frozen bundle](../../artifacts/anm-mechanism-study-20261121/README.md) report
 all conditions and limits. Source, raw requests/results and diagnostic vectors are
 included so later code changes need not force a new numerical experiment.
+
+A later prepared suite covers ambiguity, weak signals, confounding, selection,
+measurement error, mediation, serial dependence, and feedback. It does not
+rescore this study. See [controlled mechanisms v1](controlled-mechanisms-v1.md).
