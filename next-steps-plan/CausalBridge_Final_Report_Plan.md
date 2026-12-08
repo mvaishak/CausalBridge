@@ -1,29 +1,30 @@
 # CausalBridge Final Report — Part 1: One-Page Plan
 
 ## Where we stand
-- **Final deliverable:** reproducible code + a report of **at most 4 pages** (excluding references), worth 35%. It needs a defensible conclusion with explicit boundaries and full provenance (prompts, seeds, configs, raw outputs).
-- **Professor's open feedback:** the scope is narrow (given a DAG, saying X→Y is reasonable) and the writing needs less jargon and more examples. The midterm promised **a dataset the model has not seen and a stronger model**.
-- **TA's question:** "Is Track A just bad prompting?" **The saved traces say: largely yes.** We must measure this and report it honestly.
+- **Final deliverable:** reproducible code + a report of **≤ 4 pages** (excl. references), worth 35%, with a defensible conclusion and full provenance.
+- **Professor:** scope is narrow; less jargon, more examples. The midterm promised **an unseen dataset and a stronger model**.
+- **TA:** "Is Track A just bad prompting?" **Partly.** Prompting explains most lost answers, but **nothing checks the LLM's reading of the question**.
 
 ## What the Track A traces show
 | Finding | Number | Why |
 |---|---|---|
 | The causal tool **actually ran** | **2 / 50** | We barely tested tool-assisted reasoning. |
-| Model abstained **at planning, before any tool** | **23 / 29** answerable | `pipeline.py` stops on a plan-stage abstain; the prompt's "null until the tool has run" reads as a cue to abstain. |
-| `compute_effect` (needed for 37/50) was chosen | **0 / 50** | The prompt never shows the question-type → tool mapping; it exists only in code. |
-| "Does X increase Y?" parsed as `effect_direction` | **3 / 37** | Question types are never defined; no examples. |
-| Path questions parsed and planned right, then abstained | **5 / 6** | Pure protocol loss. |
+| Abstained **before any tool ran** | **23 / 29** answerable | The pipeline stops on a plan-stage abstain; the prompt reads as a cue to abstain. |
+| `compute_effect` chosen (needed: 37) | **0 / 50** | The type → tool mapping exists only in code. |
+| "Does X increase Y?" read as a direction | **3 / 37** | Question types never defined. |
+| Path questions planned right, then abstained | **5 / 6** | Pure protocol loss. |
+| LLM's reading contradicts the question | **41 / 50** | Tool and checker trust that reading, so G006 released a wrong quantity that passed. |
 
-**Bottom line:** the 1/29 result is mostly a **prompt and interface design** failure, not evidence about causal reasoning.
+**Bottom line: two problems.** (1) Most lost answers are prompt/protocol design. (2) Worse: "Does setting X to 1 increase Y?" read as P(Y=1 | do(X=1)) is computed right and passes the checker, which uses the LLM's own reading. Only a **check against the question's wording** catches this.
 
 ## The five must-dos (priority order)
-1. **Track A "is it prompting?" test on fresh questions.** Prompt v2 (types defined with examples, type → tool table, abstain only *after* the tool runs), then change one thing at a time on **new graphs with reworded questions** (core runs R0, R2, O1, R4). G001–G010 become practice data only.
-2. **Stronger model via API:** **Claude Sonnet 5.5**, chosen by the team; client built (§2b). 8B baseline stays on DSMLP, same model.
-3. **New real dataset:** **Sachs et al. 2005** protein signalling (853 rows, 11 proteins, edges backed by lab interventions). Run the unchanged E1–E4 pipeline and frozen ANM.
-4. **Freeze a one-page test plan before any run:** hypotheses, settings, metrics, success thresholds.
-5. **Rewrite the report in 4 plain-language pages** from the midterm LaTeX: one running example per track, a subsection answering the TA, and an explicit trust claim with its limits.
+1. **Track A: prompting vs. interpretation, on fresh questions.** Prompt v2 + abstain only *after* the tool runs, one change at a time (core runs R0, R2, O1, R4) on **new graphs with reworded questions**. Every run also records the **question check (Fix 3, built)**. G001–G010 are practice only.
+2. **Stronger model:** **Claude Sonnet 5.5** via API (client built, §2b); 8B baseline stays on DSMLP.
+3. **New real dataset:** **Sachs et al. 2005** (853 rows, 11 proteins, lab-tested edges); unchanged E1–E4 + frozen ANM.
+4. **Freeze a one-page test plan before any run:** hypotheses, settings, metrics, thresholds.
+5. **Rewrite the report in 4 plain pages:** one running example per track, a TA subsection, a trust claim with limits.
 
-*If time:* ANM + assumption-warning arm on Sachs; checker fixes (D1016, D1018); a second model family.
+*If time:* ANM-warning arm on Sachs; Track B checker fixes (D1016, D1018).
 
 ## Who does what (same owners as before)
 | Person | Previous role | Final-report job |
@@ -39,8 +40,7 @@
 |---|---|
 | **Tue Dec 8** | Test plan, questions, Sachs pairs frozen; patch applied; Claude sign-in works; **start writing** |
 | **Wed Dec 9** | Core runs done (R0, R2, O1, R4; Sachs on 8B + Claude), outputs saved. 11 pm: **results freeze** |
-| **Thu Dec 10** | Full draft by 6 pm; 4-page cut, jargon pass, clean-clone check, tag `v1.0-final`. **Done by night** |
-| **Fri Dec 11** | Buffer only: final read in the morning, then submit (due end of day) |
+| **Thu 10 / Fri 11** | Draft 6 pm; 4-page cut, jargon pass, clean-clone check, tag; **done Thu night**. Fri: buffer, submit |
 
 <div style="page-break-before: always"></div>
 
@@ -51,7 +51,7 @@ These are the questions the professor or TA will ask, and where each one gets an
 
 | # | Gap | Severity | Addressed by |
 |---|---|---|---|
-| G1 | Track A failure is confounded with prompt and protocol design (2/50 tool runs). The TA has already raised this. | **Critical** | §2 ablation ladder |
+| G1 | Track A failure mixes two causes: prompt/protocol design (2/50 tool runs) and misreading the question (41/50 parses disagree with the wording). The TA has already raised this. | **Critical** | §2 ladder separates them (R1/R2 vs O1) |
 | G2 | Single small model (Qwen3-8B, thinking off for main runs). We cannot tell whether the failures are "LLMs" or "this 8B model". | **Critical** | §2, §3 add Claude Sonnet 5.5 |
 | G3 | No untouched real-data holdout: all 38 Tübingen labels were opened, and the docs say "no untouched eligible holdout remained". | **Critical** | §3 Sachs |
 | G4 | Tübingen labels are not intervention-verified. | High | §3 Sachs has intervention-backed edges |
@@ -60,13 +60,14 @@ These are the questions the professor or TA will ask, and where each one gets an
 | G7 | The professor's point that "given a DAG, X→Y is reasonable" is not rebutted. Our Track A questions ask about the *sign or size* of an effect, which a graph alone cannot determine (see the witness). This must be said in one sentence with the drug example. | Medium | §5 report |
 | G8 | Small samples: every interval includes 0. Claims must stay descriptive. Do not write "improves" without a CI that excludes 0. | Medium | §5 report wording |
 | G9 | Repo hygiene: two READMEs (`README.md`, `readme_new.md`); work lives on a `codex/...` branch; the report draft `report/CausalBridge-final.md` is jargon-heavy and dated Nov 20. | Medium | §6 |
-| G10 | The checker validates citations, not causal truth. We could add an answer-form check (a "does X increase Y?" question must receive a sign answer). This is cheap and fixes the G006_sign_complete failure class. | Medium | §2 (P1) |
+| G10 | The pipeline trusts the LLM's reading of the question: tool and checker both work from it, so a misread question gets a correct answer to the wrong question that passes the checker (G006_sign_complete). | **Critical** | §2b Fix 3 (built) |
 
 ## 1. Freeze the protocol (Tue Dec 8, before any run). Owner: Arunima (writes it); all five sign off in the group chat
 **New file:** `docs/research/final-protocol.md`, committed **before** any run. It must contain:
 - **Track A hypotheses:**
   - HA1: fixing the interface (prompt v2 + abstaining after the tool) raises correct-answer yield on answerable holdout questions versus prompt v1.
   - HA2: a stronger model raises yield further.
+  - HA3: the question check (Fix 3) stops releases from misread questions on the **reworded** holdout without blocking correct readings.
   - Safety constraint: at most 1 released answer on unanswerable questions per condition.
 - **Track B hypotheses:**
   - HB1: on Sachs, E4 (with ANM) does not lower wrong-answer yield versus E3.
@@ -78,7 +79,7 @@ These are the questions the professor or TA will ask, and where each one gets an
 - **Dev/test rule:** G001–G010 and all Tübingen pairs are development only. Prompt v2 may be tuned on G001–G010 and nothing else.
 - **Required SHA-256 hashes:** the holdout cases file, the oracle file, and the Sachs roster/label file.
 
-## 2. Track A: "Is it prompting?" (the core new result)
+## 2. Track A: prompting or interpretation? (the core new result)
 
 ### 2a. Fresh holdout. Owner: **Arunima**
 - **File:** `src/causalbridge/benchmark/holdout.py` (new). It reuses `generator.py` and `witness.py`.
@@ -96,12 +97,17 @@ These are the questions the professor or TA will ask, and where each one gets an
   - Use G001–G010 only to check the prompts. **Do not look at holdout outputs while editing.**
 - `src/causalbridge/pipeline.py`: add `abstain_stage: Literal["plan","after_check"]`. With `after_check`, a plan-level abstention is recorded but the tool still runs when its preconditions hold, and the model decides after seeing the result. An abstention for missing evidence still comes from `check_preconditions`, so unanswerable questions remain protected.
 - `src/causalbridge/llm/tool_planner.py`: `canonical_proposal()`, used with `tool_selection="canonical"`, which picks the tool from `CANONICAL_OPERATION`. This is an ablation rung: the LLM only parses the question, and code plans the tool call.
-- `src/causalbridge/verifier/contracts.py` (P1, G10): reject a final answer whose *form* does not match the question's form. For example, a numeric probability returned for a direction question is rejected. Use the type the parser assigned to the original question.
+- **Fix 3, the question check (built):** `src/causalbridge/verifier/question_form.py`. It goes back to the **original question wording**, which nothing else in the pipeline does, and checks the LLM's parsed query against it:
+  - *What is asked:* "Does … increase/affect …?" needs a direction from two interventions; "What is the effect …" needs a size; "probability/chance" needs one intervention's probability; "path" needs reachability.
+  - *Which variable is the cause:* "Does changing Y affect X?" must have Y as the cause.
+  - It reads only the question and the graph's variable names (no labels), never answers or repairs anything, and **never blocks wording it can't read**. Codes: `question_quantity_mismatch` (wrong quantity, e.g. G006), `answer_form_mismatch` (direction vs. size), `variable_role_mismatch`.
+  - `--question-check record` (default) saves the finding in every trace and changes nothing; `enforce` abstains right after parsing. So every rung can be scored with and without it from the same run, at no extra cost (`scripts/replay_question_check.py`).
+  - **Replay on the 50 saved traces:** it flags exactly the 41 parses that disagree with the oracle, stops the one wrong release (G006), and loses no correct answer; the oracle's correct readings all pass. **This is in-sample** (the rules were written from these wordings), so the reworded holdout is the real test.
 - `src/causalbridge/cli.py`: add flags `--prompt-version`, `--abstain-stage`, `--tool-selection canonical`, `--gold-queries` (oracle query, which already exists via `run(query=...)` as `public_query_spec`).
 - **New Claude client** (built): `src/causalbridge/llm/anthropic_client.py`, a new file next to the Ollama client. It calls Claude Sonnet 5.5 through the official `anthropic` SDK with the same JSON schema the pipeline already sends (as structured output). Thinking is off by default (`between_tools`) or adaptive for R5. No temperature or seed is sent, because Claude rejects them. Credentials come from `ant auth login` or `ANTHROPIC_API_KEY` and are **never saved or committed**. Truncated, refused or empty replies fail exactly as they do for Ollama. Any `--config` with `"endpoint": "anthropic_messages"` uses Claude; every other config still uses Ollama. (A generic OpenAI-compatible client, `api_client.py`, is also included but is not used for the report.) Install with `pip install -e '.[claude]'`.
 - **New configs:** `configs/track-a-v2-{8b,8b-think}.json` (Qwen3-8B) and `configs/track-a-v2-api.json` / `track-a-v2-api-think.json` (Claude Sonnet 5.5, thinking off / adaptive).
-- **New scripts:** `scripts/run_track_a_ladder.sh` (runs R0–R5, O1, O2) and `scripts/analyze_track_a_ablation.py` (still to write).
-- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built and included as `next-steps-plan/Track_A_v2_code.patch` (not yet applied to the code). The Claude client is built and included in the same patch (all 1,273 tests pass with the patch applied). The answer-form check in `contracts.py` is not done yet.
+- **New scripts:** `scripts/run_track_a_ladder.sh` (runs R0–R5, O1, O2), `scripts/replay_question_check.py` (Fix 3 on any saved run) and `scripts/analyze_track_a_ablation.py` (still to write).
+- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built and included as `next-steps-plan/Track_A_v2_code.patch` (not yet applied to the code). The Claude client and Fix 3 are built and included in the same patch (all 1,302 tests pass with the patch applied).
 
 ### 2c. Ablation ladder on the holdout. Runs: **Vaishak**. Analysis: **Arunima**
 Each rung changes one thing, so each difference has a clear cause. **Core rungs (must run): R0, R2, O1, R4.** R1, R3, O2 and R5 are extras, run only if time allows.
@@ -119,18 +125,20 @@ Each rung changes one thing, so each difference has a clear cause. **Core rungs 
 
 - **Cost:** 8B ≈ 11 s per question, so about 20 min per rung for 100 questions. Claude is about 150 calls per rung, roughly $2–3 per rung per repeat on Sonnet 5.5 ($2 / $10 per million input/output tokens); measure it on a 5-question smoke run first. **Run R0, R2 and O1 on DSMLP on Wednesday morning while R4 (2–3 repeats) runs on the API.**
 - **Deliverables:**
-  - **Table A** (one row per rung): correct yield on answerable, wrong releases, abstention on unanswerable, execution errors, and the tool-ran rate.
+  - **Table A** (one row per rung): correct yield on answerable, wrong releases, abstention on unanswerable, execution errors, the tool-ran rate, **parse accuracy**, and the same outcomes **with the question check enforced**.
   - **Figure A**: a stacked bar per rung.
   - Optionally, rerun R2 on the old G001–G010 to show the fix on the original set, labelled **"dev, not evidence"**.
 
 **How to score it honestly:**
 - **Same wording vs reworded.** The v2 prompt's examples have the same shape as the original question templates. Report scores on same-template questions and on reworded questions separately; the reworded score is the real test.
+- **Report the question check honestly.** Give its catches and its wrongly blocked answers separately, and how often it could not read the wording ("unrecognized"). Its rules were written from the old templates, so the reworded questions decide whether it works.
 - **Say where abstentions come from.** With `after_check`, correct abstentions on unanswerable questions come from the code's evidence check, not the model. Report this split, so it is clear the LLM's job is to read the question and report the tool's answer.
 - **Small numbers.** About 100 questions (≈60 answerable): compare rungs question by question on the same items (paired counts), and write "suggests", not "improves", unless the interval excludes 0.
 
 **How to report either outcome:**
-- If R2/R5 fixes Track A: "The original failure was mainly an interface failure. A tool is only as reliable as the contract between the model and the tool." This is still a responsible-AI finding.
-- If it does not: "Even with a corrected interface and a much larger model from the same family, ..."
+- The O1 rung (correct reading given) vs. R2 shows how much of the gap is **interpretation**; R1/R2 vs. R0 shows how much is **prompting**.
+- If prompting closes the gap: "Most lost answers came from the interface." If O1 still beats R2/R4 by a lot: "Even a stronger model misreads causal questions, so the system needs an independent check on the reading, not just better prompts."
+- Either way: "A tool is only as reliable as the reading of the question it is given; checking the answer against the model's own reading cannot catch a misreading."
 
 **Either way, this subsection answers the TA's question directly and turns a 1/29 result into a mechanism-level result.**
 

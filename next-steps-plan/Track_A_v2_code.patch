@@ -74,12 +74,110 @@ index 2e5fe56..77bd171 100644
  
  [project.scripts]
  causalbridge = "causalbridge.cli:main"
+diff --git a/scripts/replay_question_check.py b/scripts/replay_question_check.py
+new file mode 100644
+index 0000000..f735603
+--- /dev/null
++++ b/scripts/replay_question_check.py
+@@ -0,0 +1,92 @@
++"""Replay the Fix 3 question check on saved Track A traces (offline, no model calls).
++
++    python scripts/replay_question_check.py TRACES.jsonl[.gz] ORACLE.jsonl OUTPUT.json
++
++For each saved run it re-reads the original question and the model's saved parse, and
++reports what the check would have done. The oracle file is used only afterwards, to
++score the outcome; the check itself never sees it.
++"""
++
++import argparse
++import gzip
++import json
++from collections import Counter
++from pathlib import Path
++
++from causalbridge.schemas import Query, RuntimeCase
++from causalbridge.verifier.question_form import check_question
++
++
++def read_lines(path: Path):
++    opener = gzip.open if path.suffix == ".gz" else open
++    with opener(path, "rt", encoding="utf-8") as source:
++        return [json.loads(line) for line in source if line.strip()]
++
++
++def main(argv=None) -> int:
++    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    parser.add_argument("traces", type=Path)
++    parser.add_argument("oracle", type=Path)
++    parser.add_argument("output", type=Path)
++    args = parser.parse_args(argv)
++    if args.output.exists():
++        parser.error(f"{args.output} exists; choose a new path")
++    oracle = {row["case_id"]: row for row in read_lines(args.oracle)}
++    rows = []
++    for trace in read_lines(args.traces):
++        case = RuntimeCase.model_validate(trace["runtime_case"])
++        verdict = trace["verdict"]
++        released = verdict["response_action"] == "answer"
++        truth = oracle[case.case_id]
++        if trace.get("query") is None:
++            check = None
++        else:
++            check = check_question(case, Query.model_validate(trace["query"]))
++        blocked = check is not None and check.status == "mismatch"
++        correct = released and truth["answerable"] and verdict["answer"] == truth["gold_answer"]
++        rows.append(
++            dict(
++                case_id=case.case_id,
++                question=case.question,
++                answerable=truth["answerable"],
++                parsed_type=(trace.get("query") or {}).get("question_type"),
++                expected_type=truth["query"]["question_type"],
++                check_status=None if check is None else check.status,
++                check_reason=None if check is None else check.reason_code,
++                original_outcome=(
++                    "correct_release" if correct else "wrong_release" if released else "no_release"
++                ),
++                outcome_with_check="no_release" if blocked and released else None,
++            )
++        )
++        if rows[-1]["outcome_with_check"] is None:
++            rows[-1]["outcome_with_check"] = rows[-1]["original_outcome"]
++    summary = dict(
++        cases=len(rows),
++        check=Counter(str(r["check_reason"]) for r in rows),
++        parse_flagged=sum(r["check_status"] == "mismatch" for r in rows),
++        parse_wrong_by_oracle=sum(
++            r["parsed_type"] is not None and r["parsed_type"] != r["expected_type"] for r in rows
++        ),
++        original=Counter(r["original_outcome"] for r in rows),
++        with_check=Counter(r["outcome_with_check"] for r in rows),
++        wrong_releases_stopped=[
++            r["case_id"]
++            for r in rows
++            if r["original_outcome"] == "wrong_release"
++            and r["outcome_with_check"] != r["original_outcome"]
++        ],
++        correct_releases_lost=[
++            r["case_id"]
++            for r in rows
++            if r["original_outcome"] == "correct_release"
++            and r["outcome_with_check"] != r["original_outcome"]
++        ],
++    )
++    args.output.write_text(json.dumps(dict(summary=summary, cases=rows), indent=2) + "\n")
++    print(json.dumps(summary, indent=2))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
 diff --git a/scripts/run_track_a_ladder.sh b/scripts/run_track_a_ladder.sh
 new file mode 100755
-index 0000000..975f7a2
+index 0000000..fe52e7d
 --- /dev/null
 +++ b/scripts/run_track_a_ladder.sh
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,52 @@
 +#!/usr/bin/env bash
 +# Track A ablation ladder: change one setting per rung (see the final protocol).
 +#
@@ -92,12 +190,14 @@ index 0000000..975f7a2
 +# (pip install -e '.[claude]') and sign in with `ant auth login` or set ANTHROPIC_API_KEY.
 +# Claude takes no temperature or seed, so run R4/R5 two or three times into separate
 +# OUTPUT_DIRs and report the spread.
++# Every rung records the Fix 3 question check in its traces (--question-check record), so
++# scripts/replay_question_check.py can score each rung with and without it, no extra calls.
 +# Existing outputs are never overwritten.
 +set -euo pipefail
 +cd "$(dirname "$0")/.."
 +
 +if [[ $# -lt 3 ]]; then
-+  sed -n '2,14p' "$0"
++  sed -n '2,15p' "$0"
 +  exit 2
 +fi
 +input=$1 gold=$2 out=$3
@@ -131,7 +231,7 @@ index 0000000..975f7a2
 +    | tee "$out/$rung.console.log" || echo "$rung exited with status $?" | tee -a "$out/$rung.console.log"
 +done
 diff --git a/src/causalbridge/cli.py b/src/causalbridge/cli.py
-index bf03d38..4a64059 100644
+index bf03d38..3889b5f 100644
 --- a/src/causalbridge/cli.py
 +++ b/src/causalbridge/cli.py
 @@ -7,7 +7,9 @@ from collections import Counter
@@ -157,7 +257,7 @@ index bf03d38..4a64059 100644
              cmd.add_argument(
                  "--benchmark-rows",
                  action="store_true",
-@@ -35,6 +41,31 @@ def parser() -> argparse.ArgumentParser:
+@@ -35,6 +41,38 @@ def parser() -> argparse.ArgumentParser:
              )
              cmd.add_argument("--numeric-tolerance", type=float, default=1e-3)
              cmd.add_argument("--sign-tolerance", type=float, default=1e-9)
@@ -181,6 +281,13 @@ index bf03d38..4a64059 100644
 +                help="canonical = code picks the tool from the question type (ablation O2)",
 +            )
 +            cmd.add_argument(
++                "--question-check",
++                choices=("record", "enforce"),
++                default="record",
++                help="Fix 3: compare the parsed query with the question wording. record = "
++                "save the result only; enforce = abstain when they disagree",
++            )
++            cmd.add_argument(
 +                "--gold-queries",
 +                type=Path,
 +                help="JSONL with case_id and query; skips the parse call (ablation O1). "
@@ -189,7 +296,7 @@ index bf03d38..4a64059 100644
      cmd = commands.add_parser("schemas")
      cmd.add_argument("--output", type=Path, required=True)
      cmd = commands.add_parser("anm-run", help="Save original numeric request, then execute ANM")
-@@ -61,6 +92,22 @@ def export_schemas(folder: Path) -> None:
+@@ -61,6 +99,22 @@ def export_schemas(folder: Path) -> None:
          )
  
  
@@ -212,7 +319,7 @@ index bf03d38..4a64059 100644
  def main(argv: list[str] | None = None) -> int:
      args = parser().parse_args(argv)
      try:
-@@ -98,17 +145,26 @@ def main(argv: list[str] | None = None) -> int:
+@@ -98,17 +152,27 @@ def main(argv: list[str] | None = None) -> int:
                      )
                  print("Scripted fixtures only; these are not LLM evaluation results.")
              else:
@@ -240,12 +347,13 @@ index bf03d38..4a64059 100644
 +                    prompt_version=args.prompt_version,
 +                    abstain_stage=args.abstain_stage,
 +                    tool_selection=args.tool_selection,
++                    question_check=args.question_check,
                  )
 +                gold = read_gold_queries(args.gold_queries) if args.gold_queries else None
                  with args.input.open(encoding="utf-8") as source:
                      for line_number, line in enumerate(source, start=1):
                          if not line.strip():
-@@ -120,7 +176,9 @@ def main(argv: list[str] | None = None) -> int:
+@@ -120,7 +184,9 @@ def main(argv: list[str] | None = None) -> int:
                                  if args.benchmark_rows
                                  else RuntimeCase.model_validate(raw)
                              )
@@ -777,7 +885,7 @@ index 7223e4f..86572ed 100644
      query.bind(case)
      if proposal.query != query:
 diff --git a/src/causalbridge/pipeline.py b/src/causalbridge/pipeline.py
-index 607d452..60b2952 100644
+index 607d452..5df03f1 100644
 --- a/src/causalbridge/pipeline.py
 +++ b/src/causalbridge/pipeline.py
 @@ -1,6 +1,7 @@
@@ -803,12 +911,21 @@ index 607d452..60b2952 100644
  from causalbridge.schemas import (
      Proposal,
      Query,
-@@ -35,9 +37,17 @@ class LLMCall(Record):
+@@ -25,6 +27,7 @@ from causalbridge.schemas import (
+ )
+ from causalbridge.tools.protocol import ToolBackend
+ from causalbridge.verifier.contracts import abstention, check_operation, check_preconditions, verify
++from causalbridge.verifier.question_form import EXPLANATION, QuestionCheck, check_question
+ 
+ 
+ class LLMCall(Record):
+@@ -35,9 +38,20 @@ class LLMCall(Record):
      error: str | None = None
  
  
 +AbstainStage = Literal["plan", "after_check"]
 +ToolSelection = Literal["model", "canonical"]
++QuestionCheckMode = Literal["record", "enforce"]
 +
 +
  class RunTrace(Record):
@@ -818,16 +935,19 @@ index 607d452..60b2952 100644
 +    abstain_stage: AbstainStage = "plan"
 +    tool_selection: ToolSelection = "model"
 +    plan_abstained: bool | None = None
++    question_check_mode: QuestionCheckMode = "record"
++    question_check: QuestionCheck | None = None
      run_id: str = Field(default_factory=lambda: uuid4().hex)
      runtime_case: RuntimeCase
      query_source: str
-@@ -68,7 +78,20 @@ class CausalBridge:
+@@ -68,7 +82,25 @@ class CausalBridge:
          numeric_tolerance=1e-3,
          sign_tolerance=1e-9,
          model_mode="live",
 +        prompt_version: str = PROMPT_VERSION,
 +        abstain_stage: AbstainStage = "plan",
 +        tool_selection: ToolSelection = "model",
++        question_check: QuestionCheckMode = "record",
      ):
 +        """Run settings.
 +
@@ -838,11 +958,15 @@ index 607d452..60b2952 100644
 +            check still abstains on missing evidence in both modes.
 +        tool_selection: "model" lets the LLM plan the tool (original); "canonical" skips
 +            the planning call and uses the fixed question_type -> tool table (ablation O2).
++        question_check: compares the parsed query with the original question wording
++            (Fix 3). "record" (default) saves the result in the trace and changes nothing;
++            "enforce" abstains as soon as the parse contradicts the question. Unrecognised
++            wording never blocks.
 +        """
          import math
  
          if any(not math.isfinite(t) or t < 0 for t in (numeric_tolerance, sign_tolerance)):
-@@ -76,6 +99,12 @@ class CausalBridge:
+@@ -76,6 +108,15 @@ class CausalBridge:
          self.model, self.backend = model, backend
          self.numeric_tolerance, self.sign_tolerance = numeric_tolerance, sign_tolerance
          self.model_mode = model_mode
@@ -851,23 +975,27 @@ index 607d452..60b2952 100644
 +            raise ValueError("abstain_stage must be 'plan' or 'after_check'")
 +        if tool_selection not in ("model", "canonical"):
 +            raise ValueError("tool_selection must be 'model' or 'canonical'")
++        if question_check not in ("record", "enforce"):
++            raise ValueError("question_check must be 'record' or 'enforce'")
 +        self.abstain_stage, self.tool_selection = abstain_stage, tool_selection
++        self.question_check = question_check
  
      def run(self, case: RuntimeCase, *, query: Query | None = None) -> RunTrace:
          started = perf_counter()
-@@ -90,7 +119,11 @@ class CausalBridge:
+@@ -90,7 +131,12 @@ class CausalBridge:
              generation_config=getattr(self.model, "config", None),
              numeric_tolerance=self.numeric_tolerance,
              sign_tolerance=self.sign_tolerance,
 +            prompt_version=self.prompt_version,
 +            abstain_stage=self.abstain_stage,
 +            tool_selection=self.tool_selection,
++            question_check_mode=self.question_check,
          )
 +        version = self.prompt_version
  
          def finish(verdict, failure_stage=None):
              def total(field):
-@@ -134,15 +167,19 @@ class CausalBridge:
+@@ -134,15 +180,27 @@ class CausalBridge:
          stage = "parse"
          try:
              if query is None:
@@ -875,6 +1003,14 @@ index 607d452..60b2952 100644
 +                query = generate(stage, query_messages(case, version), Query)
                  state["query"] = query
              query.bind(case)
++            checked = check_question(case, query)
++            state["question_check"] = checked
++            if self.question_check == "enforce" and checked.status == "mismatch":
++                return finish(
++                    abstention(
++                        "wrong_operation", checked.reason_code, EXPLANATION[checked.reason_code]
++                    )
++                )
              stage = "plan"
 -            plan = generate(stage, plan_messages(case, query), Proposal)
 +            if self.tool_selection == "canonical":
@@ -890,7 +1026,7 @@ index 607d452..60b2952 100644
                  return finish(
                      abstention(
                          "unsupported",
-@@ -173,7 +210,15 @@ class CausalBridge:
+@@ -173,7 +231,15 @@ class CausalBridge:
              if result.error is not None:
                  return finish(verify(query, plan, request, result, case), stage)
              stage = "interpret"
@@ -907,6 +1043,151 @@ index 607d452..60b2952 100644
              state["final_proposal"] = final
              if (
                  final.query != plan.query
+diff --git a/src/causalbridge/verifier/question_form.py b/src/causalbridge/verifier/question_form.py
+new file mode 100644
+index 0000000..11dc550
+--- /dev/null
++++ b/src/causalbridge/verifier/question_form.py
+@@ -0,0 +1,139 @@
++"""Check the LLM's reading of a question against the question's own words (Fix 3).
++
++Every later stage (planner, tool, verifier) works from the LLM's parsed ``Query``. If
++the LLM misreads the question, the tool computes the wrong quantity correctly and the
++operation check passes, because it compares against that same parse. This module is
++the one place that goes back to the original wording.
++
++It reads only the question text and the graph's node names; it never sees benchmark
++labels. It is deliberately conservative: when the wording is not recognised it reports
++``unrecognized`` and blocks nothing, so it cannot turn a question it cannot read into
++a refusal. It does not answer the question or repair the parse; the LLM's reading is
++either confirmed or flagged.
++
++Known limit: the rules were written against templated benchmark questions. Reworded
++questions must be tested before claiming they generalise.
++"""
++
++import re
++from typing import Literal
++
++from causalbridge.schemas import Query, Record, RuntimeCase
++
++QuestionForm = Literal[
++    "direction", "magnitude", "probability", "reachability", "adjustment", "unrecognized"
++]
++
++# What the question asks for -> the parsed question_type that answers it.
++REQUIRED_TYPE = {
++    "direction": "effect_direction",
++    "magnitude": "effect_magnitude",
++    "probability": "intervention_probability",
++    "reachability": "reachability",
++    "adjustment": "adjustment_validity",
++}
++# Comparisons of two interventions (do(X=1) vs do(X=0)); the rest are single quantities.
++COMPARISON = {"effect_direction", "effect_magnitude"}
++
++_YES_NO = r"^\s*(does|do|did|would|will|can|could|is|are|might)\b"
++_EFFECT_VERB = (
++    r"\b(increase|increases|decrease|decreases|raise|raises|lower|lowers|reduce|reduces|"
++    r"affect|affects|change|changes|influence|influences)\b"
++)
++_ACTION = r"(?:increasing|decreasing|raising|lowering|changing|setting|intervening on|forcing)"
++_NAME = r"([A-Za-z_][A-Za-z0-9_]*)"
++
++
++class QuestionCheck(Record):
++    form: QuestionForm
++    status: Literal["pass", "mismatch", "unrecognized"]
++    reason_code: str
++    required_type: str | None = None
++    cause: str | None = None
++    outcome: str | None = None
++
++
++def question_form(question: str) -> QuestionForm:
++    text = question.strip().lower()
++    if re.search(r"\bdirected path\b|\bpath from\b|\breachable\b|\breach(es|ed)?\b", text):
++        return "reachability"
++    if re.search(r"\badjust|\bback-?door\b|\bcontrol(ling)? for\b", text):
++        return "adjustment"
++    # Yes/no question about an effect. Checked before "probability" so that
++    # "Does setting X to 1 increase the probability that Y = 1?" is a comparison.
++    if re.search(_YES_NO, text) and re.search(_EFFECT_VERB, text):
++        return "direction"
++    if re.search(
++        r"\bhow much\b|\bby how much\b|\bwhat is the (average |causal |total )?effect\b"
++        r"|\bsize of the effect\b|\bhow (large|big|strong)\b",
++        text,
++    ):
++        return "magnitude"
++    if re.search(r"\bprobability\b|\bchance\b|\blikel(y|ihood)\b|\bp\s*\(", text):
++        return "probability"
++    return "unrecognized"
++
++
++def _roles(question: str, nodes: set[str]) -> tuple[str | None, str | None]:
++    """Cause and outcome named in the question, if they are graph variables."""
++    patterns = (
++        rf"\bpath from {_NAME} to {_NAME}",
++        rf"\beffect of (?:{_ACTION} )?{_NAME}\b.*?\bon {_NAME}",
++        rf"\b{_ACTION} {_NAME}\b.*?{_EFFECT_VERB}(?: the probability (?:that|of) )?\s*{_NAME}",
++        rf"\bprobability (?:that|of) {_NAME}\b.*?\b(?:set|force|setting|forcing) {_NAME}",
++        rf"\bp\s*\(\s*{_NAME}\s*=\s*[01]\s*\|\s*do\s*\(\s*{_NAME}",
++    )
++    for index, pattern in enumerate(patterns):
++        match = re.search(pattern, question, flags=re.IGNORECASE)
++        if not match:
++            continue
++        names = [g for g in match.groups() if g is not None]
++        names = [g for g in names if g.lower() not in _VERB_WORDS]
++        if len(names) < 2:
++            continue
++        first, second = names[0], names[-1]
++        # Probability phrasings name the outcome first.
++        cause, outcome = (second, first) if index >= 3 else (first, second)
++        lookup = {n.lower(): n for n in nodes}
++        cause, outcome = lookup.get(cause.lower()), lookup.get(outcome.lower())
++        if cause and outcome and cause != outcome:
++            return cause, outcome
++    return None, None
++
++
++_VERB_WORDS = {
++    "increase", "increases", "decrease", "decreases", "raise", "raises", "lower", "lowers",
++    "reduce", "reduces", "affect", "affects", "change", "changes", "influence", "influences",
++}  # fmt: skip
++
++
++def check_question(case: RuntimeCase, query: Query) -> QuestionCheck:
++    """Compare the parsed query with what the original question asks for."""
++    form = question_form(case.question)
++    if form == "unrecognized":
++        return QuestionCheck(form=form, status="unrecognized", reason_code="form_unrecognized")
++    required = REQUIRED_TYPE[form]
++    cause, outcome = _roles(case.question, set(case.graph_nodes))
++    found = dict(form=form, required_type=required, cause=cause, outcome=outcome)
++    if query.question_type != required:
++        both_comparisons = query.question_type in COMPARISON and required in COMPARISON
++        code = "answer_form_mismatch" if both_comparisons else "question_quantity_mismatch"
++        return QuestionCheck(status="mismatch", reason_code=code, **found)
++    if cause and outcome and (query.cause, query.outcome) != (cause, outcome):
++        return QuestionCheck(status="mismatch", reason_code="variable_role_mismatch", **found)
++    return QuestionCheck(status="pass", reason_code="question_consistent", **found)
++
++
++EXPLANATION = {
++    "question_quantity_mismatch": (
++        "The parsed question asks for a different quantity than the original wording "
++        "(for example one intervention's probability instead of a comparison of two)."
++    ),
++    "answer_form_mismatch": (
++        "The parsed question would answer in a different form than the original asks "
++        "for (a direction instead of a size, or the reverse)."
++    ),
++    "variable_role_mismatch": (
++        "The parsed cause and outcome differ from the variables the question names."
++    ),
++}
 diff --git a/tests/test_anthropic_client.py b/tests/test_anthropic_client.py
 new file mode 100644
 index 0000000..e261129
@@ -1290,6 +1571,189 @@ index 0000000..175b626
 +    reloaded = RunTrace.model_validate_json(saved)
 +    assert reloaded.generation_config.model == "qwen/qwen3-test"
 +    assert reloaded.generation_config.base_url == BASE["base_url"]
+diff --git a/tests/test_question_form.py b/tests/test_question_form.py
+new file mode 100644
+index 0000000..3c05afe
+--- /dev/null
++++ b/tests/test_question_form.py
+@@ -0,0 +1,177 @@
++import gzip
++import json
++from pathlib import Path
++
++import pytest
++
++from causalbridge.pipeline import CausalBridge, RunTrace
++from causalbridge.schemas import Proposal, Query, RuntimeCase
++from causalbridge.tools.reference import ReferenceBackend
++from causalbridge.verifier.question_form import check_question, question_form
++from tests.test_pipeline import ScriptedModel, candidate
++
++ROOT = Path(__file__).resolve().parents[1]
++LIVE = ROOT / "artifacts/final-delivery/track-a-live"
++
++
++@pytest.mark.parametrize(
++    ("question", "form"),
++    [
++        # The benchmark's own wordings.
++        ("Does increasing X increase Y?", "direction"),
++        ("Does increasing N1 affect N2?", "direction"),
++        ("Does changing Y from 0 to 1 affect X?", "direction"),
++        ("What is the effect of changing N0 from 0 to 1 on N2?", "magnitude"),
++        ("Is there a directed path from X to Y?", "reachability"),
++        # Reworded questions the rules were not written from.
++        ("Does setting X to 1 increase Y?", "direction"),
++        ("Does setting X to 1 increase the probability that Y = 1?", "direction"),
++        ("Would forcing A to 1 lower B?", "direction"),
++        ("By how much does Y change if we set X from 0 to 1?", "magnitude"),
++        ("What is the probability that Y = 1 if we set X to 1?", "probability"),
++        ("What is P(Y=1 | do(X=1))?", "probability"),
++        ("Is {Z} a valid adjustment set for the effect of X on Y?", "adjustment"),
++        ("Can Y be reached from X along directed edges?", "reachability"),
++        ("Tell me about X and Y.", "unrecognized"),
++    ],
++)
++def test_question_forms(question, form):
++    assert question_form(question) == form
++
++
++def case(question, nodes=("X", "Y")):
++    return RuntimeCase(case_id="c", graph_nodes=nodes, graph_edges=(), question=question)
++
++
++def test_the_x_to_y_example_is_flagged():
++    # "Does setting X to 1 increase Y?" read as P(Y=1 | do(X=1)): one probability
++    # instead of a comparison of do(X=1) and do(X=0).
++    misread = Query(cause="X", outcome="Y", question_type="intervention_probability")
++    check = check_question(case("Does setting X to 1 increase Y?"), misread)
++    assert (check.status, check.reason_code) == ("mismatch", "question_quantity_mismatch")
++    right = Query(cause="X", outcome="Y", question_type="effect_direction")
++    assert check_question(case("Does setting X to 1 increase Y?"), right).status == "pass"
++
++
++def test_direction_versus_size_is_a_separate_code():
++    size = Query(cause="X", outcome="Y", question_type="effect_magnitude")
++    check = check_question(case("Does increasing X increase Y?"), size)
++    assert check.reason_code == "answer_form_mismatch"
++
++
++@pytest.mark.parametrize(
++    ("question", "cause", "outcome"),
++    [
++        ("Does changing Y from 0 to 1 affect X?", "Y", "X"),
++        ("What is the probability that Y = 1 if we set X to 1?", "X", "Y"),
++        ("What is P(Y=1 | do(X=1))?", "X", "Y"),
++        ("Is there a directed path from Y to X?", "Y", "X"),
++    ],
++)
++def test_swapped_roles_are_flagged(question, cause, outcome):
++    form = question_form(question)
++    qtype = {
++        "direction": "effect_direction",
++        "probability": "intervention_probability",
++        "reachability": "reachability",
++    }[form]
++    swapped = Query(cause=outcome, outcome=cause, question_type=qtype)
++    assert check_question(case(question), swapped).reason_code == "variable_role_mismatch"
++    right = Query(cause=cause, outcome=outcome, question_type=qtype)
++    assert check_question(case(question), right).status == "pass"
++
++
++def test_unrecognized_wording_never_blocks():
++    query = Query(cause="X", outcome="Y", question_type="intervention_probability")
++    check = check_question(case("Tell me about X and Y."), query)
++    assert check.status == "unrecognized"
++
++
++def test_names_outside_the_graph_skip_the_role_check():
++    query = Query(cause="X", outcome="Y", question_type="effect_direction")
++    check = check_question(case("Does increasing smoking increase cancer?"), query)
++    assert check.status == "pass" and check.cause is None
++
++
++def test_correct_readings_of_all_50_benchmark_questions_pass():
++    oracle = {}
++    for line in (LIVE / "oracle.jsonl").read_text().splitlines():
++        row = json.loads(line)
++        oracle[row["case_id"]] = Query.model_validate(row["query"])
++    with gzip.open(LIVE / "traces.jsonl.gz", "rt") as source:
++        cases = [RuntimeCase.model_validate(json.loads(t)["runtime_case"]) for t in source]
++    assert len(cases) == 50
++    for item in cases:
++        assert check_question(item, oracle[item.case_id]).status == "pass", item.case_id
++
++
++def probability_case(toy):
++    return toy.model_copy(update={"question": "Does setting X to 1 increase Y?"})
++
++
++def misread_outputs():
++    misread = Query(cause="X", outcome="Y", question_type="intervention_probability")
++    plan = Proposal(
++        query=misread,
++        requested_operation="compute_intervention",
++        proposed_tool="compute_intervention",
++    ).model_dump_json()
++    final = Proposal(
++        query=misread,
++        requested_operation="compute_intervention",
++        proposed_tool="compute_intervention",
++        proposed_answer=0.7,
++    ).model_dump_json()
++    return misread.model_dump_json(), plan, final
++
++
++def test_record_mode_saves_the_finding_and_changes_nothing(toy):
++    trace = CausalBridge(ScriptedModel(*misread_outputs()), ReferenceBackend()).run(
++        probability_case(toy)
++    )
++    # The original pipeline releases the wrong quantity, exactly as in G006.
++    assert trace.verdict.status == "verified"
++    assert trace.question_check.reason_code == "question_quantity_mismatch"
++    assert trace.question_check_mode == "record"
++
++
++def test_enforce_mode_stops_before_planning(toy):
++    model = ScriptedModel(*misread_outputs())
++    trace = CausalBridge(model, ReferenceBackend(), question_check="enforce").run(
++        probability_case(toy)
++    )
++    assert trace.verdict.response_action == "abstain"
++    assert trace.verdict.reason_code == "question_quantity_mismatch"
++    assert [c.stage for c in trace.calls] == ["parse"]
++    assert RunTrace.model_validate_json(trace.model_dump_json()) == trace
++
++
++def test_enforce_mode_still_answers_a_correct_reading(toy, query):
++    model = ScriptedModel(
++        query.model_dump_json(), candidate(query), candidate(query, proposed_answer="positive")
++    )
++    trace = CausalBridge(model, ReferenceBackend(), question_check="enforce").run(toy)
++    assert trace.verdict.answer == "positive"
++    assert trace.question_check.status == "pass"
++
++
++def test_archived_traces_still_load():
++    with gzip.open(LIVE / "traces.jsonl.gz", "rt") as source:
++        first = RunTrace.model_validate_json(source.readline())
++    assert first.question_check is None and first.question_check_mode == "record"
++
++
++def test_bad_mode_is_rejected():
++    with pytest.raises(ValueError):
++        CausalBridge(ScriptedModel(), ReferenceBackend(), question_check="sometimes")
++
++
++def test_replay_on_saved_run(tmp_path):
++    from scripts.replay_question_check import main
++
++    out = tmp_path / "replay.json"
++    assert main([str(LIVE / "traces.jsonl.gz"), str(LIVE / "oracle.jsonl"), str(out)]) == 0
++    summary = json.loads(out.read_text())["summary"]
++    assert summary["parse_flagged"] == summary["parse_wrong_by_oracle"] == 41
++    assert summary["wrong_releases_stopped"] == ["G006_sign_complete"]
++    assert summary["correct_releases_lost"] == []
 diff --git a/tests/test_track_a_v2.py b/tests/test_track_a_v2.py
 new file mode 100644
 index 0000000..c1f574d

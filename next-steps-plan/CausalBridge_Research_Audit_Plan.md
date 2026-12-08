@@ -30,7 +30,7 @@ All counts come from the repo's experiment registry, evidence ledger and review 
 | 1. Track A tool use | (a) Sort all 50 saved traces into failure types, offline. (b) Run the ladder R0 / R2 / O1 / R4 to split the blame between interpretation and planning. (c) Re-test the best setup on **newly generated** questions. | Corrective-feedback retries; paraphrased wording; more graph families |
 | 2. ANM reliability | Offline only: risk–coverage curves on the saved 17 + 38 decisions. Report clearly that the margin is not a probability. | Adequacy rules frozen on synthetic data, then tested on a new real dataset |
 | 3. Models and datasets | Claude Sonnet 5.5 on Track A (rung R4). Optionally, run the **prepared** 96-call synthetic cue study on Qwen3-8B. | Full cross-model Track B; new real dataset (Sachs, with caveats) |
-| 4. Verification | Add the "does the answer's form match the question?" check (Fix 3) and replay it on the saved traces. Report what it catches and what it wrongly blocks. | Levels 3–5 (logic, statistical adequacy, sufficiency) for Track B |
+| 4. Verification | The question check (Fix 3) is built; replayed on the saved traces it stops G006 and blocks nothing correct (in-sample). Score it on the reworded holdout. | Levels 3–5 (logic, statistical adequacy, sufficiency) for Track B |
 
 **Stronger model: Claude Sonnet 5.5** (`claude-sonnet-5-5`), confirmed by the team; the Claude client is built. Two caveats:
 - The Qwen3-8B baseline must stay *exactly* the same model as before, so its comparisons hold. One last DSMLP session (small GPU class) covers R0, R2 and O1.
@@ -56,8 +56,9 @@ All counts come from the repo's experiment registry, evidence ledger and review 
      - Prompt v2.0.
      - Logging of the stage where the model abstained.
      - Oracle rungs: O1 hands the model the correct query type; O2 hands it the correct tool.
-     - A hosted-API client and the ladder script.
-     - 1258 tests pass with the patch applied.
+     - The Claude Sonnet 5.5 client and the ladder script.
+     - **Fix 3, the question check** (built Dec 7): compares the LLM's parsed query with the original question wording.
+     - 1302 tests pass with the patch applied.
 2. **Already tested**
    - One live run: Qwen3-8B, thinking off, 50 questions (29 answerable, 21 unanswerable).
    - Results:
@@ -70,23 +71,26 @@ All counts come from the repo's experiment registry, evidence ledger and review 
    - Thinking mode has **not** been tested on Track A.
 3. **What the evidence supports**
    - The weak point is *before* the tool runs: understanding the question and planning. The math itself is fine.
+   - **Two separate problems.** Most lost answers come from prompting and protocol (abstaining before the tool). The dangerous one is interpretation: **every later stage trusts the LLM's reading of the question**, and nothing compared it with the question itself. A misreading therefore turns into a confident wrong answer that passes the checker.
    - The tool ran on only 2 of 50 questions. The intervention tool's numbers are correct for the inputs it receives (validated at level V4 for the witness).
    - **Example of a "correct" calculation that answers the wrong question** (G006_sign_complete):
      - The user asks: "Does setting X to 1 increase Y?"
      - The model computes P(Y=1 | do(X=1)), one number.
      - The tool computes it correctly, and the checker passes it, because the checker compares the operation against the model's *own* reading of the question.
      - Answering the question actually needs a comparison: do(X=1) versus do(X=0).
+   - A better prompt can make misreadings rarer, but cannot catch the ones that remain. That needs an independent check against the question's wording (Fix 3).
+   - **Fix 3 replay on the 50 saved traces:** it flags exactly the 41 parses whose type disagrees with the oracle, stops the one wrong release (G006) and blocks no correct answer. This is **in-sample**: the rules were written from these templated wordings.
 4. **Still unresolved**
    - How the failures split between misreading, wrong planning and needless abstention. We have only the overall count (23 of 29 answerable never reached a tool).
    - Whether a stronger model or thinking mode helps.
-   - Whether any fix holds up on new wording and new graphs.
+   - Whether any fix holds up on new wording and new graphs. For Fix 3 especially: does it still read reworded questions, and how often does it say "unrecognized"?
 5. **Prepared but not run.** The ladder (R0, R2, O1, R4, plus extras R1, R3, O2, R5) is built and tested, with no live results yet.
 6. **Most useful diagnostics**
    - (i) **Offline, free:** hand-sort the 48 non-correct traces into: misread question / right reading but wrong operation / wrongly said "not answerable" / malformed output.
    - (ii) **Rung O1 vs R2:** how much is gained by giving the model the right query type? A large jump means misreading is the main problem.
    - (iii) **Rung O2:** what is left once both reading and tool choice are given? That remaining gap is answer-writing.
 7. **Changes that are justified now**
-   - Fix 3, the answer-form check against the *original question wording*. "Increase/decrease" questions must get a direction from two interventions; "probability/chance" questions must get a number.
+   - Fix 3, the question check against the *original question wording* (**now built**). "Increase/decrease" questions must get a direction from two interventions; "what is the effect" a size; "probability/chance" one intervention's probability; and the cause must be the variable the question changes. Every rung records it, so it can be scored with and without enforcement at no extra cost.
    - Clearer descriptions of each operation, already in prompt v2.
    - **Wait on corrective retries** until the diagnostics show which errors a retry could actually fix. See Part 3, flags F1 and F2.
 8. **Data, models and compute**
@@ -226,10 +230,10 @@ All counts come from the repo's experiment registry, evidence ledger and review 
 4. **Still unresolved**
    - Levels 2–5: matches the question, consistent with itself, statistically adequate, enough evidence.
    - How often the strict rules wrongly block correct answers.
-5. **Prepared but not run.** Nothing beyond Fix 3, which is designed but not built.
+5. **Prepared but not run.** Fix 3 is built and replayed offline, but not yet run live or on reworded questions.
 6. **Most useful diagnostics**
    - (i) Look at the 3 correct answers that were wrongly rejected. Were the rules too strict on number formats?
-   - (ii) Replay Fix 3 on all 50 saved Track A traces. Does it catch G006? Does it block anything correct?
+   - (ii) Fix 3 on all 50 saved traces: **done.** It catches G006 and blocks nothing correct (in-sample). Next: the reworded holdout.
    - (iii) Inject a set of *realistic* errors, such as a direction that contradicts its own justification, next to the natural errors.
 7. **Changes that are justified now**
    - **Track A:** Fix 3 (level 2), because it checks against the original question, not the model's reading of it.
@@ -261,7 +265,7 @@ All counts come from the repo's experiment registry, evidence ledger and review 
 | F7 | A model-based verifier (D4) | **Questionable** if it is the same model: its errors would line up with the answer's errors. | Use a different model, or keep the checks deterministic. |
 | F8 | Train hints out of the model / "be less susceptible" (D3) | **Questionable as a goal on its own:** ignoring *all* hints also throws away correct evidence. | Always score both sides: wrong-cue following *and* correct-cue use. |
 | F9 | Conflicting methods = uncertainty (D2) | Plausible, but nobody knows how well it is calibrated. | Development only, on synthetic data first. |
-| F10 | Fix 3 keyword rules (D1/D4) | **Overfitting risk:** our questions come from templates, so keyword rules will look perfect on them. | Test on **reworded** questions before claiming it works in general. |
+| F10 | Fix 3 keyword rules (D1/D4) | **Overfitting risk, now confirmed in shape:** it scores perfectly on the templated questions it was written from (41/41 flagged). | Report its result on **reworded** questions only as evidence, plus how often it can't read the wording. |
 | F11 | New real dataset = Sachs | It is one source group, the reference is debated, and the data is interventional. | Count it as one group. Report it as a case study, not as broad confirmation. |
 
 ---
@@ -270,7 +274,7 @@ All counts come from the repo's experiment registry, evidence ledger and review 
 
 | Milestone | When | Type | Depends on / gate | Deliverable | Compute |
 |---|---|---|---|---|---|
-| **M0** Offline audit | Dec 7–8 | Diagnostic | none | Failure types for the 48 Track A traces; risk–coverage curves for ANM on 17 + 38; Fix 3 replayed on saved traces; review of the 3 wrongly rejected answers | Laptop, $0 |
+| **M0** Offline audit | Dec 7–8 | Diagnostic | none | Failure types for the 48 Track A traces; risk–coverage curves for ANM on 17 + 38; Fix 3 replayed on saved traces (done: stops G006, blocks nothing correct); review of the 3 wrongly rejected answers | Laptop, $0 |
 | **M1** Model + client | Dec 8 | Engineering | Sonnet 5.5 confirmed, client built; one person signs in, key never committed | Apply patch; 5-question smoke run with cost measured | < $1 |
 | **M2** Track A ladder | Dec 8–9 | Diagnostic + development | M0, M1. Gate: smoke run passes; failures in planning/schema < 10% | R0, R2, O1 (8B on DSMLP); R4 × 2–3 repeats | ~4 GPU-h; ~$10 |
 | **M3** Freeze the held-out set | Dec 8 (before M2 results) | Confirmatory prep | none: must be frozen **before** M2 results are seen | ~50 new questions from new seeds, hashed and committed | Laptop |
