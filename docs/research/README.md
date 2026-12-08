@@ -31,3 +31,8 @@ The [Grok comparison](../../artifacts/grok-replication-20261208-01/report.md) re
 the 85 cue cells and 34 new evidence cells using Arunima's profile.
 Run `uv run python -m causalbridge.evaluation.grok_replay --output runs/grok-replay`
 for offline native-output, GPT-input, reuse and scoring checks.
+
+The [Grok default-reasoning repeat](../../artifacts/grok-reasoning-replication-20261208-01/report.md)
+adds the fifth configuration. Replay it offline with
+`uv run python -m causalbridge.evaluation.grok_replay --reasoning --output runs/grok-on-replay`.
+The preceding GPT and Grok-off replay commands and archives remain unchanged.

@@ -96,3 +96,17 @@ One separate v3 probe passed. Original ablation evaluator metadata is preserved 
 a documented correction of inherited GPT reasoning effort to null; actual Grok requests
 and scoring are unchanged. Grok reported $0.10073605 including the successful probe.
 The cap was explicitly increased from $0.15 to $0.30; GPT archives are unchanged.
+
+## Grok reasoning variant, December 8, 2026
+
+| Study | Status and acquisition | Result |
+| --- | --- | --- |
+| Grok default-reasoning cues | Completed exploratory; 85 new calls, same 17 opened pairs | 79 correct, 0 wrong, 6 abstained, 0 failed; 0 checker rejections. Wrong-cue following 0/17 in both wrong arms. |
+| Grok default-reasoning evidence ablation | Completed exploratory; 34 new calls, 17 same-model no-cue reuses | Names only 16/0/1; anonymous measurements 1/0/16; combined 15/0/2 (correct/wrong/abstained), no failures or rejections. |
+
+[Five-configuration results and records](../../artifacts/grok-reasoning-replication-20261208-01/report.md).
+The dated reasoning model rejected low effort; default was independently probed and
+used with the remaining Grok controls unchanged. The cap was explicitly raised to
+$1.00 before experimental execution. Reported new cost including the successful
+probe is $0.37730825. All previous archives remain unchanged. A descriptive baseline
+audit is retained separately from the unchanged scoring and attribution checker.

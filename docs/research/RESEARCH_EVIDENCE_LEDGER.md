@@ -62,3 +62,11 @@ The V2 checks reclassified or rescored **saved outputs**. They are independent o
   overlap abstentions. Both hosted anonymous-numeric arms abstain completely.
   [Frozen outputs, comparison and provenance](../../artifacts/grok-replication-20261208-01/report.md).
   These are source-bound exploratory output observations, not internal-mechanism evidence.
+
+- Grok default-reasoning repeat: 85 cue cells and 34 new evidence cells, 17 verified
+  within-model reuses, 1 successful probe and 1 rejected unsupported-low request.
+  Cue outcomes: 79 correct, 0 wrong, 6 abstained, 0 failed; no attribution rejections.
+  Baseline improves from 6/6/5 to 15/0/2. A descriptive assistant baseline audit records
+  6/12 explicit reversals without reasoning and 0/15 with default reasoning. D1028's
+  anonymous answer identifies horsepower/MPG despite absent labels, limiting an inference
+  of pure numeric causal competence. [Records and limitations](../../artifacts/grok-reasoning-replication-20261208-01/report.md).

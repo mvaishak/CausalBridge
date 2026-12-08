@@ -1,0 +1,14 @@
+{
+  "input_tokens": 114209,
+  "visible_completion_tokens": 8434,
+  "reasoning_tokens": 110652,
+  "cached_input_tokens": 60160,
+  "provider_reported_cost_usd": 0.37730825,
+  "provider_ticks": 3773082500,
+  "uncached_guard_estimate_usd": 0.4404762499999999,
+  "mixed_cumulative_usd": 0.5210769,
+  "cumulative_guard_estimate_usd": 0.6525200999999999,
+  "authorized_cap_usd": 1.0,
+  "successful_probe_count": 1,
+  "unsupported_low_probe_count": 1
+}

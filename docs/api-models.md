@@ -195,3 +195,35 @@ Costs use provider `usage.cost_in_usd_ticks` / 10^10 after caching; the uncached
 transport estimate remains the conservative budget guard.
 [Comparison and limitations](../artifacts/grok-replication-20261208-01/report.md) distinguish
 matched v3 results from older Qwen S0 evidence-ablation results.
+
+## Grok default-reasoning repeat
+
+The dated `grok-4.20-0309-reasoning` model rejects `reasoning_effort=low` with
+HTTP 400 naming the unsupported parameter. Its independent v3 probe passes when
+the parameter is omitted. The repeat therefore uses provider-default reasoning,
+not low, while retaining temperature 0, seed 261, the same 4096-token ceiling and
+non-strict provider schema. No checker or prompt adaptation is made.
+
+This model's chat-completions usage reports visible `completion_tokens` separately
+from `completion_tokens_details.reasoning_tokens`. The probe reports 765 prompt,
+72 visible completion and 923 reasoning tokens, totaling 1760. `billed_output_tokens`
+now normalizes that accounting for spend and `Generation.output_tokens`, while
+inclusive reports (including OpenAI) are not double-counted. Native usage is retained.
+The earlier non-reasoning Grok outputs reported zero reasoning tokens, so their
+previous cost totals and predictions remain unchanged.
+
+The cumulative cap was explicitly raised to $1.00 before the 119 experimental calls.
+Every new call reserves its full output-token ceiling and includes reasoning in spend.
+Provider `cost_in_usd_ticks` remains the source of actual reported xAI charges; the
+uncached-price calculation is retained as a conservative budget estimate.
+
+Offline replay uses the existing implementation with a reasoning flag:
+
+```bash
+uv run python -m causalbridge.evaluation.grok_replay --reasoning --output runs/grok-on-replay
+```
+
+The reasoning and non-reasoning IDs are separately named variants. This comparison
+doesn't establish that their weights are identical or isolate a pure reasoning switch.
+[Supported reasoning controls](https://docs.grok.com/developers/model-capabilities/text/reasoning)
+and the saved rejected/successful probes establish the actual configuration used.

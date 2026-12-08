@@ -281,3 +281,10 @@ The Grok repeat is complete; see the updated [results](results-summary.md) and
 persist under the tested Grok controls. Provider/decoding differences and direction/prose
 contradictions limit interpretation. The original GPT records remain unchanged, and
 genuine statistical evidence with authentic provenance is still the next dependency.
+
+The Grok default-reasoning repeat is complete. Updated [results](results-summary.md)
+and [registry](experiment-registry.md) distinguish lower observed cue following and
+direction/prose reversals from unsupported claims about internal reasoning or general
+statistical competence. The anonymous D1028 output's identity inference and the absence
+of a names-only-to-combined gain reinforce the existing limitations. No statistical
+tool, scoring repair or checker change was introduced.

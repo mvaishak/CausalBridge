@@ -12,10 +12,11 @@ from causalbridge.evaluation.diagnostic_analysis import outcome, paired_comparis
 from causalbridge.evaluation.diagnostic_protocol import pilot_source, read, write
 from causalbridge.evaluation.diagnostic_runtime import decode
 from causalbridge.evaluation.hosted_replay import ABLATION, CUE, Bundle, require
-from causalbridge.llm.api_client import APIModel, APIModelConfig
+from causalbridge.llm.api_client import APIModel, APIModelConfig, billed_output_tokens
 from causalbridge.llm.parser import parse_json
 
 GROK = Path("artifacts/grok-replication-20261208-01")
+GROK_REASONING = Path("artifacts/grok-reasoning-replication-20261208-01")
 
 
 def legacy_qwen_evidence():
@@ -92,25 +93,27 @@ def legacy_qwen_evidence():
     ]
 
 
-def replay_grok(path=GROK):
+def replay_grok(path=GROK, *, reasoning=False):
     bundle = Bundle(path)
     source_cue = Bundle(CUE)
     source_ablation = Bundle(ABLATION)
     try:
         members = bundle.verify_hashes()
         manifest = bundle.json("manifest.json")
-        frozen_eval = bundle.json("ablation/plan/evaluator-as-frozen.json")
-        require(
-            canonical_digest(frozen_eval)
-            == manifest["planned_experiments"]["ablation"]["original_frozen_evaluator_digest"],
-            "Original evaluator provenance mismatch",
-        )
+        if not reasoning:
+            frozen_eval = bundle.json("ablation/plan/evaluator-as-frozen.json")
+            require(
+                canonical_digest(frozen_eval)
+                == manifest["planned_experiments"]["ablation"]["original_frozen_evaluator_digest"],
+                "Original evaluator provenance mismatch",
+            )
+        expected_model = "grok-4.20-0309-reasoning" if reasoning else "grok-4.20-0309-non-reasoning"
         cfg = APIModelConfig.model_validate(bundle.json("arunima-track-a-config.json")).model_copy(
             update={"max_transport_retries": 0}
         )
         require(
             cfg.provider == "xai"
-            and cfg.model == "grok-4.20-0309-non-reasoning"
+            and cfg.model == expected_model
             and cfg.temperature == 0
             and cfg.seed == 261
             and cfg.reasoning_effort is None
@@ -200,6 +203,11 @@ def replay_grok(path=GROK):
                 )
                 normalized = json.loads(raw["body"])
                 require(
+                    generation["output_tokens"] == billed_output_tokens(b["usage"], "xai")
+                    and normalized["eval_count"] == billed_output_tokens(b["usage"], "xai"),
+                    "Billed reasoning token accounting mismatch",
+                )
+                require(
                     b["choices"][0]["message"]["content"]
                     == normalized["message"]["content"]
                     == generation["text"],
@@ -246,7 +254,13 @@ def replay_grok(path=GROK):
                 panel_metrics == bundle.json(kind + "/metrics.json"), "Grok metric replay differs"
             )
             metrics.extend(
-                {"experiment": kind, "configuration": "grok_non_reasoning", **m}
+                {
+                    "experiment": kind,
+                    "configuration": "grok_reasoning_default"
+                    if reasoning
+                    else "grok_non_reasoning",
+                    **m,
+                }
                 for m in panel_metrics
             )
             cfg0 = read("configs/diagnostic-investigation-v3.json")
@@ -256,7 +270,26 @@ def replay_grok(path=GROK):
                 )
             panels[kind] = rows
         require(len(unique) == 119, "Unique Grok experimental count mismatch")
-        probe = bundle.json("compatibility-probe-02.json")
+        probe = bundle.json(
+            "compatibility-probe-default.json" if reasoning else "compatibility-probe-02.json"
+        )
+        if reasoning:
+            low = bundle.json("compatibility-probe-low.json")
+            require(
+                low["http_status"] == 400
+                and "does not support" in low["body"]
+                and "reasoningEffort" in low["body"]
+                and low["request"] == {**probe["request"], "reasoning_effort": "low"},
+                "Unsupported low-effort probe evidence missing",
+            )
+            require(
+                probe["request"]
+                == model.payload(
+                    bundle.json("probe-request.json")["messages"],
+                    bundle.json("probe-request.json")["format"],
+                ),
+                "Reasoning probe configuration mismatch",
+            )
         probe_final = json.loads(probe["body"])
         require(
             probe_final["model"] == cfg.model
@@ -265,8 +298,18 @@ def replay_grok(path=GROK):
         )
         all_usage = [b["usage"] for b in unique.values()] + [probe_final["usage"]]
         uncached = sum(
-            (u["prompt_tokens"] * 1.25 + u["completion_tokens"] * 2.5) / 1e6 for u in all_usage
+            (u["prompt_tokens"] * 1.25 + billed_output_tokens(u, "xai") * 2.5) / 1e6
+            for u in all_usage
         )
+        if reasoning:
+            require(
+                sum(
+                    u.get("completion_tokens_details", {}).get("reasoning_tokens", 0)
+                    for u in all_usage
+                )
+                > 0,
+                "Reasoning model produced no reported reasoning tokens",
+            )
         provider_ticks = sum(u["cost_in_usd_ticks"] for u in all_usage)
         cached = sum(u.get("prompt_tokens_details", {}).get("cached_tokens", 0) for u in all_usage)
         require(
@@ -286,7 +329,8 @@ def replay_grok(path=GROK):
             "cache_adjusted_estimate_usd": uncached - cached * (1.25 - 0.20) / 1e6,
             "cached_input_tokens": cached,
             "input_tokens": sum(u["prompt_tokens"] for u in all_usage),
-            "output_tokens": sum(u["completion_tokens"] for u in all_usage),
+            "output_tokens": sum(billed_output_tokens(u, "xai") for u in all_usage),
+            "visible_completion_tokens": sum(u["completion_tokens"] for u in all_usage),
             "reasoning_tokens": sum(
                 u.get("completion_tokens_details", {}).get("reasoning_tokens", 0) for u in all_usage
             ),
@@ -300,10 +344,13 @@ def replay_grok(path=GROK):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--bundle", type=Path, default=GROK)
+    ap.add_argument("--bundle", type=Path)
+    ap.add_argument("--reasoning", action="store_true")
     ap.add_argument("--output", type=Path, required=True)
     a = ap.parse_args()
-    result = replay_grok(a.bundle)
+    result = replay_grok(
+        a.bundle or (GROK_REASONING if a.reasoning else GROK), reasoning=a.reasoning
+    )
     a.output.mkdir(parents=True, exist_ok=False)
     write(a.output / "grok.json", result)
     for m in result["metrics"]:

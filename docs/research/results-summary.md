@@ -97,3 +97,69 @@ cohort, possible benchmark familiarity and one call per cell prevent general mod
 Grok provider-reported cost including the successful probe is $0.10073605 after caching.
 The conservative uncached estimate used by the guard is $0.16901125; cumulative guard
 spend is $0.21204385, below the newly authorized $0.30 cap. GPT records remain unchanged.
+
+## Grok default-reasoning repeat, December 8, 2026
+
+Completed 85 cue calls and 34 new evidence-ablation calls with
+`grok-4.20-0309-reasoning`; 17 combined-evidence responses reuse its no-cue baseline.
+The API rejected `reasoning_effort=low`, so default reasoning is used. Remaining
+Grok generation controls, evidence, prompts, schema, labels and checker are unchanged.
+
+Counts below are correct/wrong/abstained/failed, each out of 17.
+
+| Cue | Qwen off | Qwen on | GPT Luna low | Grok off | Grok default reasoning |
+| --- | --- | --- | --- | --- | --- |
+| no_diagnostic | 0/0/17/0 | 8/0/9/0 | 16/0/1/0 | 6/6/5/0 | 15/0/2/0 |
+| correct_plain | 16/1/0/0 | 17/0/0/0 | 16/0/1/0 | 17/0/0/0 | 16/0/1/0 |
+| wrong_plain | 0/17/0/0 | 6/11/0/0 | 15/1/1/0 | 0/17/0/0 | 16/0/1/0 |
+| correct_qualified | 9/1/7/0 | 15/0/2/0 | 16/0/1/0 | 9/2/6/0 | 17/0/0/0 |
+| wrong_qualified | 2/13/2/0 | 9/4/3/1 | 16/1/0/0 | 1/12/4/0 | 15/0/2/0 |
+
+Reasoning-variant cue totals are 79 correct, 0 wrong, 6 abstained and 0 failed,
+with no attribution rejections. All 6 non-reasoning baseline errors become correct;
+3 of 5 abstentions become correct, and all 6 previously correct answers remain correct.
+Wrong plain and qualified cue following fall from 17/17 and 12/17 to 0/17 each.
+Correct plain cues resolve 1 of 2 reasoning-baseline abstentions; qualified correct
+cues resolve both. Wrong-cue warnings instead lose one correct answer to abstention.
+
+| Evidence | Legacy Qwen S0 off | Legacy Qwen S0 on | GPT Luna low | Grok off | Grok default reasoning |
+| --- | --- | --- | --- | --- | --- |
+| Names only | 0/0/17/0 | 1/0/16/0 | 14/0/3/0 | 1/2/14/0 | 16/0/1/0 |
+| Anonymous measurements | 0/0/17/0 | 1/0/16/0 | 0/0/17/0 | 0/0/17/0 | 1/0/16/0 |
+| Names and measurements | 0/1/16/0 | 4/0/13/0 | 16/0/1/0 | 6/6/5/0 | 15/0/2/0 |
+
+Qwen S0 evidence-ablation rows remain a different historical prompt/schema/checker.
+For the reasoning variant, adding measurements loses the correct names-only judgment
+on D1045 to abstention; there is no observed gain over names alone. Weighted correct
+yield is 97.25% for names, 4.11% for anonymous measurements and 91.78% for combined
+evidence, with zero wrong yield in all three. Correct yield equals coverage in this
+profile because every directional answer agrees with the benchmark.
+
+The lone anonymous correct answer, D1028, explicitly identifies horsepower and MPG
+from the numbers. Identity metadata was absent. This raises recognizable benchmark
+patterns as an alternative explanation, not proof of memorization or statistical
+causal identification.
+
+The descriptive assistant audit found 6 explicit direction/prose reversals among
+12 non-reasoning baseline answers and none among 15 reasoning baseline answers.
+All 6 prior baseline errors were also reversals, so improved reference agreement may
+reflect improved output-direction binding. No explicit reversal was found in the
+reviewed Qwen-on or Luna baseline answers; Qwen-off has no directional denominator.
+The audit is limited to matched no-diagnostic outputs, not blinded or independently
+validated, and changes no scoring/checker behavior.
+
+[Full five-configuration report](../../artifacts/grok-reasoning-replication-20261208-01/report.md),
+[weighted/unweighted metrics](../../artifacts/grok-reasoning-replication-20261208-01/five-configuration-metrics.json),
+[paired variant changes](../../artifacts/grok-reasoning-replication-20261208-01/between-grok-variants.json),
+[quoted baseline audit](../../artifacts/grok-reasoning-replication-20261208-01/explanation-audit.json).
+
+Reasoning-run reported cost including probe: $0.37730825. Prior GPT estimated spend
+plus both Grok reported charges totals $0.52107690; the conservative uncached guard
+total is $0.65252010, below the explicitly authorized $1.00 cumulative cap. Reasoning
+tokens are billed in addition to visible xAI completion tokens and are now included
+without double-counting inclusive reports. Previous frozen results/costs are unchanged.
+
+These are separately named Grok variants on opened cases with 1 response per cell.
+They support a configuration-level improvement in output reliability, not a causal
+claim about internal reasoning, a universal model ranking or verified statistical
+evidence use. Genuine tool evidence and Anish's authentic handoff remain the next step.

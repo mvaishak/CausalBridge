@@ -54,3 +54,16 @@ with their explanations. Anonymous numeric evidence yields only abstentions in b
 hosted profiles. The next priority remains genuine statistical evidence against the
 names-and-measurements baseline after Anish's authentic method/result/provenance handoff.
 No new method, prompt repair or checker change was introduced during this replication.
+
+## Reasoning-variant follow-up
+
+The repeat is complete. Default reasoning reduces observed wrong-cue following and
+incorrect baseline directions, with no explicit reversals found in the defined baseline
+audit. All 6 corrected non-reasoning errors were also direction/prose reversals, so
+output binding is an alternative to improved causal discovery. Named variants and
+non-independent opened cases prevent a pure reasoning-mechanism claim.
+
+Measurements don't improve names-only correct yield for this variant. The single
+anonymous numeric answer explicitly identifies the likely variable meanings, making
+benchmark familiarity a concrete concern. No new control was added. Genuine statistical
+evidence remains the next priority after Anish's existing method/result/provenance handoff.

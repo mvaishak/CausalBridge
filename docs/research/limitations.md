@@ -39,3 +39,17 @@ remain confounded with model family. Some Grok directions contradict their expla
 no scoring repair or checker change was made. Qwen's older S0 evidence-ablation data uses
 a different prompt/schema/checker and is only a descriptive reference. Its older E3
 results aren't interchangeable with later v3 no-diagnostic results.
+
+## Reasoning-variant comparison
+
+The Grok reasoning repeat uses the provider default because the dated model rejects
+the requested low-effort parameter. Both Grok variants retain the same remaining
+controls, but they are different named variants, without proof of identical weights.
+One response per opened case/condition cannot isolate an internal reasoning mechanism.
+
+Direction/explanation consistency is reviewed descriptively on the matched no-diagnostic
+subset. The assistant audit is not a validated semantic checker, independent human
+review or blinded adjudication. Explicit opposite causal statements are separated from
+weak arguments, reference disagreement and abstentions; scores remain unchanged.
+Contradiction counts must include directional denominators so abstention doesn't appear
+as verified explanation consistency. No all-condition contradiction rate is claimed.

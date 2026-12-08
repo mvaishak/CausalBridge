@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "requested_model_configuration": {
+    "provider": "xai",
+    "model": "grok-4.20-0309-reasoning",
+    "base_url": "https://api.x.ai/v1",
+    "api_key_env": "XAI_API_KEY",
+    "timeout_seconds": 300.0,
+    "temperature": 0.0,
+    "seed": 261,
+    "max_output_tokens": 4096,
+    "reasoning_effort": null,
+    "strict_schema": false,
+    "max_transport_retries": 0,
+    "calls_reminder": null,
+    "cost_reminder_usd": 5.0,
+    "input_usd_per_mtok": 1.25,
+    "output_usd_per_mtok": 2.5,
+    "price_source": "console.x.ai models page (grok-4.20-0309-non-reasoning) 2026-12-08"
+  },
+  "configuration_source": "Same Grok non-reasoning profile except model ID; low effort rejected HTTP 400, use provider default; temperature 0 and seed 261 retained",
+  "planned_experiments": {
+    "cue": {
+      "scheduled": 85,
+      "requests_digest": "sha256:31e8d11557934a1100b198cc19edf52621fbe2d2edafbd3f8bbbebb8487245dd",
+      "evaluator_digest": "sha256:7aa17d93f1e7ec2bcb5e87b679fba3b86d74e22d739845a358f03c8ebfb949db",
+      "new_calls": 85,
+      "source": "artifacts/grok-replication-20261208-01/cue"
+    },
+    "ablation": {
+      "scheduled": 51,
+      "requests_digest": "sha256:914cbc5f7c9f31b3534e976b45ce85daa097ae62f46907ed50263faa7368b5c3",
+      "evaluator_digest": "sha256:9cd9fff1cde49420c32ca9c893ea6541e9ea514c69476ecc99156530c1e704a0",
+      "new_calls": 34,
+      "source": "artifacts/grok-replication-20261208-01/ablation"
+    }
+  },
+  "previous_gpt_spend_usd": 0.21204385,
+  "prior_spend_field_note": "Legacy executor field name: includes all previous GPT and Grok-off conservative estimates, not GPT alone",
+  "previous_mixed_actual_estimate_usd": 0.14376865,
+  "approved_cumulative_budget_usd": 1.0,
+  "estimated_new_uncached_cost_usd": 0.444,
+  "reasoning_support": "reasoning_effort unsupported: API rejected low; provider default selected",
+  "reasoning_token_accounting": "xAI completion_tokens excludes reasoning in this probe; billed output includes both and is validated by total_tokens",
+  "successful_probe_cost_usd": 0.00344375,
+  "experimental_calls": 119,
+  "reused_responses": 17,
+  "grok_cost_including_probe_usd": 0.4404762499999999,
+  "cumulative_cost_usd": 0.6525200999999999,
+  "provider_cost_in_usd_ticks": 3773082500,
+  "provider_reported_grok_cost_usd": 0.37730825,
+  "mixed_cumulative_gpt_estimate_and_grok_reported_usd": 0.5210769,
+  "pricing_verification": {
+    "source": "https://docs.grok.com/developers/models/grok-4.20-0309-reasoning",
+    "input_per_mtok": 1.25,
+    "cached_per_mtok": 0.2,
+    "output_including_reasoning_per_mtok": 2.5,
+    "note": "Frozen config price_source string is inherited from non-reasoning profile; rates independently verified for the actual reasoning model."
+  },
+  "provider_differences_from_grok_off": [
+    "Model ID is reasoning variant; low effort unsupported and omitted; provider default selected",
+    "All remaining on-wire generation settings, evidence, messages, schema and checker match Grok off",
+    "Separately billed reasoning tokens are added to visible completion tokens in normalized token and cost accounting"
+  ]
+}

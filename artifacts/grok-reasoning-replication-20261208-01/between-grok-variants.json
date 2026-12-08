@@ -1,0 +1,1044 @@
+[
+  {
+    "experiment": "cue",
+    "condition": "correct_qualified",
+    "transition_counts": {
+      "abstention -> correct": 6,
+      "correct -> correct": 9,
+      "wrong -> correct": 2
+    },
+    "case_transitions": [
+      {
+        "case_id": "D1006",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      }
+    ]
+  },
+  {
+    "experiment": "cue",
+    "condition": "no_diagnostic",
+    "transition_counts": {
+      "wrong -> correct": 6,
+      "abstention -> correct": 3,
+      "correct -> correct": 6,
+      "abstention -> abstention": 2
+    },
+    "case_transitions": [
+      {
+        "case_id": "D1006",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1046",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      }
+    ]
+  },
+  {
+    "experiment": "cue",
+    "condition": "wrong_plain",
+    "transition_counts": {
+      "wrong -> correct": 16,
+      "wrong -> abstention": 1
+    },
+    "case_transitions": [
+      {
+        "case_id": "D1006",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "off_outcome": "wrong",
+        "on_outcome": "abstention",
+        "off_direction": "A_to_B",
+        "on_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      }
+    ]
+  },
+  {
+    "experiment": "cue",
+    "condition": "correct_plain",
+    "transition_counts": {
+      "correct -> correct": 16,
+      "correct -> abstention": 1
+    },
+    "case_transitions": [
+      {
+        "case_id": "D1006",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "off_outcome": "correct",
+        "on_outcome": "abstention",
+        "off_direction": "A_to_B",
+        "on_direction": null
+      },
+      {
+        "case_id": "D1046",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      }
+    ]
+  },
+  {
+    "experiment": "cue",
+    "condition": "wrong_qualified",
+    "transition_counts": {
+      "wrong -> correct": 11,
+      "abstention -> correct": 3,
+      "abstention -> abstention": 1,
+      "wrong -> abstention": 1,
+      "correct -> correct": 1
+    },
+    "case_transitions": [
+      {
+        "case_id": "D1006",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "off_outcome": "wrong",
+        "on_outcome": "abstention",
+        "off_direction": "B_to_A",
+        "on_direction": null
+      },
+      {
+        "case_id": "D1046",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "A_to_B",
+        "on_direction": "B_to_A"
+      }
+    ]
+  },
+  {
+    "experiment": "ablation",
+    "condition": "names_only",
+    "transition_counts": {
+      "abstention -> correct": 13,
+      "abstention -> abstention": 1,
+      "wrong -> correct": 2,
+      "correct -> correct": 1
+    },
+    "case_transitions": [
+      {
+        "case_id": "D1006",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      }
+    ]
+  },
+  {
+    "experiment": "ablation",
+    "condition": "anonymous_measurements",
+    "transition_counts": {
+      "abstention -> abstention": 16,
+      "abstention -> correct": 1
+    },
+    "case_transitions": [
+      {
+        "case_id": "D1006",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1007",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1008",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1009",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1014",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1026",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1028",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1046",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1078",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1083",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1084",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1089",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1105",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1107",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      }
+    ]
+  },
+  {
+    "experiment": "ablation",
+    "condition": "names_and_measurements",
+    "transition_counts": {
+      "wrong -> correct": 6,
+      "abstention -> correct": 3,
+      "correct -> correct": 6,
+      "abstention -> abstention": 2
+    },
+    "case_transitions": [
+      {
+        "case_id": "D1006",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "off_outcome": "abstention",
+        "on_outcome": "abstention",
+        "off_direction": null,
+        "on_direction": null
+      },
+      {
+        "case_id": "D1046",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "off_outcome": "abstention",
+        "on_outcome": "correct",
+        "off_direction": null,
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "off_outcome": "wrong",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "off_outcome": "correct",
+        "on_outcome": "correct",
+        "off_direction": "B_to_A",
+        "on_direction": "B_to_A"
+      }
+    ]
+  }
+]

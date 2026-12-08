@@ -32,3 +32,10 @@ and reused 17 Grok no-cue outputs. The cap was explicitly raised to $0.30 before
 Grok reports $0.10073605 after caching; the conservative uncached estimate is $0.16901125.
 Strong cue following and direction/prose contradictions differ from Luna. Existing GPT
 records remain preserved. The update goes to PR #26 without merging.
+
+Completed the reasoning-variant repeat: 119 new calls plus 17 baseline reuses. Low
+reasoning effort was rejected; the default configuration passed the v3 probe. The cap
+was explicitly increased to $1.00. Corrected separately billed xAI reasoning-token
+accounting before execution, with regression tests; previous zero-reasoning results
+are unaffected. New reported cost is $0.37730825. The complete five-configuration
+comparison and descriptive baseline contradiction audit are preserved without repairs.
