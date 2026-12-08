@@ -14,7 +14,8 @@ from causalbridge.discovery.schemas import (
     PromptCondition,
     canonical_digest,
 )
-from causalbridge.llm.client import Generation, GenerationFailure, JSONModel, ModelConfig
+from causalbridge.llm.api_client import GenerationConfig
+from causalbridge.llm.client import Generation, GenerationFailure, JSONModel
 from causalbridge.llm.parser import messages, parse_json
 from causalbridge.schemas import Record
 
@@ -41,7 +42,7 @@ class PredictionExecution(Record):
     prompt_digest: Digest
     request_messages: tuple[dict[str, str], ...]
     output_schema: dict
-    generation_config: ModelConfig | None
+    generation_config: GenerationConfig | None
     generation: Generation | None = None
     prediction: DirectionPrediction | None = None
     failure_stage: Literal["generate", "parse", "binding"] | None = None

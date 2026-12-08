@@ -2,6 +2,9 @@ name: Project checks
 on: [push, pull_request]
 permissions:
   contents: read
+# No API keys or live model calls in CI. Live tests are marked `live` and skipped.
+env:
+  CAUSALBRIDGE_LIVE: "0"
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -14,6 +17,7 @@ jobs:
         with:
           version: "0.9.5"
       - run: uv sync --frozen --dev --extra anm --python ${{ matrix.python }}
+      - run: uv run python scripts/check_no_secrets.py
       - run: uv run --extra anm ruff check .
       - run: uv run --extra anm ruff format --check .
       - run: uv run --extra anm pytest --cov=causalbridge --cov-report=term-missing

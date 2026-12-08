@@ -28,7 +28,8 @@ from causalbridge.discovery.schemas import (
     canonical_digest,
 )
 from causalbridge.evaluation.store import Journal, atomic_json
-from causalbridge.llm.client import Generation, GenerationFailure, JSONModel, ModelConfig
+from causalbridge.llm.api_client import GenerationConfig
+from causalbridge.llm.client import Generation, GenerationFailure, JSONModel
 from causalbridge.llm.parser import parse_json
 from causalbridge.llm.predictor import (
     PredictionExecution,
@@ -249,7 +250,7 @@ class IntegratedRunner:
         root,
         *,
         model_identity: str,
-        config: ModelConfig | None = None,
+        config: GenerationConfig | None = None,
         identity_verified=False,
         source_version="unspecified",
         model_mode="live",

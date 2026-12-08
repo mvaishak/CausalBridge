@@ -20,7 +20,8 @@ from causalbridge.discovery.contracts import (
 from causalbridge.discovery.evidence import digest
 from causalbridge.discovery.prompts import PROMPT_VERSION, output_schema, render
 from causalbridge.evaluation.store import Journal, atomic_json
-from causalbridge.llm.client import Generation, JSONModel, ModelConfig
+from causalbridge.llm.api_client import GenerationConfig
+from causalbridge.llm.client import Generation, JSONModel
 from causalbridge.llm.parser import parse_json
 
 RUNNER_VERSION = "kris-runner-v1.1"
@@ -64,7 +65,7 @@ class ExperimentRunner:
         root: Path | str,
         *,
         model_identity: str,
-        config: ModelConfig | None = None,
+        config: GenerationConfig | None = None,
         model_mode="scripted_fixture",
         identity_verified=False,
     ):

@@ -21,7 +21,10 @@ dev = ["pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = "-ra -m 'not live'"
+markers = [
+    "live: makes real hosted-API calls; needs CAUSALBRIDGE_LIVE=1 and a key (never in CI)",
+]
 
 [tool.ruff]
 line-length = 100

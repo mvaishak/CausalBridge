@@ -1,0 +1,15 @@
+{
+  "provider": "xai",
+  "model": "grok-4.20-0309-non-reasoning",
+  "temperature": 0,
+  "seed": 261,
+  "max_output_tokens": 4096,
+  "reasoning_effort": null,
+  "strict_schema": false,
+  "max_transport_retries": 2,
+  "calls_reminder": null,
+  "cost_reminder_usd": 2.0,
+  "input_usd_per_mtok": 1.25,
+  "output_usd_per_mtok": 2.5,
+  "price_source": "console.x.ai models page (grok-4.20-0309-non-reasoning) 2026-12-08"
+}
