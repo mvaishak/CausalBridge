@@ -173,3 +173,25 @@ not a count of cases or an assumed seven equally weighted families.
 Frozen executor snapshots document acquisition; they aren't new experiment commands.
 Use the maintained offline replay for reproducibility. A future live study needs its
 own frozen inputs, accounting and authorization rather than reusing historical caps.
+
+## Grok repeat of the hosted experiments
+
+The repeat uses existing `APIModel` chat completions and Arunima's profile:
+`grok-4.20-0309-non-reasoning`, temperature 0, seed 261, 4096 max output tokens,
+no reasoning-effort parameter and non-strict schema enforcement. Only experimental
+transport retries change to 0. The local v3 decoder, schema and checker stay unchanged.
+
+`load_project_key(Path(".env"), "XAI_API_KEY")` explicitly overrides the inherited xAI
+key, leaving OpenAI credentials and shell files unchanged. The first project credential
+was invalid; its rejection records contain no credential. A corrected key passed.
+
+```bash
+uv run python -m causalbridge.evaluation.grok_replay --output runs/grok-replay
+```
+
+This is offline. It verifies exact GPT input reuse, native Grok outputs, 119 unique
+experimental calls, 17 within-Grok combined-input reuses and the separate probe.
+Costs use provider `usage.cost_in_usd_ticks` / 10^10 after caching; the uncached
+transport estimate remains the conservative budget guard.
+[Comparison and limitations](../artifacts/grok-replication-20261208-01/report.md) distinguish
+matched v3 results from older Qwen S0 evidence-ablation results.

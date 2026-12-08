@@ -211,3 +211,17 @@ def test_returned_model_mismatch_is_saved_and_charged(monkeypatch, tmp_path):
             model.generate({"messages": [], "format": {}, "options": {"num_predict": 4096}})
     assert model.calls == 1 and model.spent_usd > 0
     assert (tmp_path / "attempt-01.json").exists()
+
+
+def test_project_xai_key_overrides_shell_without_changing_openai(tmp_path, monkeypatch):
+    import os
+
+    from causalbridge.llm.responses_adapter import load_project_key
+
+    monkeypatch.setenv("XAI_API_KEY", "inherited-xai-test")
+    monkeypatch.setenv("OPENAI_API_KEY", "keep-openai-test")
+    path = tmp_path / ".env"
+    path.write_text('OPENAI_API_KEY=unused-test\nXAI_API_KEY="project-xai-test"\n')
+    load_project_key(path, "XAI_API_KEY")
+    assert os.environ["XAI_API_KEY"] == "project-xai-test"
+    assert os.environ["OPENAI_API_KEY"] == "keep-openai-test"

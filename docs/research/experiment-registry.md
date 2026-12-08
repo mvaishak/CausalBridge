@@ -81,3 +81,18 @@ Run `uv run python -m causalbridge.evaluation.hosted_replay --output runs/hosted
 from a fresh checkout. It checks both outer archive and inner snapshot checksums before
 rescoring. Frozen reports describe the original execution validation; current
 consolidation tests additionally cover archive-only replay and transport error handling.
+
+## Grok replication, December 8, 2026
+
+| Study | Acquisition | Outcome |
+| --- | --- | --- |
+| Grok controlled cues | Completed exploratory, 17 opened pairs x 5 arms, 85 calls | 33 correct, 37 wrong, 15 abstained, 0 failed. Three checker rejections overlap abstentions. |
+| Grok evidence ablation | Completed exploratory, 34 new calls and 17 no-cue reuses | Names only 1/2/14; anonymous measurements 0/0/17; combined 6/6/5 (correct/wrong/abstained), no failures. |
+
+[Comparison and frozen records](../../artifacts/grok-replication-20261208-01/report.md).
+Configuration is from Arunima's Track A commit `63136f5`; transport retries alone change
+from 2 to 0. The initially invalid project credential was corrected before experiments.
+One separate v3 probe passed. Original ablation evaluator metadata is preserved alongside
+a documented correction of inherited GPT reasoning effort to null; actual Grok requests
+and scoring are unchanged. Grok reported $0.10073605 including the successful probe.
+The cap was explicitly increased from $0.15 to $0.30; GPT archives are unchanged.

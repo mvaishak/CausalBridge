@@ -25,3 +25,10 @@ and added a maintained offline replayer. The original live executors remain hist
 source snapshots in the archives. No further experiments were run. Teammate guidance
 now distinguishes general chat-completions integration from the cue-specific Responses
 transport and identifies the minimum authentic statistical-evidence handoff from Anish.
+
+Completed the Grok repeat using Arunima's Track A model/configuration. After the project
+xAI key was corrected, access and an independent v3 probe passed. Executed 119 new calls
+and reused 17 Grok no-cue outputs. The cap was explicitly raised to $0.30 before execution.
+Grok reports $0.10073605 after caching; the conservative uncached estimate is $0.16901125.
+Strong cue following and direction/prose contradictions differ from Luna. Existing GPT
+records remain preserved. The update goes to PR #26 without merging.

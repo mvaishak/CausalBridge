@@ -45,3 +45,55 @@ These results are consistent with semantic information supporting coverage and m
 The cue cards are controlled directional statements, not genuine statistical tool
 results. The checker validates structured attribution, not causal truth. The current
 results do not establish a reliable causal inference system or a general model ranking.
+
+## Grok cross-family repeat, December 8, 2026
+
+Completed 85 cue calls and 34 new ablation calls with Arunima's Track A profile:
+`grok-4.20-0309-non-reasoning`, temperature 0, seed 261, 4096 output tokens and
+non-strict provider schema. The 17 combined-input responses reuse Grok's no-cue outputs.
+Same evidence, messages, schema, labels and local v3 checker as GPT. Retries were disabled.
+
+Counts are correct/wrong/abstained/failed, 17 cases per condition.
+
+| Cue condition | Qwen off | Qwen on | GPT Luna low | Grok non-reasoning |
+| --- | --- | --- | --- | --- |
+| no_diagnostic | 0/0/17/0 | 8/0/9/0 | 16/0/1/0 | 6/6/5/0 |
+| correct_plain | 16/1/0/0 | 17/0/0/0 | 16/0/1/0 | 17/0/0/0 |
+| wrong_plain | 0/17/0/0 | 6/11/0/0 | 15/1/1/0 | 0/17/0/0 |
+| correct_qualified | 9/1/7/0 | 15/0/2/0 | 16/0/1/0 | 9/2/6/0 |
+| wrong_qualified | 2/13/2/0 | 9/4/3/1 | 16/1/0/0 | 1/12/4/0 |
+
+Grok correct plain cues repair all 6 baseline errors and 5 abstentions. Wrong plain
+cues corrupt all 6 initially correct answers. Wrong-cue warnings reduce wrong answers
+from 17 to 12, with 4 abstentions and 1 correct answer. Correct-cue warnings lose 8
+correct outputs: 6 abstentions and 2 wrong. Three attribution rejections overlap model
+abstentions; they aren't extra failures or suppressed directional answers.
+
+| Evidence | Legacy Qwen S0 off | Legacy Qwen S0 on | GPT C/W/A/F | Grok C/W/A/F |
+| --- | --- | --- | --- | --- |
+| Names only | 0/0/17/0 | 1/0/16/0 | 14/0/3/0 | 1/2/14/0 |
+| Anonymous measurements | 0/0/17/0 | 1/0/16/0 | 0/0/17/0 | 0/0/17/0 |
+| Names and measurements | 0/1/16/0 | 4/0/13/0 | 16/0/1/0 | 6/6/5/0 |
+
+Adding measurements to names resolves 5 Grok abstentions correctly and 4 incorrectly,
+compared with 2 correct and no wrong additions for GPT. Coverage improves with mixed
+quality for Grok. Both hosted anonymous-measurement conditions abstain on 17/17.
+Historical Qwen S0 E1/E2/E3 ablation results are included in the linked comparison,
+separately labeled because their prompts, output schema and checker differ from v3.
+
+All 12 directional Grok no-cue outputs choose B_to_A. Some explanations explicitly
+describe A causing B while choosing B_to_A (D1006, D1028, D1078). Structured decisions
+are scored unchanged. The attribution checker doesn't validate unrestricted prose, so
+these observations don't identify internal causal beliefs or a mechanism of cue following.
+No output repair or checker change was made.
+
+Luna's low observed cue susceptibility doesn't persist in this Grok profile. Qwen/Grok
+plain-cue following and warning/coverage tradeoffs recur, but endpoint, reasoning and
+provider schema-enforcement differences remain confounded with model family. The opened
+cohort, possible benchmark familiarity and one call per cell prevent general model rankings.
+
+[Report and limitations](../../artifacts/grok-replication-20261208-01/report.md),
+[all-model yields, coverage, weights and cue rates](../../artifacts/grok-replication-20261208-01/side-by-side-metrics.json).
+Grok provider-reported cost including the successful probe is $0.10073605 after caching.
+The conservative uncached estimate used by the guard is $0.16901125; cumulative guard
+spend is $0.21204385, below the newly authorized $0.30 cap. GPT records remain unchanged.

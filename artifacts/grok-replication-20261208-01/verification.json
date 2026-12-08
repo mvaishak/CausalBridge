@@ -1,0 +1,13 @@
+{
+  "cue_requests_identical_to_gpt_except_model": 85,
+  "new_ablation_requests_identical_to_gpt_except_model": 34,
+  "combined_reuses_bound_to_grok_cue_baseline": 17,
+  "unique_experimental_calls": 119,
+  "successful_probe_calls": 1,
+  "schema_and_checker_unchanged": true,
+  "credential_source": "project .env XAI_API_KEY; inherited variable explicitly overridden",
+  "validation_note": "Native request/output/usage bindings, original evaluator joins and scoring are independently checked by grok_replay.",
+  "cue_checker_rejections": 3,
+  "rejections_overlap_abstentions": true,
+  "provider_reported_cost_usd": 0.10073605
+}

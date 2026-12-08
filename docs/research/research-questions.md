@@ -45,3 +45,12 @@ Remote branch `codex/controlled-observational-mechanisms-20261208` at `a0cbb85` 
 17 generated mechanism cases and documentation, with no ANM fits or LLM calls reported.
 It is a separate candidate dataset, not a scored substitute for the historical cohort
 and not evidence that the required tool handoff is already complete.
+
+## Cross-family replication status
+
+The Grok repeat is complete. Luna's observed wrong-cue resistance isn't shared by the
+tested Grok profile. Grok follows all plain cues; several structured directions conflict
+with their explanations. Anonymous numeric evidence yields only abstentions in both
+hosted profiles. The next priority remains genuine statistical evidence against the
+names-and-measurements baseline after Anish's authentic method/result/provenance handoff.
+No new method, prompt repair or checker change was introduced during this replication.

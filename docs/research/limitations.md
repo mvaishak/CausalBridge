@@ -29,3 +29,13 @@ The next priority is genuine tool evidence against the saved names-and-measureme
 baseline. The minimum handoff needed before designing that experiment is recorded in
 [research questions](research-questions.md#minimum-handoff-from-anish). No new study is
 approved or implemented by this consolidation.
+
+## Grok replication limits
+
+Grok uses xAI chat completions, a dated non-reasoning model, temperature/seed and
+non-strict provider schema, while GPT uses Responses, low reasoning effort and strict
+schema. Local validation, checker and model-facing evidence match, but provider controls
+remain confounded with model family. Some Grok directions contradict their explanations;
+no scoring repair or checker change was made. Qwen's older S0 evidence-ablation data uses
+a different prompt/schema/checker and is only a descriptive reference. Its older E3
+results aren't interchangeable with later v3 no-diagnostic results.

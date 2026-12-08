@@ -54,3 +54,11 @@ The V2 checks reclassified or rescored **saved outputs**. They are independent o
 
 - Controlled-cue study: 85 hosted experimental responses, including 16 verified pilot reuses. Native payload/output binding and v3 raw replay passed. No-cue correct yield 16/17; wrong plain and wrong qualified cues each corrupt D1028. Correct cues add no observed benefit. [Saved report](../../artifacts/hosted-cue-cohort-20261208-135324/report.md). Evidence supports descriptive resistance under tested configurations, not reliable statistical-evidence evaluation or a causal model-capability claim.
 - Evidence ablation: 51 observations, 34 new and 17 verified reuses. Native request/output bindings and unchanged v3 replay passed for all 51. Names only 14 correct/3 abstentions, anonymous measurements 17 abstentions, combined 16 correct/1 abstention; no wrong answers, failures or checker rejections. [Metrics](../../artifacts/hosted-evidence-ablation-20261208-140226/metrics.json), [verification](../../artifacts/hosted-evidence-ablation-20261208-140226/verification.json). Exploratory, opened labels, 1 response per cell, possible benchmark familiarity, minimal instruction and acquisition-stage differences.
+
+- Grok repeat: 85 cue responses and 34 new ablation responses, 17 within-model reuses
+  and 1 successful independent probe. Generation config matches Arunima's Track A at
+  `63136f5`; only retries are disabled. The unchanged v3 parser/checker gives 33 correct,
+  37 wrong, 15 abstentions and no cue execution failures. Three attribution rejections
+  overlap abstentions. Both hosted anonymous-numeric arms abstain completely.
+  [Frozen outputs, comparison and provenance](../../artifacts/grok-replication-20261208-01/report.md).
+  These are source-bound exploratory output observations, not internal-mechanism evidence.

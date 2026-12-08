@@ -26,3 +26,8 @@ explain the endpoint distinction and key precedence. No API calls are needed for
 ```bash
 uv run python -m causalbridge.evaluation.hosted_replay --output runs/hosted-replay
 ```
+
+The [Grok comparison](../../artifacts/grok-replication-20261208-01/report.md) repeats
+the 85 cue cells and 34 new evidence cells using Arunima's profile.
+Run `uv run python -m causalbridge.evaluation.grok_replay --output runs/grok-replay`
+for offline native-output, GPT-input, reuse and scoring checks.

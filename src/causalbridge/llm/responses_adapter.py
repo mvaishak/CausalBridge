@@ -21,13 +21,13 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
-def load_project_key(path: Path) -> None:
+def load_project_key(path: Path, key_env: str = "OPENAI_API_KEY") -> None:
     """Override the inherited key explicitly, without executing .env as shell code."""
     try:
         values = []
         for line in path.read_text().splitlines():
             name, sep, value = line.strip().removeprefix("export ").partition("=")
-            if sep and name.strip() == "OPENAI_API_KEY":
+            if sep and name.strip() == key_env:
                 parts = shlex.split(value, comments=True)
                 if len(parts) != 1 or not parts[0].strip():
                     raise ValueError
@@ -36,7 +36,7 @@ def load_project_key(path: Path) -> None:
             raise ValueError
     except (OSError, ValueError):
         raise APIRequestError("invalid_project_key") from None
-    os.environ["OPENAI_API_KEY"] = values[0]
+    os.environ[key_env] = values[0]
 
 
 class ResponsesAdapter:

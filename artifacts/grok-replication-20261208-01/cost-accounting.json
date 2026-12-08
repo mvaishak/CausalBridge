@@ -1,0 +1,8 @@
+{
+  "provider_cost_in_usd_ticks": 1007360500,
+  "provider_reported_grok_cost_usd": 0.10073605,
+  "mixed_cumulative_gpt_estimate_and_grok_reported_usd": 0.14376865,
+  "grok_cost_including_probe_usd": 0.16901125,
+  "cumulative_cost_usd": 0.21204385,
+  "approved_cumulative_budget_usd": 0.3
+}

@@ -275,3 +275,9 @@ First, obtain and archive the original proposal to settle historical intent. The
 ## December 8, 2026 follow-up
 
 The completed hosted controlled-cue study and subsequent evidence ablation extend the historical research record. See [experiment registry](experiment-registry.md), [results summary](results-summary.md) and [research questions](research-questions.md). Earlier results remain separate. All hosted follow-ups use the previously opened 17-pair cohort and remain exploratory.
+
+The Grok repeat is complete; see the updated [results](results-summary.md) and
+[registry](experiment-registry.md). Luna's low observed cue susceptibility doesn't
+persist under the tested Grok controls. Provider/decoding differences and direction/prose
+contradictions limit interpretation. The original GPT records remain unchanged, and
+genuine statistical evidence with authentic provenance is still the next dependency.
