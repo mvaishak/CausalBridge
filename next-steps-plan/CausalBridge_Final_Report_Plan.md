@@ -37,9 +37,10 @@
 ## Timeline
 | When | Milestone |
 |---|---|
-| **Mon Dec 7** | 11 pm: test plan, questions, Sachs pairs frozen; API key works; patch applied; **start writing** |
-| **Tue Dec 8** | 6 pm: core runs done (R0, R2, O1, R4; Sachs on 8B + API), outputs saved. 11 pm: **results freeze** |
-| **Wed Dec 9** | Full draft by noon; cut to 4 pages, jargon pass, clean-clone check, merge to `main`, tag `v1.0-final`, submit |
+| **Tue Dec 8** | Test plan, questions, Sachs pairs frozen; patch applied; API key works; **start writing** |
+| **Wed Dec 9** | Core runs done (R0, R2, O1, R4; Sachs on 8B + API), outputs saved. 11 pm: **results freeze** |
+| **Thu Dec 10** | Full draft by 6 pm; 4-page cut, jargon pass, clean-clone check, tag `v1.0-final`. **Done by night** |
+| **Fri Dec 11** | Buffer only: final read in the morning, then submit (due end of day) |
 
 <div style="page-break-before: always"></div>
 
@@ -61,7 +62,7 @@ These are the questions the professor or TA will ask, and where each one gets an
 | G9 | Repo hygiene: two READMEs (`README.md`, `readme_new.md`); work lives on a `codex/...` branch; the report draft `report/CausalBridge-final.md` is jargon-heavy and dated Nov 20. | Medium | §6 |
 | G10 | The checker validates citations, not causal truth. We could add an answer-form check (a "does X increase Y?" question must receive a sign answer). This is cheap and fixes the G006_sign_complete failure class. | Medium | §2 (P1) |
 
-## 1. Freeze the protocol (tonight, Mon Dec 7). Owner: Arunima (writes it); all five sign off in the group chat
+## 1. Freeze the protocol (Tue Dec 8, before any run). Owner: Arunima (writes it); all five sign off in the group chat
 **New file:** `docs/research/final-protocol.md`, committed **before** any run. It must contain:
 - **Track A hypotheses:**
   - HA1: fixing the interface (prompt v2 + abstaining after the tool) raises correct-answer yield on answerable holdout questions versus prompt v1.
@@ -97,10 +98,10 @@ These are the questions the professor or TA will ask, and where each one gets an
 - `src/causalbridge/llm/tool_planner.py`: `canonical_proposal()`, used with `tool_selection="canonical"`, which picks the tool from `CANONICAL_OPERATION`. This is an ablation rung: the LLM only parses the question, and code plans the tool call.
 - `src/causalbridge/verifier/contracts.py` (P1, G10): reject a final answer whose *form* does not match the question's form. For example, a numeric probability returned for a direction question is rejected. Use the type the parser assigned to the original question.
 - `src/causalbridge/cli.py`: add flags `--prompt-version`, `--abstain-stage`, `--tool-selection canonical`, `--gold-queries` (oracle query, which already exists via `run(query=...)` as `public_query_spec`).
-- **New API client** (not built yet): `src/causalbridge/llm/api_client.py`, a new file next to the Ollama client in `client.py`. It calls an OpenAI-compatible chat endpoint with the same JSON schema the pipeline already sends, temperature 0, and reads the key from an environment variable (`CAUSALBRIDGE_API_KEY`), which is **never committed**. It saves the provider's model ID and response IDs in each trace. Add one config `configs/track-a-v2-api.json` and a `--backend`-style switch in the CLI.
-- **New configs:** `configs/track-a-v2-{8b,8b-think}.json` (the 32B configs in the patch are no longer used).
+- **New API client** (built): `src/causalbridge/llm/api_client.py`, a new file next to the Ollama client. It calls any OpenAI-compatible chat endpoint with the same JSON schema the pipeline already sends, at temperature 0, and reads the key from an environment variable (`CAUSALBRIDGE_API_KEY`) that is **never saved or committed**. The provider's served model ID and response ID stay in each trace's raw response. Truncated or empty replies fail exactly as they do for Ollama. Retries happen only on rate-limit or server errors, and only if the config allows them. Any `--config` file with an `endpoint` field uses the API; every other config still uses Ollama. Example config: `configs/track-a-v2-api.json` (OpenRouter, `qwen/qwen3-235b-a22b-2507`; **check the provider and model ID before freezing**).
+- **New configs:** `configs/track-a-v2-{8b,8b-think,api}.json`. R5 needs a `configs/track-a-v2-api-think.json` with the provider's own thinking switch (only if R5 is run).
 - **New scripts:** `scripts/run_track_a_ladder.sh` (runs R0–R5, O1, O2) and `scripts/analyze_track_a_ablation.py` (still to write).
-- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built and included as `next-steps-plan/Track_A_v2_code.patch` (not yet applied to the code). The API client and the answer-form check in `contracts.py` are not done yet.
+- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built and included as `next-steps-plan/Track_A_v2_code.patch` (not yet applied to the code). The API client is built and included in the same patch (all 1,258 tests pass with the patch applied). The answer-form check in `contracts.py` is not done yet.
 
 ### 2c. Ablation ladder on the holdout. Runs: **Vaishak**. Analysis: **Arunima**
 Each rung changes one thing, so each difference has a clear cause. **Core rungs (must run): R0, R2, O1, R4.** R1, R3, O2 and R5 are extras, run only if time allows.
@@ -116,7 +117,7 @@ Each rung changes one thing, so each difference has a clear cause. **Core rungs 
 | **O1** | **gold query** given | after_check | 8B / off | Upper bound if question parsing were perfect |
 | O2 | v2 parse + **code chooses tool** | after_check | 8B / off | Shows whether the remaining errors come from parsing or from planning |
 
-- **Cost:** 8B ≈ 11 s per question, so about 20 min per rung for 100 questions. The hosted model is a few hundred API calls per rung, so cents to a few dollars in total. **Run R0, R2 and O1 locally Tuesday morning while R4 runs on the API.**
+- **Cost:** 8B ≈ 11 s per question, so about 20 min per rung for 100 questions. The hosted model is a few hundred API calls per rung, so cents to a few dollars in total. **Run R0, R2 and O1 locally on Wednesday morning while R4 runs on the API.**
 - **Deliverables:**
   - **Table A** (one row per rung): correct yield on answerable, wrong releases, abstention on unanswerable, execution errors, and the tool-ran rate.
   - **Figure A**: a stacked bar per rung.
@@ -152,7 +153,7 @@ Each rung changes one thing, so each difference has a clear cause. **Core rungs 
 - Build E1–E4 for Sachs pairs with `discovery/evidence.py` / `study.py`. Use the same orientation rules and row display.
 - Run E1–E4 × S0 (S1/S2 only if time) on **8B think-off and the hosted Qwen3 think-off** (8B think-on only if time). That is about 17 × 4 × 2 ≈ 136 calls, which is cheap.
 - **P1:** an `E4w` arm (ANM + "check the assumption" warning), using the exact wording from the cue study v3.
-- **P1 fixes** (only if they land before the Monday runs, and noted as protocol changes):
+- **P1 fixes** (only if they land before the Wednesday runs, and noted as protocol changes):
   - `llm/predictor.py`: stop requiring the model to copy `package_digest`; inject it in code (D1016).
   - `verifier/checks.py`: declare the display precision and citation tolerance (D1018).
 - **Script:** generalize `scripts/run_final_track_b_38.py` → `scripts/run_track_b_holdout.py --dataset sachs --config ...`.
@@ -208,7 +209,7 @@ Each rung changes one thing, so each difference has a clear cause. **Core rungs 
 ## 7. Risks and fallbacks
 | Risk | Fallback |
 |---|---|
-| Hosted Qwen3 unavailable, rate-limited, or no strict JSON output | Switch to another provider hosting the same model, then to hosted Qwen3-32B. If no API works by Tue noon, report 8B think-on as the "stronger reasoning" arm and say so plainly. |
+| Hosted Qwen3 unavailable, rate-limited, or no strict JSON output | Switch to another provider hosting the same model, then to hosted Qwen3-32B. If no API works by Wed noon, report 8B think-on as the "stronger reasoning" arm and say so plainly. |
 | API key or cost | Whoever runs it uses their own key (never committed). Total cost should be a few dollars; set a spending cap. |
 | Sachs pair extraction is contentious | Use only pairs with direct edges and sources everyone agrees on. Fewer pairs is acceptable; report the exact number. |
 | The v2 prompt still fails | That is still a result. The O1/O2 rungs show which stage fails. |
@@ -216,6 +217,6 @@ Each rung changes one thing, so each difference has a clear cause. **Core rungs 
 | Page overflow | Cut D2/D3 detail first, then trim the related work. Keep Table A, Table B, and the witness example. |
 
 ## 8. Open decisions for the team today
-1. Which hosted model and provider, and whose API key? (Vaishak + Arunima, by tonight, Mon Dec 7)
-2. The exact due date and time, and whether an appendix is allowed beyond 4 pages. (Check Canvas; Arunima)
-3. Is P1 (the E4w warning arm and checker fixes) in scope? Default: **no**, unless the core runs finish by Tuesday noon.
+1. Which hosted model and provider, and whose API key? (Vaishak + Arunima, by Tue Dec 8 noon)
+2. Due **Fri Dec 11, end of day**; we aim to finish Thu Dec 10 night. Still check whether an appendix is allowed beyond 4 pages. (Arunima)
+3. Is P1 (the E4w warning arm and checker fixes) in scope? Default: **no**, unless the core runs finish by Wednesday noon.

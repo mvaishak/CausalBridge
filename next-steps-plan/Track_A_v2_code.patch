@@ -1,35 +1,3 @@
-diff --git a/configs/track-a-v2-32b-think.json b/configs/track-a-v2-32b-think.json
-new file mode 100644
-index 0000000..46604a2
---- /dev/null
-+++ b/configs/track-a-v2-32b-think.json
-@@ -0,0 +1,10 @@
-+{
-+  "model": "qwen3:32b",
-+  "base_url": "http://127.0.0.1:11435",
-+  "timeout_seconds": 900,
-+  "temperature": 0,
-+  "seed": 261,
-+  "max_tokens": 4096,
-+  "context_tokens": 8192,
-+  "think": true
-+}
-diff --git a/configs/track-a-v2-32b.json b/configs/track-a-v2-32b.json
-new file mode 100644
-index 0000000..6566e5e
---- /dev/null
-+++ b/configs/track-a-v2-32b.json
-@@ -0,0 +1,10 @@
-+{
-+  "model": "qwen3:32b",
-+  "base_url": "http://127.0.0.1:11435",
-+  "timeout_seconds": 900,
-+  "temperature": 0,
-+  "seed": 261,
-+  "max_tokens": 1024,
-+  "context_tokens": 8192,
-+  "think": false
-+}
 diff --git a/configs/track-a-v2-8b-think.json b/configs/track-a-v2-8b-think.json
 new file mode 100644
 index 0000000..739df74
@@ -62,12 +30,36 @@ index 0000000..7381a19
 +  "context_tokens": 8192,
 +  "think": false
 +}
+diff --git a/configs/track-a-v2-api.json b/configs/track-a-v2-api.json
+new file mode 100644
+index 0000000..309e3a8
+--- /dev/null
++++ b/configs/track-a-v2-api.json
+@@ -0,0 +1,18 @@
++{
++  "endpoint": "openai_chat_completions",
++  "provider": "openrouter",
++  "base_url": "https://openrouter.ai/api/v1",
++  "model": "qwen/qwen3-235b-a22b-2507",
++  "api_key_env": "CAUSALBRIDGE_API_KEY",
++  "timeout_seconds": 300,
++  "temperature": 0,
++  "seed": 261,
++  "max_tokens": 1024,
++  "context_tokens": 8192,
++  "structured_output": "json_schema",
++  "strict_schema": false,
++  "send_seed": true,
++  "max_retries": 2,
++  "retry_wait_seconds": 10,
++  "extra_body": null
++}
 diff --git a/scripts/run_track_a_ladder.sh b/scripts/run_track_a_ladder.sh
 new file mode 100755
-index 0000000..6e748cd
+index 0000000..b2d37bf
 --- /dev/null
 +++ b/scripts/run_track_a_ladder.sh
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,48 @@
 +#!/usr/bin/env bash
 +# Track A ablation ladder: change one setting per rung (see the final protocol).
 +#
@@ -75,31 +67,36 @@ index 0000000..6e748cd
 +#
 +# INPUT is benchmark rows (projected with --benchmark-rows). GOLD_QUERIES is the
 +# evaluator file with case_id and query; only O1 reads it, and only its query field.
-+# With no RUNG arguments every rung runs; e.g. pass "R0 R1 R2 R3 O1 O2" to skip 32B.
++# With no RUNG arguments the core rungs run (R0 R2 O1 R4); extras are R1 R3 O2 R5.
++# R4/R5 call a hosted API: export CAUSALBRIDGE_API_KEY first. R5 needs
++# configs/track-a-v2-api-think.json with the provider's own thinking switch in extra_body.
 +# Existing outputs are never overwritten.
 +set -euo pipefail
 +cd "$(dirname "$0")/.."
 +
 +if [[ $# -lt 3 ]]; then
-+  sed -n '2,10p' "$0"
++  sed -n '2,12p' "$0"
 +  exit 2
 +fi
 +input=$1 gold=$2 out=$3
 +shift 3
 +rungs=("$@")
-+[[ ${#rungs[@]} -eq 0 ]] && rungs=(R0 R1 R2 R3 R4 R5 O1 O2)
++[[ ${#rungs[@]} -eq 0 ]] && rungs=(R0 R2 O1 R4)
 +mkdir -p "$out"
 +
 +cb() { if command -v uv >/dev/null; then uv run causalbridge "$@"; else causalbridge "$@"; fi; }
 +
 +for rung in "${rungs[@]}"; do
++  if [[ $rung == R4 || $rung == R5 ]] && [[ -z ${CAUSALBRIDGE_API_KEY:-} ]]; then
++    echo "$rung needs CAUSALBRIDGE_API_KEY; skipping" >&2; continue
++  fi
 +  case $rung in
 +    R0) args=(--config configs/track-a-v2-8b.json --prompt-version 1.0 --abstain-stage plan) ;;
 +    R1) args=(--config configs/track-a-v2-8b.json --prompt-version 2.0 --abstain-stage plan) ;;
 +    R2) args=(--config configs/track-a-v2-8b.json --prompt-version 2.0 --abstain-stage after_check) ;;
 +    R3) args=(--config configs/track-a-v2-8b-think.json --prompt-version 2.0 --abstain-stage after_check) ;;
-+    R4) args=(--config configs/track-a-v2-32b.json --prompt-version 2.0 --abstain-stage after_check) ;;
-+    R5) args=(--config configs/track-a-v2-32b-think.json --prompt-version 2.0 --abstain-stage after_check) ;;
++    R4) args=(--config configs/track-a-v2-api.json --prompt-version 2.0 --abstain-stage after_check) ;;
++    R5) args=(--config configs/track-a-v2-api-think.json --prompt-version 2.0 --abstain-stage after_check) ;;
 +    O1) args=(--config configs/track-a-v2-8b.json --prompt-version 2.0 --abstain-stage after_check
 +              --gold-queries "$gold") ;;
 +    O2) args=(--config configs/track-a-v2-8b.json --prompt-version 2.0 --abstain-stage after_check
@@ -112,18 +109,33 @@ index 0000000..6e748cd
 +    | tee "$out/$rung.console.log" || echo "$rung exited with status $?" | tee -a "$out/$rung.console.log"
 +done
 diff --git a/src/causalbridge/cli.py b/src/causalbridge/cli.py
-index bf03d38..c85b966 100644
+index bf03d38..d9d4257 100644
 --- a/src/causalbridge/cli.py
 +++ b/src/causalbridge/cli.py
-@@ -8,6 +8,7 @@ from pathlib import Path
+@@ -7,7 +7,9 @@ from collections import Counter
+ from pathlib import Path
  
  from causalbridge.demo import demo_runs
++from causalbridge.llm.api_client import APIModel, APIModelConfig, is_api_config
  from causalbridge.llm.client import ModelConfig, OllamaModel
 +from causalbridge.llm.parser import PROMPT_VERSION, PROMPT_VERSIONS
  from causalbridge.pipeline import CausalBridge, RunTrace
  from causalbridge.schemas import Proposal, Query, RuntimeCase, ToolRequest, ToolResult, Verdict
  from causalbridge.tools.engine import CausalEngineBackend
-@@ -35,6 +36,31 @@ def parser() -> argparse.ArgumentParser:
+@@ -27,7 +29,11 @@ def parser() -> argparse.ArgumentParser:
+             cmd.add_argument(
+                 "--input", type=Path, required=True, help="Runtime cases, one JSON object per line"
+             )
+-            cmd.add_argument("--config", type=Path)
++            cmd.add_argument(
++                "--config",
++                type=Path,
++                help="Model config JSON; a config with an endpoint field uses a hosted API",
++            )
+             cmd.add_argument(
+                 "--benchmark-rows",
+                 action="store_true",
+@@ -35,6 +41,31 @@ def parser() -> argparse.ArgumentParser:
              )
              cmd.add_argument("--numeric-tolerance", type=float, default=1e-3)
              cmd.add_argument("--sign-tolerance", type=float, default=1e-9)
@@ -155,7 +167,7 @@ index bf03d38..c85b966 100644
      cmd = commands.add_parser("schemas")
      cmd.add_argument("--output", type=Path, required=True)
      cmd = commands.add_parser("anm-run", help="Save original numeric request, then execute ANM")
-@@ -61,6 +87,22 @@ def export_schemas(folder: Path) -> None:
+@@ -61,6 +92,22 @@ def export_schemas(folder: Path) -> None:
          )
  
  
@@ -178,7 +190,28 @@ index bf03d38..c85b966 100644
  def main(argv: list[str] | None = None) -> int:
      args = parser().parse_args(argv)
      try:
-@@ -108,7 +150,11 @@ def main(argv: list[str] | None = None) -> int:
+@@ -98,17 +145,26 @@ def main(argv: list[str] | None = None) -> int:
+                     )
+                 print("Scripted fixtures only; these are not LLM evaluation results.")
+             else:
+-                config = (
+-                    ModelConfig.model_validate_json(args.config.read_text())
+-                    if args.config
+-                    else ModelConfig()
+-                )
++                config_text = args.config.read_text() if args.config else None
++                if config_text is not None and is_api_config(json.loads(config_text)):
++                    model = APIModel(APIModelConfig.model_validate_json(config_text))
++                else:
++                    config = (
++                        ModelConfig.model_validate_json(config_text)
++                        if config_text is not None
++                        else ModelConfig()
++                    )
++                    model = OllamaModel(config)
+                 bridge = CausalBridge(
+-                    OllamaModel(config),
++                    model,
                      CausalEngineBackend() if args.backend == "engine" else ReferenceBackend(),
                      numeric_tolerance=args.numeric_tolerance,
                      sign_tolerance=args.sign_tolerance,
@@ -190,7 +223,7 @@ index bf03d38..c85b966 100644
                  with args.input.open(encoding="utf-8") as source:
                      for line_number, line in enumerate(source, start=1):
                          if not line.strip():
-@@ -120,7 +166,9 @@ def main(argv: list[str] | None = None) -> int:
+@@ -120,7 +176,9 @@ def main(argv: list[str] | None = None) -> int:
                                  if args.benchmark_rows
                                  else RuntimeCase.model_validate(raw)
                              )
@@ -201,6 +234,184 @@ index bf03d38..c85b966 100644
                              output.write(trace.model_dump_json() + "\n")
                              counts[trace.verdict.status] += 1
                          except (ValueError, TypeError) as exc:
+diff --git a/src/causalbridge/llm/api_client.py b/src/causalbridge/llm/api_client.py
+new file mode 100644
+index 0000000..133d90b
+--- /dev/null
++++ b/src/causalbridge/llm/api_client.py
+@@ -0,0 +1,172 @@
++"""Hosted-model client for OpenAI-compatible chat-completions APIs.
++
++Used for the final report's stronger model (a hosted Qwen3) so that no local GPU is
++needed. It mirrors ``OllamaModel``: one request per ``generate`` call, the same JSON
++schema sent as structured output, and the same ``Generation`` record and failure rules.
++
++The API key is read from an environment variable named in the config. It is never
++stored in the config, the trace, or any saved file.
++"""
++
++import json
++import os
++import time
++from pathlib import Path
++from time import perf_counter
++from typing import Any, Literal
++
++import httpx
++from pydantic import Field, model_validator
++
++from causalbridge.llm.client import Generation, GenerationFailure, ModelConfig, OllamaModel
++
++RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
++
++
++class APIModelConfig(ModelConfig):
++    """``ModelConfig`` plus the fields a hosted API needs.
++
++    It subclasses ``ModelConfig`` so existing traces and runners accept it unchanged.
++    ``context_tokens`` is kept for compatibility and is not sent to the API.
++    """
++
++    endpoint: Literal["openai_chat_completions"]
++    provider: str = Field(min_length=1)
++    api_key_env: str = Field(default="CAUSALBRIDGE_API_KEY", min_length=1)
++    structured_output: Literal["json_schema", "json_object"] = "json_schema"
++    strict_schema: bool = False
++    send_seed: bool = True
++    max_retries: int = Field(default=0, ge=0, le=5)
++    retry_wait_seconds: float = Field(default=10, ge=0)
++    extra_body: dict[str, Any] | None = None
++
++    @model_validator(mode="after")
++    def _thinking_goes_through_extra_body(self):
++        if self.think is not None:
++            raise ValueError(
++                "Hosted providers switch Qwen3 thinking in different ways; leave think "
++                "unset and put the provider's own switch in extra_body"
++            )
++        if self.extra_body:
++            reserved = {
++                "model",
++                "messages",
++                "response_format",
++                "temperature",
++                "seed",
++                "max_tokens",
++                "stream",
++            }
++            clash = reserved.intersection(self.extra_body)
++            if clash:
++                raise ValueError("extra_body may not override: " + ", ".join(sorted(clash)))
++        return self
++
++
++class APIModel:
++    def __init__(self, config: APIModelConfig, *, client: httpx.Client | None = None):
++        self.config = config
++        self.client = client
++
++    def _api_key(self) -> str:
++        key = os.environ.get(self.config.api_key_env, "").strip()
++        if not key:
++            raise ValueError(
++                f"Set the {self.config.api_key_env} environment variable to your API key"
++            )
++        return key
++
++    def _response_format(self, schema: dict) -> dict:
++        if self.config.structured_output == "json_object":
++            return {"type": "json_object"}
++        return {
++            "type": "json_schema",
++            "json_schema": {
++                "name": "causalbridge_output",
++                "schema": schema,
++                "strict": self.config.strict_schema,
++            },
++        }
++
++    def _post(self, url: str, payload: dict, headers: dict) -> httpx.Response:
++        attempts = self.config.max_retries + 1
++        for attempt in range(attempts):
++            if self.client is None:
++                with httpx.Client(timeout=self.config.timeout_seconds) as client:
++                    response = client.post(url, json=payload, headers=headers)
++            else:
++                response = self.client.post(
++                    url, json=payload, headers=headers, timeout=self.config.timeout_seconds
++                )
++            if response.status_code not in RETRYABLE_STATUS or attempt == attempts - 1:
++                return response
++            time.sleep(self.config.retry_wait_seconds * (attempt + 1))
++        raise AssertionError("unreachable")
++
++    def generate(self, messages: list[dict[str, str]], schema: dict) -> Generation:
++        config = self.config
++        started = perf_counter()
++        payload: dict[str, Any] = dict(
++            model=config.model,
++            messages=messages,
++            temperature=config.temperature,
++            max_tokens=config.max_tokens,
++            response_format=self._response_format(schema),
++            stream=False,
++        )
++        if config.send_seed:
++            payload["seed"] = config.seed
++        if config.extra_body:
++            payload.update(config.extra_body)
++        headers = {"Authorization": f"Bearer {self._api_key()}"}
++        url = config.base_url.rstrip("/") + "/chat/completions"
++        response = self._post(url, payload, headers)
++        response.raise_for_status()
++        body = response.json()
++        choices = body.get("choices") if isinstance(body, dict) else None
++        choice = choices[0] if isinstance(choices, list) and choices else {}
++        message = choice.get("message") if isinstance(choice, dict) else None
++        content = message.get("content") if isinstance(message, dict) else None
++        finish = choice.get("finish_reason") if isinstance(choice, dict) else None
++        usage = body.get("usage") if isinstance(body, dict) else None
++        usage = usage if isinstance(usage, dict) else {}
++        status, reason = "complete", None
++        if not choice:
++            status, reason = "incomplete", "missing_choices"
++        elif finish == "length":
++            status, reason = "truncated", "output_token_limit"
++        elif finish not in (None, "stop"):
++            status, reason = "incomplete", f"finish_reason_{finish}"
++        elif not isinstance(content, str) or not content.strip():
++            status, reason = "incomplete", "missing_text_content"
++        generation = Generation(
++            text=content if isinstance(content, str) else "",
++            # The configured name is recorded so saved runs match their config; the
++            # provider's own served model ID and response ID stay in raw_response.
++            model=config.model,
++            input_tokens=usage.get("prompt_tokens"),
++            output_tokens=usage.get("completion_tokens"),
++            latency_seconds=perf_counter() - started,
++            status=status,
++            failure_reason=reason,
++            raw_response=response.text,
++        )
++        if status != "complete":
++            raise GenerationFailure(generation)
++        return generation
++
++
++def is_api_config(raw: dict) -> bool:
++    return isinstance(raw, dict) and "endpoint" in raw
++
++
++def model_from_config_text(text: str) -> OllamaModel | APIModel:
++    """Build a local Ollama model or a hosted API model from one config file's text."""
++    raw = json.loads(text)
++    if is_api_config(raw):
++        return APIModel(APIModelConfig.model_validate_json(text))
++    return OllamaModel(ModelConfig.model_validate_json(text))
++
++
++def model_from_config_file(path: Path) -> OllamaModel | APIModel:
++    return model_from_config_text(Path(path).read_text(encoding="utf-8"))
 diff --git a/src/causalbridge/llm/parser.py b/src/causalbridge/llm/parser.py
 index 115e344..8cfbde8 100644
 --- a/src/causalbridge/llm/parser.py
@@ -542,6 +753,219 @@ index 607d452..60b2952 100644
              state["final_proposal"] = final
              if (
                  final.query != plan.query
+diff --git a/tests/test_api_client.py b/tests/test_api_client.py
+new file mode 100644
+index 0000000..c1ae138
+--- /dev/null
++++ b/tests/test_api_client.py
+@@ -0,0 +1,207 @@
++import json
++from pathlib import Path
++
++import httpx
++import pytest
++
++from causalbridge import cli
++from causalbridge.llm.api_client import (
++    APIModel,
++    APIModelConfig,
++    model_from_config_file,
++    model_from_config_text,
++)
++from causalbridge.llm.client import GenerationFailure, ModelConfig, OllamaModel
++from causalbridge.pipeline import RunTrace
++
++ROOT = Path(__file__).resolve().parents[1]
++BASE = dict(
++    endpoint="openai_chat_completions",
++    provider="test",
++    base_url="https://api.example.test/v1",
++    model="qwen/qwen3-test",
++)
++
++
++def reply(content='{"ok":true}', finish="stop", **extra):
++    body = {
++        "id": "resp-1",
++        "model": "qwen/qwen3-test-served",
++        "choices": [
++            {"message": {"role": "assistant", "content": content}, "finish_reason": finish}
++        ],
++        "usage": {"prompt_tokens": 12, "completion_tokens": 4},
++    }
++    body.update(extra)
++    return body
++
++
++def run(config, responses, monkeypatch, key="secret-key"):
++    seen = []
++    queue = list(responses)
++
++    def respond(request):
++        seen.append(request)
++        status, body = queue.pop(0)
++        return httpx.Response(status, json=body)
++
++    if key is None:
++        monkeypatch.delenv("CAUSALBRIDGE_API_KEY", raising=False)
++    else:
++        monkeypatch.setenv("CAUSALBRIDGE_API_KEY", key)
++    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
++        generation = APIModel(config, client=client).generate(
++            [{"role": "user", "content": "Query"}], {"type": "object"}
++        )
++    return generation, seen
++
++
++def test_request_carries_schema_settings_and_key(monkeypatch):
++    config = APIModelConfig(**BASE, seed=42)
++    generation, seen = run(config, [(200, reply())], monkeypatch)
++    sent = json.loads(seen[0].content)
++    assert str(seen[0].url) == "https://api.example.test/v1/chat/completions"
++    assert seen[0].headers["Authorization"] == "Bearer secret-key"
++    assert sent["model"] == "qwen/qwen3-test"
++    assert sent["temperature"] == 0 and sent["seed"] == 42 and sent["max_tokens"] == 1024
++    assert sent["stream"] is False
++    assert sent["response_format"]["type"] == "json_schema"
++    assert sent["response_format"]["json_schema"]["schema"] == {"type": "object"}
++    assert generation.text == '{"ok":true}'
++    assert generation.input_tokens == 12 and generation.output_tokens == 4
++    assert generation.model == "qwen/qwen3-test"
++    assert "qwen3-test-served" in generation.raw_response
++
++
++def test_key_is_never_stored(monkeypatch):
++    config = APIModelConfig(**BASE)
++    generation, _ = run(config, [(200, reply())], monkeypatch)
++    assert "secret-key" not in config.model_dump_json()
++    assert "secret-key" not in generation.model_dump_json()
++
++
++def test_missing_key_is_a_clear_error(monkeypatch):
++    with pytest.raises(ValueError, match="CAUSALBRIDGE_API_KEY"):
++        run(APIModelConfig(**BASE), [(200, reply())], monkeypatch, key=None)
++
++
++def test_optional_fields(monkeypatch):
++    config = APIModelConfig(
++        **BASE,
++        structured_output="json_object",
++        send_seed=False,
++        extra_body={"provider": {"require_parameters": True}},
++    )
++    _, seen = run(config, [(200, reply())], monkeypatch)
++    sent = json.loads(seen[0].content)
++    assert sent["response_format"] == {"type": "json_object"}
++    assert "seed" not in sent
++    assert sent["provider"] == {"require_parameters": True}
++
++
++@pytest.mark.parametrize(
++    "body",
++    [
++        reply(finish="length"),
++        reply(content=""),
++        reply(content=None),
++        reply(finish="content_filter"),
++        {"choices": []},
++    ],
++)
++def test_truncated_or_empty_responses_fail(body, monkeypatch):
++    with pytest.raises(GenerationFailure):
++        run(APIModelConfig(**BASE), [(200, body)], monkeypatch)
++
++
++def test_retries_only_when_configured(monkeypatch):
++    monkeypatch.setattr("causalbridge.llm.api_client.time.sleep", lambda s: None)
++    config = APIModelConfig(**BASE, max_retries=2)
++    generation, seen = run(config, [(429, {}), (503, {}), (200, reply())], monkeypatch)
++    assert len(seen) == 3 and generation.status == "complete"
++    with pytest.raises(httpx.HTTPStatusError):
++        run(APIModelConfig(**BASE), [(429, {}), (200, reply())], monkeypatch)
++
++
++def test_client_errors_are_not_retried(monkeypatch):
++    config = APIModelConfig(**BASE, max_retries=2)
++    with pytest.raises(httpx.HTTPStatusError):
++        run(config, [(400, {}), (200, reply())], monkeypatch)
++
++
++@pytest.mark.parametrize(
++    "bad",
++    [{"think": False}, {"extra_body": {"temperature": 1}}, {"provider": ""}, {"api_key": "x"}],
++)
++def test_config_rejects_unsafe_settings(bad):
++    with pytest.raises(ValueError):
++        APIModelConfig(**{**BASE, **bad})
++
++
++def test_config_files_pick_the_right_model():
++    assert isinstance(model_from_config_file(ROOT / "configs/track-a-v2-api.json"), APIModel)
++    assert isinstance(model_from_config_file(ROOT / "configs/track-a-v2-8b.json"), OllamaModel)
++    with pytest.raises(ValueError):
++        model_from_config_text(json.dumps({**BASE, "unknown": 1}))
++
++
++def test_trace_accepts_api_config():
++    field = RunTrace.model_fields["generation_config"]
++    assert field.annotation == ModelConfig | None
++    assert isinstance(APIModelConfig(**BASE), ModelConfig)
++
++
++def test_cli_uses_api_model_for_api_config(tmp_path, monkeypatch):
++    built = []
++
++    def fake_api(config):
++        built.append(config)
++        raise OSError("stop after model construction")
++
++    monkeypatch.setattr(cli, "APIModel", fake_api)
++    monkeypatch.setattr(cli, "OllamaModel", lambda config: pytest.fail("used Ollama"))
++    source = tmp_path / "in.jsonl"
++    source.write_text("")
++    code = cli.main(
++        [
++            "run",
++            "--input",
++            str(source),
++            "--output",
++            str(tmp_path / "out.jsonl"),
++            "--config",
++            str(ROOT / "configs/track-a-v2-api.json"),
++        ]
++    )
++    assert code == 2
++    assert built and built[0].provider == "openrouter"
++
++
++def test_full_pipeline_run_through_api_model(toy, query, monkeypatch):
++    from causalbridge.pipeline import CausalBridge
++    from causalbridge.tools.reference import ReferenceBackend
++    from tests.test_pipeline import candidate
++
++    outputs = iter(
++        [
++            query.model_dump_json(),
++            candidate(query),
++            candidate(query, proposed_answer="positive"),
++        ]
++    )
++    monkeypatch.setenv("CAUSALBRIDGE_API_KEY", "secret-key")
++
++    def respond(request):
++        return httpx.Response(200, json=reply(content=next(outputs, '{"ok":true}')))
++
++    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
++        model = APIModel(APIModelConfig(**BASE), client=client)
++        trace = CausalBridge(
++            model, ReferenceBackend(), prompt_version="2.0", abstain_stage="after_check"
++        ).run(toy)
++    assert trace.tool_executed
++    saved = trace.model_dump_json()
++    assert "secret-key" not in saved
++    reloaded = RunTrace.model_validate_json(saved)
++    assert reloaded.generation_config.model == "qwen/qwen3-test"
++    assert reloaded.generation_config.base_url == BASE["base_url"]
 diff --git a/tests/test_track_a_v2.py b/tests/test_track_a_v2.py
 new file mode 100644
 index 0000000..c1f574d
