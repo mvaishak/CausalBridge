@@ -41,10 +41,13 @@ PROVIDERS: dict[str, dict[str, str]] = {
 }
 RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
 SCHEMA_NAME = "causalbridge_output"
+# Key-shaped tokens only: a word boundary before the prefix and a long token body, so
+# ordinary words in model output ("risk-adjusted", "task-dependent") stay intact. The
+# exact loaded key is always removed separately, whatever its shape.
 _KEY_PATTERNS = (
-    re.compile(r"sk-[A-Za-z0-9_\-*.]{6,}"),
-    re.compile(r"xai-[A-Za-z0-9_\-*.]{6,}"),
-    re.compile(r"Bearer\s+\S+", re.IGNORECASE),
+    re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-*.]{16,}"),
+    re.compile(r"(?<![A-Za-z0-9])xai-[A-Za-z0-9_\-*.]{16,}"),
+    re.compile(r"\bBearer\s+[A-Za-z0-9_\-.]{16,}"),
 )
 
 

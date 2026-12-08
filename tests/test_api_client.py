@@ -180,9 +180,18 @@ def test_raw_response_is_redacted_even_if_provider_echoes_key():
 
 
 def test_redact_patterns():
-    text = "sk-proj-abcDEF123456 xai-abcdefghij Bearer tok.en-123 plain"
+    body = "abcDEF1234567890xyz"  # key-shaped strings built at runtime, not literals
+    text = f"sk-proj-{body} xai-{body} Bearer tok.en-{body} plain"
     assert redact(text) == "[REDACTED] [REDACTED] [REDACTED] plain"
     assert redact("my-own-secret-value", "own-secret") == "my-[REDACTED]-value"
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["a risk-adjusted estimate", "task-dependent effect", "Bearer of bad news", "sk-short"],
+)
+def test_redact_leaves_ordinary_words_intact(text):
+    assert redact(text) == text
 
 
 def test_reasoning_effort_requires_no_temperature():
