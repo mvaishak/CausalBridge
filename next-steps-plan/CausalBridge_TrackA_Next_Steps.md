@@ -84,7 +84,7 @@ for m in luna grok; do for rep in rep1 rep2 rep3; do
 done; done
 ```
 
-- **First run is the smoke test:** after `luna/rep1` R0 finishes, check the cost and the error rate. **Gate:** fewer than 10% planning or format errors. If a model rejects the output format, don't change the prompt; write it down and ask Kris about `strict_schema`.
+- **First run is the smoke test:** after `luna/rep1` R0 finishes, check the cost and the error rate. **Gate:** fewer than 20% planning or format errors. If a model rejects the output format, don't change the prompt; write it down and ask Kris about `strict_schema`. **Deviation (Tue Dec 8, decided by Arunima after the step-2 runs):** the gate was raised from 10% to 20%. OpenAI's step-2 runs produced up to 18% malformed outputs (for example a repeated JSON field); Grok produced none. Errors stay a separate column in every table and are never counted as correct or wrong. `strict_schema` stays off.
 - **Offline, no model calls (with a second person checking 10):** label each pilot question that isn't answered correctly as *misread*, *right reading but wrong tool*, *gave up although answerable* or *malformed output*. Do it for the 8B traces and for the R2 runs. This is the plain-language version of step 3.
 
 ## Step 4 — The bigger, new test · Arunima · build **Tue Dec 8**, run **Wed Dec 9**

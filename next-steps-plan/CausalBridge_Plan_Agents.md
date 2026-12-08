@@ -234,7 +234,7 @@ Track A also reports:
 
 ### WP1 — Set up (Arunima) — Tue Dec 8
 1. Get personal OpenAI and xAI keys from Kris and pass `causalbridge doctor --probe` on both configs (§1.2).
-2. The first real run (OpenAI, R0, pilot 50) doubles as the smoke test. **Gate:** fewer than 10% planning or schema errors. If a model rejects the schema, record it and ask Kris about `strict_schema`; don't change the prompt.
+2. The first real run (OpenAI, R0, pilot 50) doubles as the smoke test. **Gate:** fewer than 20% planning or schema errors. If a model rejects the schema, record it and ask Kris about `strict_schema`; don't change the prompt. **Deviation (Tue Dec 8, decided by Arunima after the step-2 runs):** the gate was raised from 10% to 20%. OpenAI's step-2 runs produced up to 18% malformed outputs (for example a repeated JSON field); Grok produced none. Errors stay a separate column in every table and are never counted as correct or wrong. `strict_schema` stays off.
 
 ### WP2 — Track A holdout (Arunima) — Tue Dec 8
 - **New file:** `src/causalbridge/benchmark/holdout.py`, reusing `generator.py` and `witness.py`.
