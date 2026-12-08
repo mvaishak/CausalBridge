@@ -3,12 +3,12 @@ import json
 from pathlib import Path
 
 import pytest
+from test_pipeline import ScriptedModel, candidate
 
 from causalbridge.pipeline import CausalBridge, RunTrace
 from causalbridge.schemas import Proposal, Query, RuntimeCase
 from causalbridge.tools.reference import ReferenceBackend
 from causalbridge.verifier.question_form import check_question, question_form
-from tests.test_pipeline import ScriptedModel, candidate
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "artifacts/final-delivery/track-a-live"
@@ -167,7 +167,14 @@ def test_bad_mode_is_rejected():
 
 
 def test_replay_on_saved_run(tmp_path):
-    from scripts.replay_question_check import main
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "replay_question_check", ROOT / "scripts" / "replay_question_check.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    main = module.main
 
     out = tmp_path / "replay.json"
     assert main([str(LIVE / "traces.jsonl.gz"), str(LIVE / "oracle.jsonl"), str(out)]) == 0

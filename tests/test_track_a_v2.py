@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+from test_pipeline import ScriptedModel, candidate
 
 from causalbridge.cli import parser as cli_parser
 from causalbridge.cli import read_gold_queries
@@ -14,7 +15,6 @@ from causalbridge.llm.parser import (
 from causalbridge.pipeline import CausalBridge, RunTrace
 from causalbridge.schemas import Proposal, Query, RuntimeCase, ToolRequest, ToolResult
 from causalbridge.tools.reference import ReferenceBackend
-from tests.test_pipeline import ScriptedModel, candidate
 
 ARCHIVE = Path(__file__).parents[1] / "artifacts/final-delivery/track-a-live/traces.jsonl.gz"
 
