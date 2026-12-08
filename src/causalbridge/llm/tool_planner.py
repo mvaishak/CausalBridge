@@ -1,4 +1,7 @@
-"""Bind model-selected operations without silently repairing wrong selections."""
+"""Bind model-selected operations without silently repairing wrong selections.
+
+canonical_proposal exists only for the O2 ablation, where it is labelled in the trace.
+"""
 
 from causalbridge.schemas import Proposal, Query, RuntimeCase, ToolRequest
 
@@ -9,6 +12,12 @@ CANONICAL_OPERATION = {
     "intervention_probability": "compute_intervention",
     "adjustment_validity": "is_valid_adjustment_set",
 }
+
+
+def canonical_proposal(query: Query) -> Proposal:
+    """Deterministic plan from the fixed table (ablation O2: code chooses the tool)."""
+    operation = CANONICAL_OPERATION[query.question_type]
+    return Proposal(query=query, requested_operation=operation, proposed_tool=operation)
 
 
 def plan_request(query: Query, proposal: Proposal, case: RuntimeCase) -> ToolRequest:
