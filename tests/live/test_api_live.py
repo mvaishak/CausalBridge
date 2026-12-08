@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from causalbridge.llm.api_client import APIModel, APIModelConfig
+from causalbridge.llm.api_client import PROVIDERS, APIModel, APIModelConfig
 from causalbridge.pipeline import CausalBridge
 from causalbridge.tools.reference import ReferenceBackend
 
@@ -26,9 +26,11 @@ def live_model(provider):
     path = ROOT / "configs" / f"api-{provider}.json"
     if not path.exists():
         pytest.skip(f"{path.name} not found; copy it from api-{provider}.example.json")
-    config = APIModelConfig.model_validate_json(path.read_text(encoding="utf-8"))
-    if not os.environ.get(config.api_key_env):
-        pytest.skip(f"{config.api_key_env} not set")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    key_env = raw.get("api_key_env") or PROVIDERS[raw["provider"]]["api_key_env"]
+    if not os.environ.get(key_env, "").strip():
+        pytest.skip(f"{key_env} not set")
+    config = APIModelConfig.model_validate(raw)  # key present: a bad config is a real failure
     capped = config.model_copy(update={"max_calls": 4, "max_cost_usd": 0.10})
     return APIModel(APIModelConfig.model_validate(capped.model_dump())), os.environ[
         config.api_key_env
