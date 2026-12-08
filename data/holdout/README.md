@@ -29,3 +29,8 @@ The answer key is written to `data/oracle/track_a_holdout_oracle.jsonl`. That pa
 | `data/oracle/track_a_holdout_oracle.jsonl` | `a4ca95fb73c489d037533aa721a3655e130a1cea80c8b4aef21b29cb9ef531d6` |
 
 **Rule:** nobody edits these questions after any run. The plan also asks a teammate who has not read the question-check rules to review the rewordings before step 4 runs.
+
+## Decisions fixed before the first step-4 run (Tue Dec 8 2026)
+
+- **Main result: R2** (prompt v2, give up only after the check and the tool), on each model. It was the best setup in steps 1–3 on both models. R0, O1 and O2 run alongside it for comparison. Every rung is also reported with the question check enforced, scored offline.
+- **Deviation:** no teammate reviewed the rewordings before step 4. Arunima chose to start without that review. The rewordings were written by the same assistant that built the question check, so the reworded results are less independent than planned. The report says so.
