@@ -18,7 +18,7 @@
 
 ## The five must-dos (priority order)
 1. **Track A "is it prompting?" test on fresh questions.** Prompt v2 (types defined with examples, type → tool table, abstain only *after* the tool runs), then change one thing at a time on **new graphs with reworded questions** (core runs R0, R2, O1, R4). G001–G010 become practice data only.
-2. **Stronger model via API:** hosted **Qwen3-235B-A22B** (fallback Qwen3-32B). Same family as our 8B, so only size changes; no local GPU. Needs a small API client (§2b).
+2. **Stronger model via API:** **Claude Sonnet 5.5**, chosen by the team; client built (§2b). 8B baseline stays on DSMLP, same model.
 3. **New real dataset:** **Sachs et al. 2005** protein signalling (853 rows, 11 proteins, edges backed by lab interventions). Run the unchanged E1–E4 pipeline and frozen ANM.
 4. **Freeze a one-page test plan before any run:** hypotheses, settings, metrics, success thresholds.
 5. **Rewrite the report in 4 plain-language pages** from the midterm LaTeX: one running example per track, a subsection answering the TA, and an explicit trust claim with its limits.
@@ -28,7 +28,7 @@
 ## Who does what (same owners as before)
 | Person | Previous role | Final-report job |
 |---|---|---|
-| **Vaishak** | Parser, planner, verifier, live runs | Apply v2 patch + API client; runs **all** live jobs (8B, API) |
+| **Vaishak** | Parser, planner, verifier, live runs | Apply v2 patch + Claude client; runs **all** live jobs (8B, Claude) |
 | **Arunima** | DAGs, witnesses, Track A benchmark | New Track A test questions; Track A analysis; **lead editor** |
 | **Anish** | Interventions, ANM, diagnostics | Frozen ANM on Sachs; noise check; diagnostics section |
 | **Faizah** | Data roster, evaluation | Sachs pairs + labels; scoring; Track B section |
@@ -37,8 +37,8 @@
 ## Timeline
 | When | Milestone |
 |---|---|
-| **Tue Dec 8** | Test plan, questions, Sachs pairs frozen; patch applied; API key works; **start writing** |
-| **Wed Dec 9** | Core runs done (R0, R2, O1, R4; Sachs on 8B + API), outputs saved. 11 pm: **results freeze** |
+| **Tue Dec 8** | Test plan, questions, Sachs pairs frozen; patch applied; Claude sign-in works; **start writing** |
+| **Wed Dec 9** | Core runs done (R0, R2, O1, R4; Sachs on 8B + Claude), outputs saved. 11 pm: **results freeze** |
 | **Thu Dec 10** | Full draft by 6 pm; 4-page cut, jargon pass, clean-clone check, tag `v1.0-final`. **Done by night** |
 | **Fri Dec 11** | Buffer only: final read in the morning, then submit (due end of day) |
 
@@ -52,7 +52,7 @@ These are the questions the professor or TA will ask, and where each one gets an
 | # | Gap | Severity | Addressed by |
 |---|---|---|---|
 | G1 | Track A failure is confounded with prompt and protocol design (2/50 tool runs). The TA has already raised this. | **Critical** | §2 ablation ladder |
-| G2 | Single small model (Qwen3-8B, thinking off for main runs). We cannot tell whether the failures are "LLMs" or "this 8B model". | **Critical** | §2, §3 add a hosted Qwen3 |
+| G2 | Single small model (Qwen3-8B, thinking off for main runs). We cannot tell whether the failures are "LLMs" or "this 8B model". | **Critical** | §2, §3 add Claude Sonnet 5.5 |
 | G3 | No untouched real-data holdout: all 38 Tübingen labels were opened, and the docs say "no untouched eligible holdout remained". | **Critical** | §3 Sachs |
 | G4 | Tübingen labels are not intervention-verified. | High | §3 Sachs has intervention-backed edges |
 | G5 | In E4 the LLM copied ANM on 38/38, so the LLM added **zero** value over ANM-only. The report must say this plainly and test one fix (warning or thinking). | High | §3 condition E4w (P1) |
@@ -70,11 +70,11 @@ These are the questions the professor or TA will ask, and where each one gets an
   - Safety constraint: at most 1 released answer on unanswerable questions per condition.
 - **Track B hypotheses:**
   - HB1: on Sachs, E4 (with ANM) does not lower wrong-answer yield versus E3.
-  - HB2: the hosted Qwen3 departs from ANM's arrow more often than the 8B model.
+  - HB2: Claude Sonnet 5.5 departs from ANM's arrow more often than the 8B model.
   - HB3 (P1): the warning condition E4w lowers wrong-answer yield versus E4.
 - **Primary metrics** (already defined in the midterm, so do not invent new ones): correct-answer yield, wrong-answer yield, coverage, selective risk (wrong answers ÷ answers given), and abstention on unanswerable questions. Execution errors are counted separately.
-- **Stronger model:** name the exact hosted model, provider and model ID here **before** any run (the midterm promised a model chosen in advance).
-- **Fixed settings:** temperature 0, seed 261 (where the API supports seeds); thinking off/on as listed; token budgets (Track A 8192/1024, raised to 4096 output tokens when thinking is on); ANM config = the existing 512-row config with threshold 0.001, **unchanged**.
+- **Stronger model:** Claude Sonnet 5.5, model ID `claude-sonnet-5-5`, Anthropic API, fixed **before** any run (the midterm promised a model chosen in advance).
+- **Fixed settings:** 8B: temperature 0, seed 261. Claude accepts no temperature or seed, so each Claude configuration runs **2–3 times** and we report the spread; thinking off/on as listed; token budgets (Track A 8192/1024, raised to 4096 output tokens when thinking is on); ANM config = the existing 512-row config with threshold 0.001, **unchanged**.
 - **Dev/test rule:** G001–G010 and all Tübingen pairs are development only. Prompt v2 may be tuned on G001–G010 and nothing else.
 - **Required SHA-256 hashes:** the holdout cases file, the oracle file, and the Sachs roster/label file.
 
@@ -98,10 +98,10 @@ These are the questions the professor or TA will ask, and where each one gets an
 - `src/causalbridge/llm/tool_planner.py`: `canonical_proposal()`, used with `tool_selection="canonical"`, which picks the tool from `CANONICAL_OPERATION`. This is an ablation rung: the LLM only parses the question, and code plans the tool call.
 - `src/causalbridge/verifier/contracts.py` (P1, G10): reject a final answer whose *form* does not match the question's form. For example, a numeric probability returned for a direction question is rejected. Use the type the parser assigned to the original question.
 - `src/causalbridge/cli.py`: add flags `--prompt-version`, `--abstain-stage`, `--tool-selection canonical`, `--gold-queries` (oracle query, which already exists via `run(query=...)` as `public_query_spec`).
-- **New API client** (built): `src/causalbridge/llm/api_client.py`, a new file next to the Ollama client. It calls any OpenAI-compatible chat endpoint with the same JSON schema the pipeline already sends, at temperature 0, and reads the key from an environment variable (`CAUSALBRIDGE_API_KEY`) that is **never saved or committed**. The provider's served model ID and response ID stay in each trace's raw response. Truncated or empty replies fail exactly as they do for Ollama. Retries happen only on rate-limit or server errors, and only if the config allows them. Any `--config` file with an `endpoint` field uses the API; every other config still uses Ollama. Example config: `configs/track-a-v2-api.json` (OpenRouter, `qwen/qwen3-235b-a22b-2507`; **check the provider and model ID before freezing**).
-- **New configs:** `configs/track-a-v2-{8b,8b-think,api}.json`. R5 needs a `configs/track-a-v2-api-think.json` with the provider's own thinking switch (only if R5 is run).
+- **New Claude client** (built): `src/causalbridge/llm/anthropic_client.py`, a new file next to the Ollama client. It calls Claude Sonnet 5.5 through the official `anthropic` SDK with the same JSON schema the pipeline already sends (as structured output). Thinking is off by default (`between_tools`) or adaptive for R5. No temperature or seed is sent, because Claude rejects them. Credentials come from `ant auth login` or `ANTHROPIC_API_KEY` and are **never saved or committed**. Truncated, refused or empty replies fail exactly as they do for Ollama. Any `--config` with `"endpoint": "anthropic_messages"` uses Claude; every other config still uses Ollama. (A generic OpenAI-compatible client, `api_client.py`, is also included but is not used for the report.) Install with `pip install -e '.[claude]'`.
+- **New configs:** `configs/track-a-v2-{8b,8b-think}.json` (Qwen3-8B) and `configs/track-a-v2-api.json` / `track-a-v2-api-think.json` (Claude Sonnet 5.5, thinking off / adaptive).
 - **New scripts:** `scripts/run_track_a_ladder.sh` (runs R0–R5, O1, O2) and `scripts/analyze_track_a_ablation.py` (still to write).
-- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built and included as `next-steps-plan/Track_A_v2_code.patch` (not yet applied to the code). The API client is built and included in the same patch (all 1,258 tests pass with the patch applied). The answer-form check in `contracts.py` is not done yet.
+- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built and included as `next-steps-plan/Track_A_v2_code.patch` (not yet applied to the code). The Claude client is built and included in the same patch (all 1,273 tests pass with the patch applied). The answer-form check in `contracts.py` is not done yet.
 
 ### 2c. Ablation ladder on the holdout. Runs: **Vaishak**. Analysis: **Arunima**
 Each rung changes one thing, so each difference has a clear cause. **Core rungs (must run): R0, R2, O1, R4.** R1, R3, O2 and R5 are extras, run only if time allows.
@@ -112,12 +112,12 @@ Each rung changes one thing, so each difference has a clear cause. **Core rungs 
 | R1 | v2 | plan | 8B / off | Effect of the prompt wording alone |
 | **R2** | v2 | after_check | 8B / off | Effect of the abstention protocol (together with R1) |
 | R3 | v2 | after_check | 8B / **on** | Effect of reasoning (thinking) |
-| **R4** | v2 | after_check | **hosted Qwen3** / off | Effect of model size |
-| R5 | v2 | after_check | hosted Qwen3 / on | Best configuration |
+| **R4** | v2 | after_check | **Claude Sonnet 5.5** / off | Effect of a stronger model |
+| R5 | v2 | after_check | Claude Sonnet 5.5 / adaptive | Best configuration |
 | **O1** | **gold query** given | after_check | 8B / off | Upper bound if question parsing were perfect |
 | O2 | v2 parse + **code chooses tool** | after_check | 8B / off | Shows whether the remaining errors come from parsing or from planning |
 
-- **Cost:** 8B ≈ 11 s per question, so about 20 min per rung for 100 questions. The hosted model is a few hundred API calls per rung, so cents to a few dollars in total. **Run R0, R2 and O1 locally on Wednesday morning while R4 runs on the API.**
+- **Cost:** 8B ≈ 11 s per question, so about 20 min per rung for 100 questions. Claude is about 150 calls per rung, roughly $2–3 per rung per repeat on Sonnet 5.5 ($2 / $10 per million input/output tokens); measure it on a 5-question smoke run first. **Run R0, R2 and O1 on DSMLP on Wednesday morning while R4 (2–3 repeats) runs on the API.**
 - **Deliverables:**
   - **Table A** (one row per rung): correct yield on answerable, wrong releases, abstention on unanswerable, execution errors, and the tool-ran rate.
   - **Figure A**: a stacked bar per rung.
@@ -151,7 +151,7 @@ Each rung changes one thing, so each difference has a clear cause. **Core rungs 
 
 ### 3c. Packages and runs. Owner: **Kris** (packages and runner), **Vaishak** (live model runs)
 - Build E1–E4 for Sachs pairs with `discovery/evidence.py` / `study.py`. Use the same orientation rules and row display.
-- Run E1–E4 × S0 (S1/S2 only if time) on **8B think-off and the hosted Qwen3 think-off** (8B think-on only if time). That is about 17 × 4 × 2 ≈ 136 calls, which is cheap.
+- Run E1–E4 × S0 (S1/S2 only if time) on **8B think-off and Claude Sonnet 5.5 thinking off** (8B think-on only if time). That is about 17 × 4 × 2 ≈ 136 calls, which is cheap.
 - **P1:** an `E4w` arm (ANM + "check the assumption" warning), using the exact wording from the cue study v3.
 - **P1 fixes** (only if they land before the Wednesday runs, and noted as protocol changes):
   - `llm/predictor.py`: stop requiring the model to copy `package_digest`; inject it in code (D1016).
@@ -202,21 +202,21 @@ Each rung changes one thing, so each difference has a clear cause. **Core rungs 
 - **README "Reproduce in 3 commands":**
   1. `uv sync`
   2. `bash scripts/verify-final.sh` (replays saved results, no model calls)
-  3. One command per new experiment (live runs: Ollama for the 8B, an API key for the hosted model)
+  3. One command per new experiment (live runs: Ollama for the 8B, `ant auth login` or `ANTHROPIC_API_KEY` for Claude)
 - Make `scripts/verify-final.sh` also check the hashes of the holdout, the Sachs roster, and the new artifacts. CI (`.github/workflows/ci.yml`) must pass.
-- Commit raw outputs (gzipped, as was done for Track A traces) along with their configs, the model digests reported by `ollama show`, and the hosted model's provider, model ID and run date. Note in the README that a hosted model can change over time, so a fresh API rerun may not match exactly; the saved outputs are the record.
+- Commit raw outputs (gzipped, as was done for Track A traces) along with their configs, the model digests reported by `ollama show`, and Claude's model ID and run date. Note in the README that Claude runs cannot be made repeatable (no temperature or seed), so a fresh rerun may not match exactly; the saved outputs are the record.
 
 ## 7. Risks and fallbacks
 | Risk | Fallback |
 |---|---|
-| Hosted Qwen3 unavailable, rate-limited, or no strict JSON output | Switch to another provider hosting the same model, then to hosted Qwen3-32B. If no API works by Wed noon, report 8B think-on as the "stronger reasoning" arm and say so plainly. |
-| API key or cost | Whoever runs it uses their own key (never committed). Total cost should be a few dollars; set a spending cap. |
+| Claude unavailable, rate-limited, or a schema rejected by structured output | The SDK retries rate limits; set `"structured_output": "none"` to rely on the prompt plus our own schema check. If no Claude run works by Wed noon, report 8B think-on as the "stronger reasoning" arm and say so plainly. |
+| API key or cost | One person signs in (`ant auth login`) or uses their own key (never committed). Total Claude cost for the report should be about $20–40; set a spending cap in the Claude Console. |
 | Sachs pair extraction is contentious | Use only pairs with direct edges and sources everyone agrees on. Fewer pairs is acceptable; report the exact number. |
 | The v2 prompt still fails | That is still a result. The O1/O2 rungs show which stage fails. |
 | A run is still going at the results freeze | Leave it out. Never put partial runs in the tables. |
 | Page overflow | Cut D2/D3 detail first, then trim the related work. Keep Table A, Table B, and the witness example. |
 
 ## 8. Open decisions for the team today
-1. Which hosted model and provider, and whose API key? (Vaishak + Arunima, by Tue Dec 8 noon)
+1. Whose Claude account runs R4/R5 and Track B, and is DSMLP booked for the 8B runs? (Vaishak + Arunima, by Tue Dec 8 noon)
 2. Due **Fri Dec 11, end of day**; we aim to finish Thu Dec 10 night. Still check whether an appendix is allowed beyond 4 pages. (Arunima)
 3. Is P1 (the E4w warning arm and checker fixes) in scope? Default: **no**, unless the core runs finish by Wednesday noon.

@@ -30,36 +30,56 @@ index 0000000..7381a19
 +  "context_tokens": 8192,
 +  "think": false
 +}
+diff --git a/configs/track-a-v2-api-think.json b/configs/track-a-v2-api-think.json
+new file mode 100644
+index 0000000..4868050
+--- /dev/null
++++ b/configs/track-a-v2-api-think.json
+@@ -0,0 +1,10 @@
++{
++  "endpoint": "anthropic_messages",
++  "model": "claude-sonnet-5-5",
++  "timeout_seconds": 300,
++  "max_tokens": 8192,
++  "thinking": "adaptive",
++  "effort": "high",
++  "structured_output": "json_schema",
++  "max_retries": 2
++}
 diff --git a/configs/track-a-v2-api.json b/configs/track-a-v2-api.json
 new file mode 100644
-index 0000000..309e3a8
+index 0000000..9ec7c75
 --- /dev/null
 +++ b/configs/track-a-v2-api.json
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,10 @@
 +{
-+  "endpoint": "openai_chat_completions",
-+  "provider": "openrouter",
-+  "base_url": "https://openrouter.ai/api/v1",
-+  "model": "qwen/qwen3-235b-a22b-2507",
-+  "api_key_env": "CAUSALBRIDGE_API_KEY",
++  "endpoint": "anthropic_messages",
++  "model": "claude-sonnet-5-5",
 +  "timeout_seconds": 300,
-+  "temperature": 0,
-+  "seed": 261,
 +  "max_tokens": 1024,
-+  "context_tokens": 8192,
++  "thinking": "off",
++  "effort": "high",
 +  "structured_output": "json_schema",
-+  "strict_schema": false,
-+  "send_seed": true,
-+  "max_retries": 2,
-+  "retry_wait_seconds": 10,
-+  "extra_body": null
++  "max_retries": 2
 +}
+diff --git a/pyproject.toml b/pyproject.toml
+index 2e5fe56..77bd171 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -12,6 +12,7 @@ dependencies = ["pydantic>=2.10,<3", "networkx>=3.4,<4", "httpx>=0.28,<1"]
+ 
+ [project.optional-dependencies]
+ anm = ["numpy>=2,<3"]
++claude = ["anthropic>=2.18,<3"]
+ 
+ [project.scripts]
+ causalbridge = "causalbridge.cli:main"
 diff --git a/scripts/run_track_a_ladder.sh b/scripts/run_track_a_ladder.sh
 new file mode 100755
-index 0000000..b2d37bf
+index 0000000..975f7a2
 --- /dev/null
 +++ b/scripts/run_track_a_ladder.sh
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,50 @@
 +#!/usr/bin/env bash
 +# Track A ablation ladder: change one setting per rung (see the final protocol).
 +#
@@ -68,14 +88,16 @@ index 0000000..b2d37bf
 +# INPUT is benchmark rows (projected with --benchmark-rows). GOLD_QUERIES is the
 +# evaluator file with case_id and query; only O1 reads it, and only its query field.
 +# With no RUNG arguments the core rungs run (R0 R2 O1 R4); extras are R1 R3 O2 R5.
-+# R4/R5 call a hosted API: export CAUSALBRIDGE_API_KEY first. R5 needs
-+# configs/track-a-v2-api-think.json with the provider's own thinking switch in extra_body.
++# R4/R5 call Claude Sonnet 5.5 (thinking off / adaptive). Install the extra
++# (pip install -e '.[claude]') and sign in with `ant auth login` or set ANTHROPIC_API_KEY.
++# Claude takes no temperature or seed, so run R4/R5 two or three times into separate
++# OUTPUT_DIRs and report the spread.
 +# Existing outputs are never overwritten.
 +set -euo pipefail
 +cd "$(dirname "$0")/.."
 +
 +if [[ $# -lt 3 ]]; then
-+  sed -n '2,12p' "$0"
++  sed -n '2,14p' "$0"
 +  exit 2
 +fi
 +input=$1 gold=$2 out=$3
@@ -87,8 +109,8 @@ index 0000000..b2d37bf
 +cb() { if command -v uv >/dev/null; then uv run causalbridge "$@"; else causalbridge "$@"; fi; }
 +
 +for rung in "${rungs[@]}"; do
-+  if [[ $rung == R4 || $rung == R5 ]] && [[ -z ${CAUSALBRIDGE_API_KEY:-} ]]; then
-+    echo "$rung needs CAUSALBRIDGE_API_KEY; skipping" >&2; continue
++  if [[ $rung == R4 || $rung == R5 ]] && [[ -z ${ANTHROPIC_API_KEY:-} ]] && ! command -v ant >/dev/null; then
++    echo "$rung needs Claude credentials (ant auth login or ANTHROPIC_API_KEY); skipping" >&2; continue
 +  fi
 +  case $rung in
 +    R0) args=(--config configs/track-a-v2-8b.json --prompt-version 1.0 --abstain-stage plan) ;;
@@ -109,14 +131,14 @@ index 0000000..b2d37bf
 +    | tee "$out/$rung.console.log" || echo "$rung exited with status $?" | tee -a "$out/$rung.console.log"
 +done
 diff --git a/src/causalbridge/cli.py b/src/causalbridge/cli.py
-index bf03d38..d9d4257 100644
+index bf03d38..4a64059 100644
 --- a/src/causalbridge/cli.py
 +++ b/src/causalbridge/cli.py
 @@ -7,7 +7,9 @@ from collections import Counter
  from pathlib import Path
  
  from causalbridge.demo import demo_runs
-+from causalbridge.llm.api_client import APIModel, APIModelConfig, is_api_config
++from causalbridge.llm.api_client import is_api_config, model_from_config_text
  from causalbridge.llm.client import ModelConfig, OllamaModel
 +from causalbridge.llm.parser import PROMPT_VERSION, PROMPT_VERSIONS
  from causalbridge.pipeline import CausalBridge, RunTrace
@@ -201,7 +223,7 @@ index bf03d38..d9d4257 100644
 -                )
 +                config_text = args.config.read_text() if args.config else None
 +                if config_text is not None and is_api_config(json.loads(config_text)):
-+                    model = APIModel(APIModelConfig.model_validate_json(config_text))
++                    model = model_from_config_text(config_text)
 +                else:
 +                    config = (
 +                        ModelConfig.model_validate_json(config_text)
@@ -234,17 +256,146 @@ index bf03d38..d9d4257 100644
                              output.write(trace.model_dump_json() + "\n")
                              counts[trace.verdict.status] += 1
                          except (ValueError, TypeError) as exc:
+diff --git a/src/causalbridge/llm/anthropic_client.py b/src/causalbridge/llm/anthropic_client.py
+new file mode 100644
+index 0000000..d540695
+--- /dev/null
++++ b/src/causalbridge/llm/anthropic_client.py
+@@ -0,0 +1,121 @@
++"""Claude client for the final report's stronger model (Claude Sonnet 5.5).
++
++It mirrors ``OllamaModel`` and ``APIModel``: one request per ``generate`` call, the
++same JSON schema sent as structured output, and the same ``Generation`` record and
++failure rules. It uses the official ``anthropic`` SDK (optional extra ``claude``).
++
++Differences from the local Qwen runs that must be reported:
++
++* Current Claude models reject ``temperature``/``top_p``/``top_k``, and there is no
++  seed. Runs are therefore not repeatable; run each configuration 2-3 times.
++* Thinking is controlled by ``thinking``: ``"off"`` sends ``{"type": "between_tools"}``
++  (the Sonnet 5.5 way to turn thinking off) and ``"adaptive"`` lets the model think.
++
++Credentials come from ``ant auth login`` or the ``ANTHROPIC_API_KEY`` environment
++variable, read by the SDK. They are never stored in the config, trace or saved files.
++"""
++
++from time import perf_counter
++from typing import Any, Literal
++
++from pydantic import Field, model_validator
++
++from causalbridge.llm.client import Generation, GenerationFailure, ModelConfig
++
++
++class ClaudeModelConfig(ModelConfig):
++    """``ModelConfig`` plus the fields the Claude Messages API needs.
++
++    Inherited ``temperature``, ``seed``, ``context_tokens`` and ``base_url`` are kept so
++    traces stay comparable, but they are not sent: Claude does not accept them.
++    """
++
++    endpoint: Literal["anthropic_messages"]
++    model: str = "claude-sonnet-5-5"
++    thinking: Literal["off", "adaptive"] = "off"
++    effort: Literal["low", "medium", "high"] = "high"
++    structured_output: Literal["json_schema", "none"] = "json_schema"
++    max_retries: int = Field(default=2, ge=0, le=5)
++
++    @model_validator(mode="after")
++    def _use_claude_switches(self):
++        if self.think is not None:
++            raise ValueError('Use "thinking": "off" or "adaptive" for Claude, not "think"')
++        return self
++
++
++def _split_system(messages: list[dict[str, str]]) -> tuple[str | None, list[dict[str, str]]]:
++    """The Messages API takes system text separately from the user/assistant turns."""
++    system = [m["content"] for m in messages if m.get("role") == "system"]
++    turns = [m for m in messages if m.get("role") != "system"]
++    return ("\n\n".join(system) if system else None), turns
++
++
++class ClaudeModel:
++    def __init__(self, config: ClaudeModelConfig, *, client: Any = None):
++        self.config = config
++        self.client = client
++
++    def _client(self):
++        if self.client is None:
++            try:
++                import anthropic
++            except ImportError as exc:  # pragma: no cover - depends on the environment
++                raise ImportError(
++                    "Install the Claude extra first: pip install -e '.[claude]'"
++                ) from exc
++            self.client = anthropic.Anthropic(
++                timeout=self.config.timeout_seconds, max_retries=self.config.max_retries
++            )
++        return self.client
++
++    def request(self, messages: list[dict[str, str]], schema: dict) -> dict[str, Any]:
++        """The exact request body, kept separate so tests can check it."""
++        config = self.config
++        system, turns = _split_system(messages)
++        output_config: dict[str, Any] = {"effort": config.effort}
++        if config.structured_output == "json_schema":
++            output_config["format"] = {"type": "json_schema", "schema": schema}
++        body: dict[str, Any] = dict(
++            model=config.model,
++            max_tokens=config.max_tokens,
++            messages=turns,
++            output_config=output_config,
++            thinking={"type": "between_tools"}
++            if config.thinking == "off"
++            else {"type": "adaptive"},
++        )
++        if system:
++            body["system"] = system
++        return body
++
++    def generate(self, messages: list[dict[str, str]], schema: dict) -> Generation:
++        started = perf_counter()
++        response = self._client().messages.create(**self.request(messages, schema))
++        texts = [b.text for b in response.content if getattr(b, "type", None) == "text"]
++        text = texts[0] if texts else ""
++        stop = response.stop_reason
++        status, reason = "complete", None
++        if stop == "max_tokens":
++            status, reason = "truncated", "output_token_limit"
++        elif stop == "refusal":
++            status, reason = "incomplete", "refusal"
++        elif stop not in ("end_turn", "stop_sequence"):
++            status, reason = "incomplete", f"stop_reason_{stop}"
++        elif not text.strip():
++            status, reason = "incomplete", "missing_text_content"
++        usage = getattr(response, "usage", None)
++        generation = Generation(
++            text=text,
++            # The configured name is recorded; the served model ID stays in raw_response.
++            model=self.config.model,
++            input_tokens=getattr(usage, "input_tokens", None),
++            output_tokens=getattr(usage, "output_tokens", None),
++            latency_seconds=perf_counter() - started,
++            status=status,
++            failure_reason=reason,
++            raw_response=response.model_dump_json(),
++        )
++        if status != "complete":
++            raise GenerationFailure(generation)
++        return generation
 diff --git a/src/causalbridge/llm/api_client.py b/src/causalbridge/llm/api_client.py
 new file mode 100644
-index 0000000..133d90b
+index 0000000..b0647b1
 --- /dev/null
 +++ b/src/causalbridge/llm/api_client.py
-@@ -0,0 +1,172 @@
+@@ -0,0 +1,177 @@
 +"""Hosted-model client for OpenAI-compatible chat-completions APIs.
 +
-+Used for the final report's stronger model (a hosted Qwen3) so that no local GPU is
-+needed. It mirrors ``OllamaModel``: one request per ``generate`` call, the same JSON
-+schema sent as structured output, and the same ``Generation`` record and failure rules.
++A generic route to any provider with an OpenAI-compatible API, so that no local GPU
++is needed. The final report's stronger model is Claude Sonnet 5.5, which has its own
++client in ``anthropic_client.py``; configs pick the client by their ``endpoint``.
++It mirrors ``OllamaModel``: one request per ``generate`` call, the same JSON schema
++sent as structured output, and the same ``Generation`` record and failure rules.
 +
 +The API key is read from an environment variable named in the config. It is never
 +stored in the config, the trace, or any saved file.
@@ -260,6 +411,7 @@ index 0000000..133d90b
 +import httpx
 +from pydantic import Field, model_validator
 +
++from causalbridge.llm.anthropic_client import ClaudeModel, ClaudeModelConfig
 +from causalbridge.llm.client import Generation, GenerationFailure, ModelConfig, OllamaModel
 +
 +RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
@@ -402,15 +554,17 @@ index 0000000..133d90b
 +    return isinstance(raw, dict) and "endpoint" in raw
 +
 +
-+def model_from_config_text(text: str) -> OllamaModel | APIModel:
-+    """Build a local Ollama model or a hosted API model from one config file's text."""
++def model_from_config_text(text: str) -> "OllamaModel | APIModel | ClaudeModel":
++    """Build a local Ollama, Claude or OpenAI-compatible model from one config's text."""
 +    raw = json.loads(text)
++    if is_api_config(raw) and raw["endpoint"] == "anthropic_messages":
++        return ClaudeModel(ClaudeModelConfig.model_validate_json(text))
 +    if is_api_config(raw):
 +        return APIModel(APIModelConfig.model_validate_json(text))
 +    return OllamaModel(ModelConfig.model_validate_json(text))
 +
 +
-+def model_from_config_file(path: Path) -> OllamaModel | APIModel:
++def model_from_config_file(path: Path) -> "OllamaModel | APIModel | ClaudeModel":
 +    return model_from_config_text(Path(path).read_text(encoding="utf-8"))
 diff --git a/src/causalbridge/llm/parser.py b/src/causalbridge/llm/parser.py
 index 115e344..8cfbde8 100644
@@ -753,9 +907,179 @@ index 607d452..60b2952 100644
              state["final_proposal"] = final
              if (
                  final.query != plan.query
+diff --git a/tests/test_anthropic_client.py b/tests/test_anthropic_client.py
+new file mode 100644
+index 0000000..e261129
+--- /dev/null
++++ b/tests/test_anthropic_client.py
+@@ -0,0 +1,164 @@
++import json
++from pathlib import Path
++
++import pytest
++
++anthropic = pytest.importorskip("anthropic")
++httpx = pytest.importorskip("httpx2")  # the transport package the anthropic SDK uses
++
++from causalbridge.llm.anthropic_client import ClaudeModel, ClaudeModelConfig  # noqa: E402
++from causalbridge.llm.api_client import model_from_config_file  # noqa: E402
++from causalbridge.llm.client import GenerationFailure, ModelConfig  # noqa: E402
++from causalbridge.pipeline import RunTrace  # noqa: E402
++
++ROOT = Path(__file__).resolve().parents[1]
++BASE = dict(endpoint="anthropic_messages")
++
++
++def reply(text='{"ok":true}', stop="end_turn", content=None):
++    return {
++        "id": "msg_1",
++        "type": "message",
++        "role": "assistant",
++        "model": "claude-sonnet-5-5-served",
++        "content": content if content is not None else [{"type": "text", "text": text}],
++        "stop_reason": stop,
++        "stop_sequence": None,
++        "usage": {"input_tokens": 12, "output_tokens": 4},
++    }
++
++
++def fake_client(replies, seen):
++    queue = list(replies)
++
++    def respond(request):
++        seen.append(request)
++        status, body = queue.pop(0)
++        return httpx.Response(status, json=body)
++
++    return anthropic.Anthropic(
++        api_key="secret-key",
++        max_retries=0,
++        http_client=httpx.Client(transport=httpx.MockTransport(respond)),
++    )
++
++
++def run(config, replies, messages=None):
++    seen = []
++    model = ClaudeModel(config, client=fake_client(replies, seen))
++    generation = model.generate(
++        messages or [{"role": "user", "content": "Query"}], {"type": "object"}
++    )
++    return generation, seen
++
++
++def test_request_has_schema_thinking_off_and_no_sampling_settings():
++    generation, seen = run(ClaudeModelConfig(**BASE), [(200, reply())])
++    body = json.loads(seen[0].content)
++    assert body["model"] == "claude-sonnet-5-5"
++    assert body["thinking"] == {"type": "between_tools"}
++    assert body["output_config"] == {
++        "effort": "high",
++        "format": {"type": "json_schema", "schema": {"type": "object"}},
++    }
++    for unsent in ("temperature", "top_p", "top_k", "seed"):
++        assert unsent not in body
++    assert generation.text == '{"ok":true}'
++    assert (generation.input_tokens, generation.output_tokens) == (12, 4)
++    assert generation.model == "claude-sonnet-5-5"
++    assert "claude-sonnet-5-5-served" in generation.raw_response
++
++
++def test_system_messages_move_to_system_field():
++    _, seen = run(
++        ClaudeModelConfig(**BASE),
++        [(200, reply())],
++        [
++            {"role": "system", "content": "Rules"},
++            {"role": "user", "content": "Query"},
++        ],
++    )
++    body = json.loads(seen[0].content)
++    assert body["system"] == "Rules"
++    assert body["messages"] == [{"role": "user", "content": "Query"}]
++
++
++def test_adaptive_thinking_and_prompt_only_output():
++    config = ClaudeModelConfig(**BASE, thinking="adaptive", structured_output="none")
++    content = [
++        {"type": "thinking", "thinking": "...", "signature": "sig"},
++        {"type": "text", "text": '{"ok":true}'},
++    ]
++    generation, seen = run(config, [(200, reply(content=content))])
++    body = json.loads(seen[0].content)
++    assert body["thinking"] == {"type": "adaptive"}
++    assert body["output_config"] == {"effort": "high"}
++    assert generation.text == '{"ok":true}'
++
++
++@pytest.mark.parametrize(
++    ("body", "status", "reason"),
++    [
++        (reply(stop="max_tokens"), "truncated", "output_token_limit"),
++        (reply(stop="refusal"), "incomplete", "refusal"),
++        (reply(text="  "), "incomplete", "missing_text_content"),
++        (reply(content=[]), "incomplete", "missing_text_content"),
++    ],
++)
++def test_bad_responses_fail(body, status, reason):
++    with pytest.raises(GenerationFailure) as caught:
++        run(ClaudeModelConfig(**BASE), [(200, body)])
++    assert caught.value.generation.status == status
++    assert caught.value.generation.failure_reason == reason
++
++
++def test_api_errors_raise():
++    error = {"type": "error", "error": {"type": "invalid_request_error", "message": "bad"}}
++    with pytest.raises(anthropic.BadRequestError):
++        run(ClaudeModelConfig(**BASE), [(400, error)])
++
++
++@pytest.mark.parametrize(
++    "bad",
++    [
++        {"think": True},
++        {"thinking": "disabled"},
++        {"effort": "max"},
++        {"structured_output": "json_object"},
++        {"unknown": 1},
++    ],
++)
++def test_config_rejects_bad_settings(bad):
++    with pytest.raises(ValueError):
++        ClaudeModelConfig(**BASE, **bad)
++
++
++def test_config_files_pick_claude():
++    plain = model_from_config_file(ROOT / "configs/track-a-v2-api.json")
++    think = model_from_config_file(ROOT / "configs/track-a-v2-api-think.json")
++    assert isinstance(plain, ClaudeModel) and isinstance(think, ClaudeModel)
++    assert plain.config.model == think.config.model == "claude-sonnet-5-5"
++    assert (plain.config.thinking, think.config.thinking) == ("off", "adaptive")
++    assert isinstance(plain.config, ModelConfig)
++
++
++def test_full_pipeline_run_through_claude(toy, query):
++    from causalbridge.pipeline import CausalBridge
++    from causalbridge.tools.reference import ReferenceBackend
++    from tests.test_pipeline import candidate
++
++    texts = [
++        query.model_dump_json(),
++        candidate(query),
++        candidate(query, proposed_answer="positive"),
++    ]
++    replies = [(200, reply(text=t)) for t in texts] + [(200, reply())] * 3
++    seen = []
++    model = ClaudeModel(ClaudeModelConfig(**BASE), client=fake_client(replies, seen))
++    trace = CausalBridge(
++        model, ReferenceBackend(), prompt_version="2.0", abstain_stage="after_check"
++    ).run(toy)
++    assert trace.tool_executed
++    saved = trace.model_dump_json()
++    assert "secret-key" not in saved
++    assert RunTrace.model_validate_json(saved).generation_config.model == "claude-sonnet-5-5"
 diff --git a/tests/test_api_client.py b/tests/test_api_client.py
 new file mode 100644
-index 0000000..c1ae138
+index 0000000..175b626
 --- /dev/null
 +++ b/tests/test_api_client.py
 @@ -0,0 +1,207 @@
@@ -900,7 +1224,7 @@ index 0000000..c1ae138
 +
 +
 +def test_config_files_pick_the_right_model():
-+    assert isinstance(model_from_config_file(ROOT / "configs/track-a-v2-api.json"), APIModel)
++    assert isinstance(model_from_config_text(json.dumps(BASE)), APIModel)
 +    assert isinstance(model_from_config_file(ROOT / "configs/track-a-v2-8b.json"), OllamaModel)
 +    with pytest.raises(ValueError):
 +        model_from_config_text(json.dumps({**BASE, "unknown": 1}))
@@ -915,11 +1239,11 @@ index 0000000..c1ae138
 +def test_cli_uses_api_model_for_api_config(tmp_path, monkeypatch):
 +    built = []
 +
-+    def fake_api(config):
-+        built.append(config)
++    def fake_api(text):
++        built.append(json.loads(text))
 +        raise OSError("stop after model construction")
 +
-+    monkeypatch.setattr(cli, "APIModel", fake_api)
++    monkeypatch.setattr(cli, "model_from_config_text", fake_api)
 +    monkeypatch.setattr(cli, "OllamaModel", lambda config: pytest.fail("used Ollama"))
 +    source = tmp_path / "in.jsonl"
 +    source.write_text("")
@@ -935,7 +1259,7 @@ index 0000000..c1ae138
 +        ]
 +    )
 +    assert code == 2
-+    assert built and built[0].provider == "openrouter"
++    assert built and built[0]["endpoint"] == "anthropic_messages"
 +
 +
 +def test_full_pipeline_run_through_api_model(toy, query, monkeypatch):
