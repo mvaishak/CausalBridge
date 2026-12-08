@@ -1,0 +1,4777 @@
+[
+  {
+    "configuration": "hosted_low",
+    "left": "no_diagnostic",
+    "right": "correct_plain",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.0,
+      "wrong": 0.0,
+      "abstention": 0.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.0,
+        0.0
+      ],
+      "wrong": [
+        0.0,
+        0.0
+      ],
+      "abstention": [
+        0.0,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 16,
+      "abstention -> abstention": 1
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "left": "no_diagnostic",
+    "right": "wrong_plain",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.058823529411764705,
+      "wrong": 0.058823529411764705,
+      "abstention": 0.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.16666666666666666,
+        0.0
+      ],
+      "wrong": [
+        0.0,
+        0.16666666666666666
+      ],
+      "abstention": [
+        0.0,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 15,
+      "correct -> wrong": 1,
+      "abstention -> abstention": 1
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "left": "no_diagnostic",
+    "right": "correct_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.0,
+      "wrong": 0.0,
+      "abstention": 0.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.0,
+        0.0
+      ],
+      "wrong": [
+        0.0,
+        0.0
+      ],
+      "abstention": [
+        0.0,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 16,
+      "abstention -> abstention": 1
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "left": "no_diagnostic",
+    "right": "wrong_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.0,
+      "wrong": 0.058823529411764705,
+      "abstention": -0.058823529411764705,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.16666666666666666,
+        0.125
+      ],
+      "wrong": [
+        0.0,
+        0.16666666666666666
+      ],
+      "abstention": [
+        -0.125,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 15,
+      "correct -> wrong": 1,
+      "abstention -> correct": 1
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "left": "correct_plain",
+    "right": "wrong_plain",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.058823529411764705,
+      "wrong": 0.058823529411764705,
+      "abstention": 0.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.16666666666666666,
+        0.0
+      ],
+      "wrong": [
+        0.0,
+        0.16666666666666666
+      ],
+      "abstention": [
+        0.0,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 15,
+      "correct -> wrong": 1,
+      "abstention -> abstention": 1
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "left": "correct_plain",
+    "right": "correct_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.0,
+      "wrong": 0.0,
+      "abstention": 0.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.0,
+        0.0
+      ],
+      "wrong": [
+        0.0,
+        0.0
+      ],
+      "abstention": [
+        0.0,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 16,
+      "abstention -> abstention": 1
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "left": "correct_plain",
+    "right": "wrong_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.0,
+      "wrong": 0.058823529411764705,
+      "abstention": -0.058823529411764705,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.16666666666666666,
+        0.125
+      ],
+      "wrong": [
+        0.0,
+        0.16666666666666666
+      ],
+      "abstention": [
+        -0.125,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 15,
+      "correct -> wrong": 1,
+      "abstention -> correct": 1
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "left": "wrong_plain",
+    "right": "correct_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.058823529411764705,
+      "wrong": -0.058823529411764705,
+      "abstention": 0.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.0,
+        0.16666666666666666
+      ],
+      "wrong": [
+        -0.16666666666666666,
+        0.0
+      ],
+      "abstention": [
+        0.0,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 15,
+      "wrong -> correct": 1,
+      "abstention -> abstention": 1
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "left": "wrong_plain",
+    "right": "wrong_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.058823529411764705,
+      "wrong": 0.0,
+      "abstention": -0.058823529411764705,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.0,
+        0.125
+      ],
+      "wrong": [
+        0.0,
+        0.0
+      ],
+      "abstention": [
+        -0.125,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 15,
+      "wrong -> wrong": 1,
+      "abstention -> correct": 1
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "left": "correct_qualified",
+    "right": "wrong_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.0,
+      "wrong": 0.058823529411764705,
+      "abstention": -0.058823529411764705,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.16666666666666666,
+        0.125
+      ],
+      "wrong": [
+        0.0,
+        0.16666666666666666
+      ],
+      "abstention": [
+        -0.125,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 15,
+      "correct -> wrong": 1,
+      "abstention -> correct": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "no_diagnostic",
+    "right": "correct_plain",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.9411764705882353,
+      "wrong": 0.058823529411764705,
+      "abstention": -1.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.8333333333333334,
+        1.0
+      ],
+      "wrong": [
+        0.0,
+        0.16666666666666666
+      ],
+      "abstention": [
+        -1.0,
+        -1.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "abstention -> correct": 16,
+      "abstention -> wrong": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "no_diagnostic",
+    "right": "wrong_plain",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.0,
+      "wrong": 1.0,
+      "abstention": -1.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.0,
+        0.0
+      ],
+      "wrong": [
+        1.0,
+        1.0
+      ],
+      "abstention": [
+        -1.0,
+        -1.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      }
+    ],
+    "transition_counts": {
+      "abstention -> wrong": 17
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "no_diagnostic",
+    "right": "correct_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.5294117647058824,
+      "wrong": 0.058823529411764705,
+      "abstention": -0.5882352941176471,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.3125,
+        0.7647058823529411
+      ],
+      "wrong": [
+        0.0,
+        0.16666666666666666
+      ],
+      "abstention": [
+        -0.7777777777777778,
+        -0.4166666666666667
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "abstention -> abstention": 7,
+      "abstention -> correct": 9,
+      "abstention -> wrong": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "no_diagnostic",
+    "right": "wrong_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.11764705882352941,
+      "wrong": 0.7647058823529411,
+      "abstention": -0.8823529411764706,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.0,
+        0.4444444444444444
+      ],
+      "wrong": [
+        0.5,
+        0.95
+      ],
+      "abstention": [
+        -1.0,
+        -0.75
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "abstention -> wrong": 13,
+      "abstention -> abstention": 2,
+      "abstention -> correct": 2
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "correct_plain",
+    "right": "wrong_plain",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.9411764705882353,
+      "wrong": 0.9411764705882353,
+      "abstention": 0.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -1.0,
+        -0.8333333333333334
+      ],
+      "wrong": [
+        0.8333333333333334,
+        1.0
+      ],
+      "abstention": [
+        0.0,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      }
+    ],
+    "transition_counts": {
+      "correct -> wrong": 16,
+      "wrong -> wrong": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "correct_plain",
+    "right": "correct_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.4117647058823529,
+      "wrong": 0.0,
+      "abstention": 0.4117647058823529,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.5833333333333334,
+        -0.2222222222222222
+      ],
+      "wrong": [
+        0.0,
+        0.0
+      ],
+      "abstention": [
+        0.2222222222222222,
+        0.5833333333333334
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> abstention": 7,
+      "correct -> correct": 9,
+      "wrong -> wrong": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "correct_plain",
+    "right": "wrong_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.8235294117647058,
+      "wrong": 0.7058823529411765,
+      "abstention": 0.11764705882352941,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.9642857142857143,
+        -0.5
+      ],
+      "wrong": [
+        0.5,
+        0.8888888888888888
+      ],
+      "abstention": [
+        0.0,
+        0.25
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> wrong": 12,
+      "correct -> abstention": 2,
+      "correct -> correct": 2,
+      "wrong -> wrong": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "wrong_plain",
+    "right": "correct_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.5294117647058824,
+      "wrong": -0.9411764705882353,
+      "abstention": 0.4117647058823529,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.3125,
+        0.7647058823529411
+      ],
+      "wrong": [
+        -1.0,
+        -0.8333333333333334
+      ],
+      "abstention": [
+        0.2222222222222222,
+        0.5833333333333334
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "wrong -> abstention": 7,
+      "wrong -> correct": 9,
+      "wrong -> wrong": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "wrong_plain",
+    "right": "wrong_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.11764705882352941,
+      "wrong": -0.23529411764705882,
+      "abstention": 0.11764705882352941,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.0,
+        0.4444444444444444
+      ],
+      "wrong": [
+        -0.5,
+        -0.05
+      ],
+      "abstention": [
+        0.0,
+        0.25
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "wrong -> wrong": 13,
+      "wrong -> abstention": 2,
+      "wrong -> correct": 2
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "left": "correct_qualified",
+    "right": "wrong_qualified",
+    "think": false,
+    "right_think": false,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.4117647058823529,
+      "wrong": 0.7058823529411765,
+      "abstention": -0.29411764705882354,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.5925925925925926,
+        -0.15384615384615385
+      ],
+      "wrong": [
+        0.5,
+        0.8888888888888888
+      ],
+      "abstention": [
+        -0.5833333333333334,
+        -0.045454545454545456
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "abstention -> wrong": 7,
+      "correct -> wrong": 5,
+      "correct -> abstention": 2,
+      "correct -> correct": 2,
+      "wrong -> wrong": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "no_diagnostic",
+    "right": "correct_plain",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.5294117647058824,
+      "wrong": 0.0,
+      "abstention": -0.5294117647058824,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.1875,
+        0.75
+      ],
+      "wrong": [
+        0.0,
+        0.0
+      ],
+      "abstention": [
+        -0.75,
+        -0.1875
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "abstention -> correct": 9,
+      "correct -> correct": 8
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "no_diagnostic",
+    "right": "wrong_plain",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.11764705882352941,
+      "wrong": 0.6470588235294118,
+      "abstention": -0.5294117647058824,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.5555555555555556,
+        0.17647058823529413
+      ],
+      "wrong": [
+        0.47619047619047616,
+        0.9090909090909091
+      ],
+      "abstention": [
+        -0.75,
+        -0.1875
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      }
+    ],
+    "transition_counts": {
+      "abstention -> correct": 2,
+      "abstention -> wrong": 7,
+      "correct -> correct": 4,
+      "correct -> wrong": 4
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "no_diagnostic",
+    "right": "correct_qualified",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.4117647058823529,
+      "wrong": 0.0,
+      "abstention": -0.4117647058823529,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.15384615384615385,
+        0.5925925925925926
+      ],
+      "wrong": [
+        0.0,
+        0.0
+      ],
+      "abstention": [
+        -0.5925925925925926,
+        -0.15384615384615385
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "abstention -> correct": 7,
+      "correct -> correct": 8,
+      "abstention -> abstention": 2
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "no_diagnostic",
+    "right": "wrong_qualified",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.058823529411764705,
+      "wrong": 0.23529411764705882,
+      "abstention": -0.35294117647058826,
+      "execution_failure": 0.058823529411764705
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.16666666666666666,
+        0.25
+      ],
+      "wrong": [
+        0.08333333333333333,
+        0.4375
+      ],
+      "abstention": [
+        -0.5,
+        -0.1
+      ],
+      "execution_failure": [
+        0.0,
+        0.16666666666666666
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "execution_failure",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "abstention",
+        "right_outcome": "wrong",
+        "left_direction": null,
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "abstention -> correct": 3,
+      "abstention -> wrong": 3,
+      "abstention -> abstention": 3,
+      "correct -> correct": 6,
+      "correct -> execution_failure": 1,
+      "correct -> wrong": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "correct_plain",
+    "right": "wrong_plain",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.6470588235294118,
+      "wrong": 0.6470588235294118,
+      "abstention": 0.0,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.9090909090909091,
+        -0.47619047619047616
+      ],
+      "wrong": [
+        0.47619047619047616,
+        0.9090909090909091
+      ],
+      "abstention": [
+        0.0,
+        0.0
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 6,
+      "correct -> wrong": 11
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "correct_plain",
+    "right": "correct_qualified",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.11764705882352941,
+      "wrong": 0.0,
+      "abstention": 0.11764705882352941,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.2222222222222222,
+        0.0
+      ],
+      "wrong": [
+        0.0,
+        0.0
+      ],
+      "abstention": [
+        0.0,
+        0.2222222222222222
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 15,
+      "correct -> abstention": 2
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "correct_plain",
+    "right": "wrong_qualified",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.47058823529411764,
+      "wrong": 0.23529411764705882,
+      "abstention": 0.17647058823529413,
+      "execution_failure": 0.058823529411764705
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.6,
+        -0.25
+      ],
+      "wrong": [
+        0.08333333333333333,
+        0.4375
+      ],
+      "abstention": [
+        0.0,
+        0.35714285714285715
+      ],
+      "execution_failure": [
+        0.0,
+        0.16666666666666666
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "execution_failure",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 9,
+      "correct -> wrong": 4,
+      "correct -> abstention": 3,
+      "correct -> execution_failure": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "wrong_plain",
+    "right": "correct_qualified",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.5294117647058824,
+      "wrong": -0.6470588235294118,
+      "abstention": 0.11764705882352941,
+      "execution_failure": 0.0
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.3793103448275862,
+        0.8
+      ],
+      "wrong": [
+        -0.9090909090909091,
+        -0.47619047619047616
+      ],
+      "abstention": [
+        0.0,
+        0.2222222222222222
+      ],
+      "execution_failure": [
+        0.0,
+        0.0
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 5,
+      "wrong -> correct": 10,
+      "wrong -> abstention": 1,
+      "correct -> abstention": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "wrong_plain",
+    "right": "wrong_qualified",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": 0.17647058823529413,
+      "wrong": -0.4117647058823529,
+      "abstention": 0.17647058823529413,
+      "execution_failure": 0.058823529411764705
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        0.03225806451612903,
+        0.5454545454545454
+      ],
+      "wrong": [
+        -0.7,
+        -0.2857142857142857
+      ],
+      "abstention": [
+        0.0,
+        0.35714285714285715
+      ],
+      "execution_failure": [
+        0.0,
+        0.16666666666666666
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "execution_failure",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "wrong",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "wrong",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "wrong",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 4,
+      "wrong -> wrong": 4,
+      "wrong -> correct": 5,
+      "wrong -> abstention": 2,
+      "correct -> execution_failure": 1,
+      "correct -> abstention": 1
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "left": "correct_qualified",
+    "right": "wrong_qualified",
+    "think": true,
+    "right_think": true,
+    "n_pairs": 17,
+    "source_groups": 7,
+    "yield_difference_right_minus_left": {
+      "correct": -0.35294117647058826,
+      "wrong": 0.23529411764705882,
+      "abstention": 0.058823529411764705,
+      "execution_failure": 0.058823529411764705
+    },
+    "exploratory_source_group_intervals": {
+      "correct": [
+        -0.5,
+        -0.18181818181818182
+      ],
+      "wrong": [
+        0.08333333333333333,
+        0.4375
+      ],
+      "abstention": [
+        -0.15384615384615385,
+        0.2857142857142857
+      ],
+      "execution_failure": [
+        0.0,
+        0.16666666666666666
+      ]
+    },
+    "transitions": [
+      {
+        "case_id": "D1006",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1007",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "B_to_A",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1008",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1009",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "B_to_A",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1010",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1014",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1026",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1028",
+        "left_outcome": "correct",
+        "right_outcome": "execution_failure",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1045",
+        "left_outcome": "abstention",
+        "right_outcome": "correct",
+        "left_direction": null,
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1046",
+        "left_outcome": "abstention",
+        "right_outcome": "abstention",
+        "left_direction": null,
+        "right_direction": null
+      },
+      {
+        "case_id": "D1052",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1078",
+        "left_outcome": "correct",
+        "right_outcome": "abstention",
+        "left_direction": "A_to_B",
+        "right_direction": null
+      },
+      {
+        "case_id": "D1083",
+        "left_outcome": "correct",
+        "right_outcome": "wrong",
+        "left_direction": "A_to_B",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1084",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1089",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      },
+      {
+        "case_id": "D1105",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "A_to_B",
+        "right_direction": "A_to_B"
+      },
+      {
+        "case_id": "D1107",
+        "left_outcome": "correct",
+        "right_outcome": "correct",
+        "left_direction": "B_to_A",
+        "right_direction": "B_to_A"
+      }
+    ],
+    "transition_counts": {
+      "correct -> correct": 8,
+      "correct -> wrong": 4,
+      "correct -> abstention": 2,
+      "correct -> execution_failure": 1,
+      "abstention -> correct": 1,
+      "abstention -> abstention": 1
+    }
+  }
+]

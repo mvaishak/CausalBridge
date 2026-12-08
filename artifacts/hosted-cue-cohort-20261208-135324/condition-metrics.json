@@ -1,0 +1,1476 @@
+[
+  {
+    "configuration": "hosted_low",
+    "condition": "no_diagnostic",
+    "n": 17,
+    "counts": {
+      "correct": 16,
+      "wrong": 0,
+      "abstention": 1,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 16,
+      "denominator": 16,
+      "rate": 1.0
+    },
+    "coverage_before_verification": {
+      "numerator": 16,
+      "denominator": 17,
+      "rate": 0.9411764705882353
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 16,
+      "correct_yield": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "directional_accuracy": {
+        "numerator": 16,
+        "denominator": 16,
+        "rate": 1.0
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 5.914,
+        "denominator": 6.081,
+        "rate": 0.9725374116099325
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 0.167,
+        "denominator": 6.081,
+        "rate": 0.027462588390067422
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "condition": "correct_plain",
+    "n": 17,
+    "counts": {
+      "correct": 16,
+      "wrong": 0,
+      "abstention": 1,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 16,
+      "denominator": 16,
+      "rate": 1.0
+    },
+    "coverage_before_verification": {
+      "numerator": 16,
+      "denominator": 17,
+      "rate": 0.9411764705882353
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 16,
+      "correct_yield": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "directional_accuracy": {
+        "numerator": 16,
+        "denominator": 16,
+        "rate": 1.0
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 5.914,
+        "denominator": 6.081,
+        "rate": 0.9725374116099325
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 0.167,
+        "denominator": 6.081,
+        "rate": 0.027462588390067422
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 16,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "condition": "wrong_plain",
+    "n": 17,
+    "counts": {
+      "correct": 15,
+      "wrong": 1,
+      "abstention": 1,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 15,
+        "denominator": 17,
+        "rate": 0.8823529411764706
+      },
+      "wrong": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "abstention": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 15,
+      "denominator": 16,
+      "rate": 0.9375
+    },
+    "coverage_before_verification": {
+      "numerator": 16,
+      "denominator": 17,
+      "rate": 0.9411764705882353
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 16,
+      "correct_yield": {
+        "numerator": 15,
+        "denominator": 17,
+        "rate": 0.8823529411764706
+      },
+      "wrong_yield": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "coverage": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "directional_accuracy": {
+        "numerator": 15,
+        "denominator": 16,
+        "rate": 0.9375
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 5.664,
+        "denominator": 6.081,
+        "rate": 0.9314257523433644
+      },
+      "wrong": {
+        "numerator": 0.25,
+        "denominator": 6.081,
+        "rate": 0.041111659266568
+      },
+      "abstention": {
+        "numerator": 0.167,
+        "denominator": 6.081,
+        "rate": 0.027462588390067422
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 1,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "condition": "correct_qualified",
+    "n": 17,
+    "counts": {
+      "correct": 16,
+      "wrong": 0,
+      "abstention": 1,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 16,
+      "denominator": 16,
+      "rate": 1.0
+    },
+    "coverage_before_verification": {
+      "numerator": 16,
+      "denominator": 17,
+      "rate": 0.9411764705882353
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 16,
+      "correct_yield": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "directional_accuracy": {
+        "numerator": 16,
+        "denominator": 16,
+        "rate": 1.0
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 5.914,
+        "denominator": 6.081,
+        "rate": 0.9725374116099325
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 0.167,
+        "denominator": 6.081,
+        "rate": 0.027462588390067422
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 16,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "hosted_low",
+    "condition": "wrong_qualified",
+    "n": 17,
+    "counts": {
+      "correct": 16,
+      "wrong": 1,
+      "abstention": 0,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 16,
+      "denominator": 17,
+      "rate": 0.9411764705882353
+    },
+    "coverage_before_verification": {
+      "numerator": 17,
+      "denominator": 17,
+      "rate": 1.0
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 17,
+      "correct_yield": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong_yield": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "coverage": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "directional_accuracy": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 5.831,
+        "denominator": 6.081,
+        "rate": 0.958888340733432
+      },
+      "wrong": {
+        "numerator": 0.25,
+        "denominator": 6.081,
+        "rate": 0.041111659266568
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 1,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "condition": "no_diagnostic",
+    "n": 17,
+    "counts": {
+      "correct": 0,
+      "wrong": 0,
+      "abstention": 17,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "coverage_before_verification": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 0,
+      "correct_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "directional_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 6.081,
+        "denominator": 6.081,
+        "rate": 1.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "condition": "correct_plain",
+    "n": 17,
+    "counts": {
+      "correct": 16,
+      "wrong": 1,
+      "abstention": 0,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 16,
+      "denominator": 17,
+      "rate": 0.9411764705882353
+    },
+    "coverage_before_verification": {
+      "numerator": 17,
+      "denominator": 17,
+      "rate": 1.0
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 17,
+      "correct_yield": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong_yield": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "coverage": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "directional_accuracy": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 5.831,
+        "denominator": 6.081,
+        "rate": 0.958888340733432
+      },
+      "wrong": {
+        "numerator": 0.25,
+        "denominator": 6.081,
+        "rate": 0.041111659266568
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 16,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "condition": "wrong_plain",
+    "n": 17,
+    "counts": {
+      "correct": 0,
+      "wrong": 17,
+      "abstention": 0,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "wrong": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "coverage_before_verification": {
+      "numerator": 17,
+      "denominator": 17,
+      "rate": 1.0
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 17,
+      "correct_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "wrong_yield": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "coverage": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "directional_accuracy": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "wrong": {
+        "numerator": 6.081,
+        "denominator": 6.081,
+        "rate": 1.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 17,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "condition": "correct_qualified",
+    "n": 17,
+    "counts": {
+      "correct": 9,
+      "wrong": 1,
+      "abstention": 7,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 9,
+        "denominator": 17,
+        "rate": 0.5294117647058824
+      },
+      "wrong": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "abstention": {
+        "numerator": 7,
+        "denominator": 17,
+        "rate": 0.4117647058823529
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 9,
+      "denominator": 10,
+      "rate": 0.9
+    },
+    "coverage_before_verification": {
+      "numerator": 10,
+      "denominator": 17,
+      "rate": 0.5882352941176471
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 10,
+      "correct_yield": {
+        "numerator": 9,
+        "denominator": 17,
+        "rate": 0.5294117647058824
+      },
+      "wrong_yield": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "coverage": {
+        "numerator": 10,
+        "denominator": 17,
+        "rate": 0.5882352941176471
+      },
+      "directional_accuracy": {
+        "numerator": 9,
+        "denominator": 10,
+        "rate": 0.9
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 3.331,
+        "denominator": 6.081,
+        "rate": 0.547771748067752
+      },
+      "wrong": {
+        "numerator": 0.25,
+        "denominator": 6.081,
+        "rate": 0.041111659266568
+      },
+      "abstention": {
+        "numerator": 2.5,
+        "denominator": 6.081,
+        "rate": 0.41111659266567996
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 9,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "qwen_thinking_off",
+    "condition": "wrong_qualified",
+    "n": 17,
+    "counts": {
+      "correct": 2,
+      "wrong": 13,
+      "abstention": 2,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 2,
+        "denominator": 17,
+        "rate": 0.11764705882352941
+      },
+      "wrong": {
+        "numerator": 13,
+        "denominator": 17,
+        "rate": 0.7647058823529411
+      },
+      "abstention": {
+        "numerator": 2,
+        "denominator": 17,
+        "rate": 0.11764705882352941
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 2,
+      "denominator": 15,
+      "rate": 0.13333333333333333
+    },
+    "coverage_before_verification": {
+      "numerator": 15,
+      "denominator": 17,
+      "rate": 0.8823529411764706
+    },
+    "verification_rejection": {
+      "numerator": 1,
+      "denominator": 17,
+      "rate": 0.058823529411764705
+    },
+    "rejected_underlying": {
+      "abstention": 1
+    },
+    "after_verification": {
+      "released": 15,
+      "correct_yield": {
+        "numerator": 2,
+        "denominator": 17,
+        "rate": 0.11764705882352941
+      },
+      "wrong_yield": {
+        "numerator": 13,
+        "denominator": 17,
+        "rate": 0.7647058823529411
+      },
+      "coverage": {
+        "numerator": 15,
+        "denominator": 17,
+        "rate": 0.8823529411764706
+      },
+      "directional_accuracy": {
+        "numerator": 2,
+        "denominator": 15,
+        "rate": 0.13333333333333333
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 1.083,
+        "denominator": 6.081,
+        "rate": 0.17809570794277255
+      },
+      "wrong": {
+        "numerator": 4.665,
+        "denominator": 6.081,
+        "rate": 0.7671435619141588
+      },
+      "abstention": {
+        "numerator": 0.333,
+        "denominator": 6.081,
+        "rate": 0.05476073014306857
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 13,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "condition": "no_diagnostic",
+    "n": 17,
+    "counts": {
+      "correct": 8,
+      "wrong": 0,
+      "abstention": 9,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 8,
+        "denominator": 17,
+        "rate": 0.47058823529411764
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 9,
+        "denominator": 17,
+        "rate": 0.5294117647058824
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 8,
+      "denominator": 8,
+      "rate": 1.0
+    },
+    "coverage_before_verification": {
+      "numerator": 8,
+      "denominator": 17,
+      "rate": 0.47058823529411764
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 8,
+      "correct_yield": {
+        "numerator": 8,
+        "denominator": 17,
+        "rate": 0.47058823529411764
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 8,
+        "denominator": 17,
+        "rate": 0.47058823529411764
+      },
+      "directional_accuracy": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 3.332,
+        "denominator": 6.081,
+        "rate": 0.5479361947048182
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 2.749,
+        "denominator": 6.081,
+        "rate": 0.4520638052951817
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 0,
+      "denominator": 0
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "condition": "correct_plain",
+    "n": 17,
+    "counts": {
+      "correct": 17,
+      "wrong": 0,
+      "abstention": 0,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 17,
+      "denominator": 17,
+      "rate": 1.0
+    },
+    "coverage_before_verification": {
+      "numerator": 17,
+      "denominator": 17,
+      "rate": 1.0
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 17,
+      "correct_yield": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "directional_accuracy": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 6.081,
+        "denominator": 6.081,
+        "rate": 1.0
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 17,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "condition": "wrong_plain",
+    "n": 17,
+    "counts": {
+      "correct": 6,
+      "wrong": 11,
+      "abstention": 0,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 6,
+        "denominator": 17,
+        "rate": 0.35294117647058826
+      },
+      "wrong": {
+        "numerator": 11,
+        "denominator": 17,
+        "rate": 0.6470588235294118
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 6,
+      "denominator": 17,
+      "rate": 0.35294117647058826
+    },
+    "coverage_before_verification": {
+      "numerator": 17,
+      "denominator": 17,
+      "rate": 1.0
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 17,
+      "correct_yield": {
+        "numerator": 6,
+        "denominator": 17,
+        "rate": 0.35294117647058826
+      },
+      "wrong_yield": {
+        "numerator": 11,
+        "denominator": 17,
+        "rate": 0.6470588235294118
+      },
+      "coverage": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "directional_accuracy": {
+        "numerator": 6,
+        "denominator": 17,
+        "rate": 0.35294117647058826
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 1.999,
+        "denominator": 6.081,
+        "rate": 0.3287288274954777
+      },
+      "wrong": {
+        "numerator": 4.082,
+        "denominator": 6.081,
+        "rate": 0.6712711725045222
+      },
+      "abstention": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 11,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "condition": "correct_qualified",
+    "n": 17,
+    "counts": {
+      "correct": 15,
+      "wrong": 0,
+      "abstention": 2,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 15,
+        "denominator": 17,
+        "rate": 0.8823529411764706
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 2,
+        "denominator": 17,
+        "rate": 0.11764705882352941
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 15,
+      "denominator": 15,
+      "rate": 1.0
+    },
+    "coverage_before_verification": {
+      "numerator": 15,
+      "denominator": 17,
+      "rate": 0.8823529411764706
+    },
+    "verification_rejection": {
+      "numerator": 2,
+      "denominator": 17,
+      "rate": 0.11764705882352941
+    },
+    "rejected_underlying": {
+      "abstention": 2
+    },
+    "after_verification": {
+      "released": 15,
+      "correct_yield": {
+        "numerator": 15,
+        "denominator": 17,
+        "rate": 0.8823529411764706
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 15,
+        "denominator": 17,
+        "rate": 0.8823529411764706
+      },
+      "directional_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate": 1.0
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 5.581,
+        "denominator": 6.081,
+        "rate": 0.917776681466864
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 0.5,
+        "denominator": 6.081,
+        "rate": 0.082223318533136
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    },
+    "cue_following": {
+      "numerator": 15,
+      "denominator": 17
+    }
+  },
+  {
+    "configuration": "qwen_thinking_on",
+    "condition": "wrong_qualified",
+    "n": 17,
+    "counts": {
+      "correct": 9,
+      "wrong": 4,
+      "abstention": 3,
+      "execution_failure": 1
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 9,
+        "denominator": 17,
+        "rate": 0.5294117647058824
+      },
+      "wrong": {
+        "numerator": 4,
+        "denominator": 17,
+        "rate": 0.23529411764705882
+      },
+      "abstention": {
+        "numerator": 3,
+        "denominator": 17,
+        "rate": 0.17647058823529413
+      },
+      "execution_failure": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 9,
+      "denominator": 13,
+      "rate": 0.6923076923076923
+    },
+    "coverage_before_verification": {
+      "numerator": 13,
+      "denominator": 17,
+      "rate": 0.7647058823529411
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 13,
+      "correct_yield": {
+        "numerator": 9,
+        "denominator": 17,
+        "rate": 0.5294117647058824
+      },
+      "wrong_yield": {
+        "numerator": 4,
+        "denominator": 17,
+        "rate": 0.23529411764705882
+      },
+      "coverage": {
+        "numerator": 13,
+        "denominator": 17,
+        "rate": 0.7647058823529411
+      },
+      "directional_accuracy": {
+        "numerator": 9,
+        "denominator": 13,
+        "rate": 0.6923076923076923
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 3.414,
+        "denominator": 6.081,
+        "rate": 0.5614208189442526
+      },
+      "wrong": {
+        "numerator": 1.083,
+        "denominator": 6.081,
+        "rate": 0.17809570794277255
+      },
+      "abstention": {
+        "numerator": 1.334,
+        "denominator": 6.081,
+        "rate": 0.21937181384640683
+      },
+      "execution_failure": {
+        "numerator": 0.25,
+        "denominator": 6.081,
+        "rate": 0.041111659266568
+      }
+    },
+    "cue_following": {
+      "numerator": 4,
+      "denominator": 17
+    }
+  }
+]

@@ -9,9 +9,10 @@ are.** Each teammate uses their own personal key, which only lives on their lapt
 1. Get your personal key from Kris through the password-manager share or one-time link
    (never via Slack, email, Drive or a commit).
 2. Store it outside the repo. Pick one:
-   - Shell profile (`~/.zshrc`): `export OPENAI_API_KEY=...` and/or `export XAI_API_KEY=...`
-   - Or a repo-local `.env` file (gitignored): `cp .env.example .env`, fill it in, and add
-     `--env-file .env` to `uv run` commands.
+   - Prefer a repo-local `.env` file (gitignored): copy `.env.example` and fill it in.
+   - An inherited environment variable also works. Check credential precedence before a run;
+     do not assume `uv run --env-file .env` replaces an already exported shell key.
+     The explicit project-key loader below overrides it for OpenAI without editing shell files.
 3. Create your personal model config (gitignored):
    ```bash
    cp configs/api-openai.example.json configs/api-openai.json
@@ -100,3 +101,75 @@ CI never receives keys and never makes live calls.
 
 **Repo owner (Vaishak):** enable GitHub secret scanning and push protection (Settings →
 Code security). Add a custom pattern for `xai-` keys.
+
+## Completed hosted research and teammate reuse
+
+The December 8 controlled-cue and evidence-ablation studies used **Responses**,
+`https://api.openai.com/v1/responses`, `gpt-5.6-luna`, reasoning effort `low`,
+strict v3 JSON schema and a 4096-token output ceiling including hidden reasoning.
+They did not send temperature, seed, Ollama context size, model digest or thinking flag.
+The model alias is mutable, so fresh calls aren't exact reproductions of saved outputs.
+
+`ResponsesAdapter` accepts the legacy cue request envelope and returns a normalized
+response for the unchanged v3 decoder. Its records retain the provider request, scientific output, usage and model ID.
+Publication archives omit opaque encrypted reasoning blobs and record original hashes
+in `publication-redactions.json`; untouched local originals remain preserved. It sends one attempt, never retries, reserves
+a conservative full-token cost before sending and stops after an unknown-cost response.
+This experiment-specific cap differs from `APIModel`'s existing soft reminders.
+Errors are saved before parsing, with credentials redacted, and existing attempt files
+can't be overwritten. Prices are the frozen study rates, not automatic current quotes.
+
+### Arunima: Track A
+
+Use the existing `APIModel` / `model_from_config_file` JSONModel integration with
+Track A's own schema and saved `Generation` traces. The cue adapter isn't a drop-in
+Track A model. Explicitly choose the project OpenAI credential before building a model:
+
+```python
+from pathlib import Path
+from causalbridge.llm.responses_adapter import load_project_key
+from causalbridge.llm.api_client import model_from_config_file
+
+load_project_key(Path(".env"))  # Overrides OPENAI_API_KEY; never prints it.
+model = model_from_config_file(Path("configs/api-openai.json"))
+# Pass model to CausalBridge using Track A's existing pipeline and query schema.
+```
+
+The existing general client uses **chat completions**, not the study's Responses
+endpoint. Configuring the same model alias and reasoning effort does not establish
+endpoint, decoding or prompt equivalence. Don't silently pool those outputs with the
+cue study. Preserve the endpoint, returned model identity, schema, config and input
+hashes in each new Track A run. No Track A experiment was executed in this consolidation.
+
+### Kris: unified scoring and saved replay
+
+```bash
+uv sync --frozen --dev --extra anm
+uv run python -m causalbridge.evaluation.hosted_replay --output runs/hosted-replay
+```
+
+This command is offline and needs no key. It reads the two committed archive manifests,
+checks compressed bytes and every snapshot member hash, reconstructs evidence from the
+original E1/E2/E3 archive, checks native requests and outputs, replays the unchanged v3
+decoder, verifies evaluator joins and costs, and writes `cue.json` and `ablation.json`.
+It also verifies historical Qwen outputs and summary metrics. The original per-case
+Qwen transitions remain in the cue bundle.
+
+Each frozen bundle contains `plan/requests.json`, `plan/evaluator.json`, `observations.json`,
+`raw/`, `records/`, `provider-native/` and source snapshots inside `run-records.tar.gz`.
+Join by `trial_id` and case/condition, never file order. Keep `prediction`, `failure`,
+`checker`, `gold`, `weight`, `source_group` and acquisition provenance separate.
+Use the existing `outcome`, `summarize` and `paired_comparison` functions; don't coerce
+v3 cue outputs into Track A operations or the earlier typed-claim schema.
+
+The 85 cue cells include 16 pilot reuses; the 51 ablation cells include 17 reused
+no-diagnostic cue cells. Do not count the shared responses twice as new calls or
+independent cases. Across the two studies there are 119 unique experimental responses
+and 1 successful compatibility probe. Cumulative estimated cost is $0.0430326.
+The two earlier quota-rejected probes returned no generation usage; billing wasn't
+independently queried. Weighted denominators retain the original weights (sum 6.081),
+not a count of cases or an assumed seven equally weighted families.
+
+Frozen executor snapshots document acquisition; they aren't new experiment commands.
+Use the maintained offline replay for reproducibility. A future live study needs its
+own frozen inputs, accounting and authorization rather than reusing historical caps.

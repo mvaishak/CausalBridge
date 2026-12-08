@@ -1,0 +1,12 @@
+{
+  "new_input_tokens": 21530,
+  "new_output_tokens": 5003,
+  "new_reasoning_tokens": 2173,
+  "estimated_new_cost_usd": 0.0103096,
+  "cumulative_estimated_cost_usd": 0.043032600000000004,
+  "prices": {
+    "input_per_mtok": 0.2,
+    "output_per_mtok": 1.2
+  },
+  "invoice_verified": false
+}

@@ -9,3 +9,23 @@
 - The prepared synthetic counterfactual cue study uses constructed cards and generic labels; its 96 planned calls are not v3's 170 completed real-pair calls.
 
 Next: preregister a frozen source-separated assessment cohort, independently check label quality and evidence quality, and evaluate any changed method/checker before claiming improvement. Preserve the current studies as historical evidence.
+
+## Hosted follow-up limits
+
+The 17-pair cue and evidence studies reuse opened cases and some saved outputs.
+The combined-evidence arm was acquired before the two new ablation arms. Those new
+arms also replace the opening's reference to supplied names and measurements with
+neutral available-evidence wording. These comparisons include that small instruction
+difference and acquisition stage. The model alias isn't an immutable snapshot.
+
+Zero wrong anonymous-numeric answers accompanies 17/17 abstentions. Explanations and
+evidence flags are self-reports, not measurements of internal reasoning. Removed names
+and metadata do not remove recognizable numeric fingerprints or possible training exposure.
+The two-case combined-evidence gain is exploratory, source-clustered and not an established
+statistical improvement. Neither controlled cues nor displayed summaries establish that
+the model evaluates genuine statistical evidence correctly.
+
+The next priority is genuine tool evidence against the saved names-and-measurements
+baseline. The minimum handoff needed before designing that experiment is recorded in
+[research questions](research-questions.md#minimum-handoff-from-anish). No new study is
+approved or implemented by this consolidation.

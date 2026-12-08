@@ -1,0 +1,11 @@
+{
+  "native_payload_and_output_bindings": 51,
+  "reused_exact_baseline_responses": 17,
+  "new_calls": 34,
+  "anonymous_fields_allowlist_passed": 17,
+  "diagnostics_absent": 51,
+  "raw_replay_passed": 51,
+  "cost_reconciled": true,
+  "credential_scan_clean": true,
+  "checker_rejections": 0
+}

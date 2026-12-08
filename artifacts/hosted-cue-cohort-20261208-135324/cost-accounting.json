@@ -1,0 +1,9 @@
+{
+  "input_tokens_including_probe": 67009,
+  "output_tokens_including_probe": 16101,
+  "reasoning_tokens_including_probe": 7879,
+  "estimated_cost_usd": 0.032723,
+  "input_usd_per_mtok": 0.2,
+  "output_usd_per_mtok": 1.2,
+  "invoice_verified": false
+}

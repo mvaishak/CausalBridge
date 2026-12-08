@@ -14,3 +14,15 @@ This is the entry point for final DSC-261 writing. The frozen [final report](../
 | Synthetic counterfactual cue protocol | [Protocol](../experiments/diagnostic-counterfactual-study-v1.md) | Prepared, no verified live run |
 
 See [results](results-summary.md), [limitations](limitations.md), [branch and experimental provenance](branch-provenance.md), the [file-level integration manifest](../reviews/scientific-integration-manifest.md), and the [consolidation verification report](../reviews/research-consolidation-report.md). The original [lineage audit](../reviews/branch-lineage-and-provenance-audit.md) must be read with its [v3 correction](../reviews/branch-lineage-provenance-reconciliation.md); the former's unexecuted-v3 claim is superseded.
+
+## Hosted follow-ups and offline reuse
+
+The [registry](experiment-registry.md) and [results summary](results-summary.md) include
+the completed controlled-cue and semantic/numeric ablation studies. Frozen records follow
+the existing `run-records.tar.gz` plus SHA-256 manifest convention.
+[API and teammate instructions](../api-models.md#completed-hosted-research-and-teammate-reuse)
+explain the endpoint distinction and key precedence. No API calls are needed for replay:
+
+```bash
+uv run python -m causalbridge.evaluation.hosted_replay --output runs/hosted-replay
+```
