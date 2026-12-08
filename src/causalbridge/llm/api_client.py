@@ -172,6 +172,27 @@ class SpendTracker:
             self._remind(f"{self.calls} calls made, ~{usd(self.spent_usd)} spent")
 
 
+def strict_schema(schema: Any) -> Any:
+    """Rewrite a JSON schema into the shape OpenAI's strict mode accepts.
+
+    Strict mode needs every object to list all its properties as required, to forbid
+    extra properties and to carry no defaults. Fields with a default become required,
+    so the model must fill them in; the values it may choose are unchanged.
+    """
+    if isinstance(schema, list):
+        return [strict_schema(item) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {key: strict_schema(value) for key, value in schema.items() if key != "default"}
+    for mapping in ("properties", "$defs", "definitions"):
+        if isinstance(schema.get(mapping), dict):  # names here are fields, not keywords
+            out[mapping] = {name: strict_schema(sub) for name, sub in schema[mapping].items()}
+    if isinstance(out.get("properties"), dict):
+        out["required"] = list(out["properties"])
+        out["additionalProperties"] = False
+    return out
+
+
 def _digest(value: Any) -> str:
     return hashlib.sha256(
         json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
@@ -202,7 +223,11 @@ class APIModel:
             "messages": messages,
             "response_format": {
                 "type": "json_schema",
-                "json_schema": {"name": SCHEMA_NAME, "schema": schema, "strict": c.strict_schema},
+                "json_schema": {
+                    "name": SCHEMA_NAME,
+                    "schema": strict_schema(schema) if c.strict_schema else schema,
+                    "strict": c.strict_schema,
+                },
             },
             "max_completion_tokens": c.max_output_tokens,
             "stream": False,
