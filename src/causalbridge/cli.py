@@ -11,7 +11,6 @@ from causalbridge.demo import demo_runs
 from causalbridge.llm.api_client import (
     APIModel,
     APIModelConfig,
-    BudgetExceeded,
     load_model_config,
 )
 from causalbridge.llm.client import ModelConfig, OllamaModel
@@ -166,9 +165,6 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError) as exc:
         print(f"causalbridge: {exc}", file=sys.stderr)
         return 2
-    except BudgetExceeded as exc:
-        print(f"causalbridge: run stopped, budget exceeded: {exc}", file=sys.stderr)
-        return 3
 
 
 if __name__ == "__main__":

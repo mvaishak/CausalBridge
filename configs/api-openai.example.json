@@ -7,8 +7,8 @@
   "reasoning_effort": null,
   "strict_schema": false,
   "max_transport_retries": 2,
-  "max_calls": null,
-  "max_cost_usd": 2.0,
+  "calls_reminder": null,
+  "cost_reminder_usd": 2.0,
   "input_usd_per_mtok": null,
   "output_usd_per_mtok": null,
   "price_source": "REPLACE-with-pricing-page-url-and-date"

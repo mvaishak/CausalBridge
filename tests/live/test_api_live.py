@@ -31,10 +31,7 @@ def live_model(provider):
     if not os.environ.get(key_env, "").strip():
         pytest.skip(f"{key_env} not set")
     config = APIModelConfig.model_validate(raw)  # key present: a bad config is a real failure
-    capped = config.model_copy(update={"max_calls": 4, "max_cost_usd": 0.10})
-    return APIModel(APIModelConfig.model_validate(capped.model_dump())), os.environ[
-        config.api_key_env
-    ]
+    return APIModel(config), os.environ[config.api_key_env]
 
 
 @pytest.mark.parametrize("provider", ["openai", "xai"])
@@ -51,7 +48,7 @@ def test_live_track_a_one_case(provider, toy):
     json.loads(first.generation.text)
     print(
         f"{provider}: verdict={trace.verdict.status}/{trace.verdict.reason_code} "
-        f"model={first.generation.model} spent~${model.guard.spent_usd:.5f}"
+        f"model={first.generation.model} spent~${model.spend.spent_usd:.5f}"
     )
 
 
@@ -71,5 +68,5 @@ def test_live_track_b_one_package(provider):
     assert trace.failure_stage in (None, "binding"), trace.error
     print(
         f"{provider}: direction={trace.prediction and trace.prediction.predicted_direction} "
-        f"spent~${model.guard.spent_usd:.5f}"
+        f"spent~${model.spend.spent_usd:.5f}"
     )

@@ -48,7 +48,7 @@ local Ollama, so old configs and traces are unchanged.
 | Retries | Transport only: timeouts, connection errors and HTTP 429/5xx, at most `max_transport_retries`. Every attempt is logged in `raw_response.attempts`. |
 | Provenance | `Generation.model` is the model id the API *returned*. `raw_response` holds the request and schema SHA-256, the attempts, the estimated cost and the full response body (including `system_fingerprint`). The config is saved in every trace. |
 | Secrets | The key is read from `api_key_env` at send time only. Errors carry fixed codes (`http_401`, `transport_error`, …). Everything saved is passed through `redact()`. Tests check that a sentinel key never appears in saved traces. |
-| Spend | `max_cost_usd` (default $2 per run) is checked against a worst-case estimate *before* each call. `max_calls` is optional. On breach the client raises `BudgetExceeded`, which stops the run and is not counted as a per-case error. |
+| Spend | Soft reminders only: the client adds up estimated cost per run and prints a reminder to stderr at 50%, 80% and 100% of `cost_reminder_usd` (default $2), then at each further multiple. `calls_reminder` (optional) reminds every N calls. Reminders never block a call or stop a run. The hard cap is each person's provider key limit. |
 | Reasoning models | Set `reasoning_effort` and `"temperature": null`. The config refuses a temperature with reasoning, because those models reject it. |
 
 **Reproducibility, honestly:** with hosted models, temperature 0 and a seed do *not*

@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 from causalbridge.discovery.schemas import DirectionPrediction
-from causalbridge.llm.api_client import APIModel, APIModelConfig, APIRequestError, BudgetExceeded
+from causalbridge.llm.api_client import APIModel, APIModelConfig, APIRequestError
 from causalbridge.llm.client import GenerationFailure
 from causalbridge.schemas import Proposal, Query
 
@@ -60,14 +60,15 @@ def doctor(config_path: Path, *, probe: bool = False, client=None) -> int:
         "Track B direction": DirectionPrediction.model_json_schema(),
     }.items():
         line(True, f"schema {name}: {len(json.dumps(schema))} chars")
-    worst = model.guard.cost(4000, config.max_output_tokens)
-    if config.max_cost_usd is None:
-        line(None, "max_cost_usd is null: no in-code cost cap")
+    worst = model.spend.cost(4000, config.max_output_tokens)
+    if config.cost_reminder_usd is None:
+        line(None, "cost_reminder_usd is null: no spend reminders (key limit still applies)")
     else:
         line(
             True,
-            f"cost cap ${config.max_cost_usd:.2f}/run; worst case ~${worst:.4f} per "
-            f"4k-token call (prices from {config.price_source or 'config'})",
+            f"spend reminder at ${config.cost_reminder_usd:.2f}/run (soft, never stops a run); "
+            f"worst case ~${worst:.4f} per 4k-token call "
+            f"(prices from {config.price_source or 'config'})",
         )
     if probe:
         try:
@@ -77,10 +78,10 @@ def doctor(config_path: Path, *, probe: bool = False, client=None) -> int:
                 ok,
                 f"probe: returned model={generation.model} tokens in/out="
                 f"{generation.input_tokens}/{generation.output_tokens} "
-                f"spent~${model.guard.spent_usd:.5f}",
+                f"spent~${model.spend.spent_usd:.5f}",
             )
             failed = failed or not ok
-        except (APIRequestError, GenerationFailure, ValueError, BudgetExceeded) as exc:
+        except (APIRequestError, GenerationFailure, ValueError) as exc:
             line(False, f"probe failed: {exc}")
             failed = True
     else:

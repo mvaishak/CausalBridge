@@ -10,7 +10,6 @@ from causalbridge.llm.api_client import (
     APIModel,
     APIModelConfig,
     APIRequestError,
-    BudgetExceeded,
     load_model_config,
     model_from_config_file,
     redact,
@@ -208,10 +207,10 @@ def test_config_rejects_http_and_missing_prices():
         config(base_url="http://insecure.example/v1")
     with pytest.raises(ValidationError):
         config(input_usd_per_mtok=None)
-    assert config(input_usd_per_mtok=None, max_cost_usd=None).max_cost_usd is None
+    assert config(input_usd_per_mtok=None, cost_reminder_usd=None).cost_reminder_usd is None
 
 
-def test_call_cap_stops_before_sending():
+def run_calls(cfg, n):
     sent = []
 
     def respond(request):
@@ -219,31 +218,45 @@ def test_call_cap_stops_before_sending():
         return httpx.Response(200, json=completion())
 
     with httpx.Client(transport=httpx.MockTransport(respond)) as client:
-        model = APIModel(config(max_calls=1), client=client)
-        model.generate(MESSAGES, SCHEMA)
-        with pytest.raises(BudgetExceeded):
+        model = APIModel(cfg, client=client)
+        for _ in range(n):
             model.generate(MESSAGES, SCHEMA)
-    assert len(sent) == 1 and model.guard.calls == 1
+    return model, sent
 
 
-def test_cost_cap_uses_worst_case_before_sending():
-    # 4096 output tokens at $4/Mtok is ~$0.016 worst case; a $0.01 cap blocks the call.
-    sent = []
-    with httpx.Client(transport=httpx.MockTransport(sent.append)) as client:
-        with pytest.raises(BudgetExceeded):
-            APIModel(config(max_cost_usd=0.01), client=client).generate(MESSAGES, SCHEMA)
-    assert sent == []
+def test_cost_reminders_are_soft_and_never_block(capsys):
+    # Each call: 100 in at $1/Mtok + 20 out at $4/Mtok = $0.00018.
+    model, sent = run_calls(config(cost_reminder_usd=0.0005), 6)
+    assert len(sent) == 6 and model.spend.calls == 6  # every call went through
+    # 2 calls ($0.00036) pass 50%; 3 calls ($0.00054) pass 80% and 100% (one reminder);
+    # 6 calls ($0.00108) pass 200%.
+    assert len(model.spend.reminders) == 3
+    assert "passed $0.0005" in model.spend.reminders[1]
+    assert all("run continues" in r for r in model.spend.reminders)
+    err = capsys.readouterr().err
+    assert err.count("spend reminder") == 3
 
 
-def test_budget_exceeded_escapes_generic_handlers():
-    assert not issubclass(BudgetExceeded, Exception)
+def test_calls_reminder_every_multiple():
+    model, sent = run_calls(config(calls_reminder=2, cost_reminder_usd=None), 6)
+    assert len(sent) == 6
+    assert [r.split(": ")[-1].split(" calls")[0] for r in model.spend.reminders] == [
+        "2",
+        "4",
+        "6",
+    ]
+
+
+def test_no_reminders_below_threshold():
+    model, _ = run_calls(config(cost_reminder_usd=2.0), 3)
+    assert model.spend.reminders == []
+    assert model.spend.spent_usd == pytest.approx(3 * 0.00018)
 
 
 def test_config_loader_dispatch(tmp_path):
     api = tmp_path / "api.json"
-    api.write_text(
-        json.dumps(dict(provider="xai", model="grok-test", max_cost_usd=None)), encoding="utf-8"
-    )
+    raw = dict(provider="xai", model="grok-test", cost_reminder_usd=None)
+    api.write_text(json.dumps(raw), encoding="utf-8")
     ollama = tmp_path / "ollama.json"
     ollama.write_text(ModelConfig(model="qwen3:8b").model_dump_json(), encoding="utf-8")
     assert isinstance(model_from_config_file(api), APIModel)

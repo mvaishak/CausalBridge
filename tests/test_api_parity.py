@@ -24,7 +24,7 @@ def key(monkeypatch):
 
 def api_config(**changes):
     return APIModelConfig.model_validate(
-        dict(provider="openai", model="test-2026-01-01", max_cost_usd=None) | changes
+        dict(provider="openai", model="test-2026-01-01", cost_reminder_usd=None) | changes
     )
 
 

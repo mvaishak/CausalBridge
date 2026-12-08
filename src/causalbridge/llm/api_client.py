@@ -15,15 +15,17 @@ Retries: transport-only. Connection errors, timeouts and HTTP 429/5xx are retrie
 HTTP 200 response is never re-sent, even when it is truncated or refused: those are
 research outcomes, not transport faults.
 
-Spend: ``SpendGuard`` checks the call count and a worst-case cost estimate *before* each
-request and raises ``BudgetExceeded`` (a ``BaseException``, so pipeline/runner
-``except Exception`` handlers cannot swallow it and the run stops).
+Spend: ``SpendTracker`` adds up estimated cost and calls after each response and prints
+*soft reminders* to stderr when ``cost_reminder_usd`` (50%, 80%, 100%, then every further
+multiple) or ``calls_reminder`` (every multiple) is crossed. Reminders never block a call
+or interrupt a run; provider-side key limits are the hard cap.
 """
 
 import hashlib
 import json
 import os
 import re
+import sys
 import time
 from pathlib import Path
 from time import perf_counter
@@ -69,10 +71,6 @@ class APIRequestError(RuntimeError):
         super().__init__(code + (f": {detail}" if detail else ""))
 
 
-class BudgetExceeded(BaseException):  # noqa: N818 - deliberate BaseException, see module doc
-    """Raised before a request that could exceed the configured call or cost limit."""
-
-
 class APIModelConfig(Record):
     provider: Literal["openai", "xai"]
     model: str = Field(min_length=1)
@@ -85,8 +83,8 @@ class APIModelConfig(Record):
     reasoning_effort: Literal["minimal", "low", "medium", "high"] | None = None
     strict_schema: StrictBool = False
     max_transport_retries: int = Field(default=2, ge=0, le=5)
-    max_calls: int | None = Field(default=None, gt=0)
-    max_cost_usd: float | None = Field(default=2.0, gt=0)
+    calls_reminder: int | None = Field(default=None, gt=0)
+    cost_reminder_usd: float | None = Field(default=2.0, gt=0)
     input_usd_per_mtok: float | None = Field(default=None, ge=0)
     output_usd_per_mtok: float | None = Field(default=None, ge=0)
     price_source: str | None = None
@@ -111,23 +109,32 @@ class APIModelConfig(Record):
                 "Reasoning models reject temperature; set temperature to null "
                 "when reasoning_effort is set"
             )
-        if self.max_cost_usd is not None and (
+        if self.cost_reminder_usd is not None and (
             self.input_usd_per_mtok is None or self.output_usd_per_mtok is None
         ):
             raise ValueError(
-                "max_cost_usd needs input_usd_per_mtok and output_usd_per_mtok "
-                "(copy them from the provider's pricing page), or set max_cost_usd to null"
+                "cost_reminder_usd needs input_usd_per_mtok and output_usd_per_mtok "
+                "(copy them from the provider's pricing page), or set cost_reminder_usd to null"
             )
         return self
 
 
-class SpendGuard:
-    """Per-model-instance call and worst-case cost limits, checked before each send."""
+def usd(amount: float) -> str:
+    return f"${amount:.2f}" if amount >= 0.1 else f"${amount:.4f}"
 
-    def __init__(self, config: APIModelConfig):
+
+class SpendTracker:
+    """Per-model-instance spend tracking with soft reminders; never blocks a call."""
+
+    COST_FRACTIONS = (0.5, 0.8, 1.0)
+
+    def __init__(self, config: APIModelConfig, *, stream=None):
         self.config = config
         self.calls = 0
         self.spent_usd = 0.0
+        self.reminders: list[str] = []
+        self._cost_step = 0
+        self._stream = stream
 
     def cost(self, input_tokens: float, output_tokens: float) -> float:
         c = self.config
@@ -135,28 +142,34 @@ class SpendGuard:
             return 0.0
         return (input_tokens * c.input_usd_per_mtok + output_tokens * c.output_usd_per_mtok) / 1e6
 
-    def worst_case_next(self, payload: dict) -> float:
-        # Deliberate overestimate: ~3 characters per input token, full output budget.
-        approx_input = len(json.dumps(payload["messages"])) / 3
-        return self.cost(approx_input, self.config.max_output_tokens)
+    def _cost_threshold(self, step: int) -> float:
+        fractions = self.COST_FRACTIONS
+        factor = fractions[step] if step < len(fractions) else step - len(fractions) + 2
+        return factor * self.config.cost_reminder_usd
 
-    def check(self, payload: dict) -> None:
-        c = self.config
-        if c.max_calls is not None and self.calls + 1 > c.max_calls:
-            raise BudgetExceeded(f"max_calls={c.max_calls} reached after {self.calls} calls")
-        if c.max_cost_usd is not None:
-            worst = self.worst_case_next(payload)
-            if self.spent_usd + worst > c.max_cost_usd:
-                raise BudgetExceeded(
-                    f"max_cost_usd={c.max_cost_usd}: spent {self.spent_usd:.4f}, "
-                    f"next call could cost up to {worst:.4f}"
-                )
+    def _remind(self, text: str) -> None:
+        message = f"causalbridge: spend reminder ({self.config.model}): {text}; run continues"
+        self.reminders.append(message)
+        print(message, file=self._stream or sys.stderr, flush=True)
 
     def record(self, usage: dict) -> None:
+        c = self.config
         self.calls += 1
         self.spent_usd += self.cost(
             usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
         )
+        if c.cost_reminder_usd is not None:
+            crossed = None
+            while self.spent_usd >= self._cost_threshold(self._cost_step):
+                crossed = self._cost_threshold(self._cost_step)
+                self._cost_step += 1
+            if crossed is not None:
+                self._remind(
+                    f"~{usd(self.spent_usd)} spent, passed {usd(crossed)} "
+                    f"(reminder level {usd(c.cost_reminder_usd)}) after {self.calls} calls"
+                )
+        if c.calls_reminder is not None and self.calls % c.calls_reminder == 0:
+            self._remind(f"{self.calls} calls made, ~{usd(self.spent_usd)} spent")
 
 
 def _digest(value: Any) -> str:
@@ -169,7 +182,7 @@ class APIModel:
     def __init__(self, config: APIModelConfig, *, client: httpx.Client | None = None):
         self.config = config
         self.client = client
-        self.guard = SpendGuard(config)
+        self.spend = SpendTracker(config)
 
     def __repr__(self) -> str:
         return f"APIModel(provider={self.config.provider!r}, model={self.config.model!r})"
@@ -264,7 +277,6 @@ class APIModel:
     def generate(self, messages: list[dict[str, str]], schema: dict) -> Generation:
         key = self._api_key()
         body = self.payload(messages, schema)
-        self.guard.check(body)
         started = perf_counter()
         response, attempts = self._send("POST", "/chat/completions", key, body)
         if response.status_code != 200:
@@ -275,7 +287,7 @@ class APIModel:
             raise APIRequestError("invalid_json_response") from None
         payload = payload if isinstance(payload, dict) else {}
         usage = payload.get("usage") if isinstance(payload.get("usage"), dict) else {}
-        self.guard.record(usage)
+        self.spend.record(usage)
         choices = payload.get("choices")
         choice = choices[0] if isinstance(choices, list) and choices else {}
         message = choice.get("message") if isinstance(choice, dict) else None
@@ -301,7 +313,7 @@ class APIModel:
             "request_sha256": _digest(body),
             "schema_sha256": _digest(schema),
             "attempts": attempts,
-            "estimated_cost_usd": self.guard.cost(
+            "estimated_cost_usd": self.spend.cost(
                 usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
             ),
             "final": payload,
