@@ -17,9 +17,13 @@ are.** Each teammate uses their own personal key, which only lives on their lapt
    cp configs/api-openai.example.json configs/api-openai.json
    cp configs/api-xai.example.json configs/api-xai.json
    ```
-   Fill in `model` (a dated snapshot id the team agreed on) plus `input_usd_per_mtok`,
-   `output_usd_per_mtok` and `price_source` (pricing page URL and date). Configs that
-   are frozen for an experiment get their own committed file name later.
+   The examples ship ready to use with the team's current test models:
+   `gpt-5.6-luna` (reasoning, `reasoning_effort: low`, $0.20/$1.20 per Mtok) and
+   `grok-4.20-0309-non-reasoning` (pinned, temperature 0, $1.25/$2.50 per Mtok), both
+   verified live on 2026-12-08. To try another model, change `model` and its prices
+   (reasoning models need `"temperature": null` plus `reasoning_effort`), then rerun
+   `doctor --probe`. Configs that are frozen for an experiment get their own committed
+   file name.
 4. Install the secret-scanning commit hook: `uvx pre-commit install`.
 5. Check your setup. This spends nothing:
    ```bash

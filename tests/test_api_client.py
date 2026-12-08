@@ -265,7 +265,7 @@ def test_config_loader_dispatch(tmp_path):
     assert isinstance(load_model_config(ollama.read_text()), ModelConfig)
 
 
-def test_example_configs_have_no_keys_and_require_prices():
+def test_example_configs_have_no_keys_and_are_ready_to_use():
     from pathlib import Path
 
     for name in ("api-openai.example.json", "api-xai.example.json"):
@@ -273,5 +273,5 @@ def test_example_configs_have_no_keys_and_require_prices():
         assert "sk-" not in text and "xai-" not in text
         raw = json.loads(text)
         assert "api_key" not in raw
-        with pytest.raises(ValidationError):  # forces the user to fill in prices
-            APIModelConfig.model_validate(raw)
+        config = APIModelConfig.model_validate(raw)  # team defaults: valid as shipped
+        assert config.input_usd_per_mtok is not None and config.price_source

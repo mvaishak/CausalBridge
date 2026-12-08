@@ -1,15 +1,15 @@
 {
   "provider": "openai",
-  "model": "REPLACE-with-dated-snapshot-id-from-doctor",
-  "temperature": 0,
+  "model": "gpt-5.6-luna",
+  "temperature": null,
   "seed": 261,
   "max_output_tokens": 4096,
-  "reasoning_effort": null,
+  "reasoning_effort": "low",
   "strict_schema": false,
   "max_transport_retries": 2,
   "calls_reminder": null,
   "cost_reminder_usd": 2.0,
-  "input_usd_per_mtok": null,
-  "output_usd_per_mtok": null,
-  "price_source": "REPLACE-with-pricing-page-url-and-date"
+  "input_usd_per_mtok": 0.2,
+  "output_usd_per_mtok": 1.2,
+  "price_source": "openai.com/api/pricing (gpt-5.6-luna) 2026-12-08"
 }
