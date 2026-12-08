@@ -29,6 +29,7 @@ def accepted(tmp_path_factory):
     with (
         patch("socket.socket", forbidden),
         patch("causalbridge.llm.client.OllamaModel.generate", forbidden),
+        patch("causalbridge.llm.api_client.APIModel.generate", forbidden),
     ):
         report = run_acceptance(output, FIXTURES)
     return output, report

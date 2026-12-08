@@ -5,7 +5,8 @@ from uuid import uuid4
 
 from pydantic import Field, ValidationError
 
-from causalbridge.llm.client import Generation, GenerationFailure, JSONModel, ModelConfig
+from causalbridge.llm.api_client import GenerationConfig
+from causalbridge.llm.client import Generation, GenerationFailure, JSONModel
 from causalbridge.llm.parser import (
     PROMPT_VERSION,
     interpretation_messages,
@@ -42,7 +43,7 @@ class RunTrace(Record):
     runtime_case: RuntimeCase
     query_source: str
     model_mode: str
-    generation_config: ModelConfig | None = None
+    generation_config: GenerationConfig | None = None
     numeric_tolerance: float
     sign_tolerance: float
     query: Query | None = None

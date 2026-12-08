@@ -2,11 +2,18 @@
 
 import argparse
 import json
+import os
 import sys
 from collections import Counter
 from pathlib import Path
 
 from causalbridge.demo import demo_runs
+from causalbridge.llm.api_client import (
+    APIModel,
+    APIModelConfig,
+    BudgetExceeded,
+    load_model_config,
+)
 from causalbridge.llm.client import ModelConfig, OllamaModel
 from causalbridge.pipeline import CausalBridge, RunTrace
 from causalbridge.schemas import Proposal, Query, RuntimeCase, ToolRequest, ToolResult, Verdict
@@ -35,6 +42,13 @@ def parser() -> argparse.ArgumentParser:
             )
             cmd.add_argument("--numeric-tolerance", type=float, default=1e-3)
             cmd.add_argument("--sign-tolerance", type=float, default=1e-9)
+    cmd = commands.add_parser(
+        "doctor", help="Check hosted-API setup: key present, model listed, cost per call"
+    )
+    cmd.add_argument("--config", type=Path, required=True, help="Hosted API model config JSON")
+    cmd.add_argument(
+        "--probe", action="store_true", help="Also make one tiny live structured-output call"
+    )
     cmd = commands.add_parser("schemas")
     cmd.add_argument("--output", type=Path, required=True)
     cmd = commands.add_parser("anm-run", help="Save original numeric request, then execute ANM")
@@ -55,6 +69,7 @@ def export_schemas(folder: Path) -> None:
         "verdict": Verdict,
         "run_trace": RunTrace,
         "model_config": ModelConfig,
+        "api_model_config": APIModelConfig,
     }.items():
         (folder / f"{name}.schema.json").write_text(
             json.dumps(model.model_json_schema(), indent=2) + "\n", encoding="utf-8"
@@ -68,6 +83,10 @@ def main(argv: list[str] | None = None) -> int:
             export_schemas(args.output)
             print(f"Exported runtime contracts to {args.output}")
             return 0
+        if args.command == "doctor":
+            from causalbridge.llm.doctor import doctor
+
+            return doctor(args.config, probe=args.probe)
         if args.command == "anm-run":
             from causalbridge.discovery.anm import execute_anm_request
             from causalbridge.discovery.anm_requests import ANMConfig, read_json, save_anm_request
@@ -99,12 +118,17 @@ def main(argv: list[str] | None = None) -> int:
                 print("Scripted fixtures only; these are not LLM evaluation results.")
             else:
                 config = (
-                    ModelConfig.model_validate_json(args.config.read_text())
+                    load_model_config(args.config.read_text(encoding="utf-8"))
                     if args.config
                     else ModelConfig()
                 )
+                if (
+                    isinstance(config, APIModelConfig)
+                    and not os.environ.get(config.api_key_env, "").strip()
+                ):
+                    raise ValueError(f"Set the {config.api_key_env} environment variable")
                 bridge = CausalBridge(
-                    OllamaModel(config),
+                    APIModel(config) if isinstance(config, APIModelConfig) else OllamaModel(config),
                     CausalEngineBackend() if args.backend == "engine" else ReferenceBackend(),
                     numeric_tolerance=args.numeric_tolerance,
                     sign_tolerance=args.sign_tolerance,
@@ -142,6 +166,9 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError) as exc:
         print(f"causalbridge: {exc}", file=sys.stderr)
         return 2
+    except BudgetExceeded as exc:
+        print(f"causalbridge: run stopped, budget exceeded: {exc}", file=sys.stderr)
+        return 3
 
 
 if __name__ == "__main__":
