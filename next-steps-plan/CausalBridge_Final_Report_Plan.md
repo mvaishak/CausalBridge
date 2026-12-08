@@ -17,18 +17,18 @@
 **Bottom line:** the 1/29 result is mostly a **prompt and interface design** failure, not evidence about causal reasoning.
 
 ## The five must-dos (priority order)
-1. **Track A "is it prompting?" test on fresh questions.** Prompt v2 (types defined with examples, type → tool table, abstain only *after* the tool runs), then change one thing at a time on **new graphs with reworded questions**. G001–G010 become practice data only.
-2. **Stronger model:** `qwen3:32b`, thinking on and off (same family, so only size changes).
+1. **Track A "is it prompting?" test on fresh questions.** Prompt v2 (types defined with examples, type → tool table, abstain only *after* the tool runs), then change one thing at a time on **new graphs with reworded questions** (core runs R0, R2, O1, R4). G001–G010 become practice data only.
+2. **Stronger model via API:** hosted **Qwen3-235B-A22B** (fallback Qwen3-32B). Same family as our 8B, so only size changes; no local GPU. Needs a small API client (§2b).
 3. **New real dataset:** **Sachs et al. 2005** protein signalling (853 rows, 11 proteins, edges backed by lab interventions). Run the unchanged E1–E4 pipeline and frozen ANM.
 4. **Freeze a one-page test plan before any run:** hypotheses, settings, metrics, success thresholds.
 5. **Rewrite the report in 4 plain-language pages** from the midterm LaTeX: one running example per track, a subsection answering the TA, and an explicit trust claim with its limits.
 
-*If time:* ANM + assumption-warning condition on Sachs; pass `package_digest` through code (D1016); citation tolerance (D1018); a second model family.
+*If time:* ANM + assumption-warning arm on Sachs; checker fixes (D1016, D1018); a second model family.
 
 ## Who does what (same owners as before)
 | Person | Previous role | Final-report job |
 |---|---|---|
-| **Vaishak** | Parser, planner, verifier, live runs | Prompt v2 + abstain-after-check; runs **all** live jobs (8B, 32B) |
+| **Vaishak** | Parser, planner, verifier, live runs | Apply v2 patch + API client; runs **all** live jobs (8B, API) |
 | **Arunima** | DAGs, witnesses, Track A benchmark | New Track A test questions; Track A analysis; **lead editor** |
 | **Anish** | Interventions, ANM, diagnostics | Frozen ANM on Sachs; noise check; diagnostics section |
 | **Faizah** | Data roster, evaluation | Sachs pairs + labels; scoring; Track B section |
@@ -37,10 +37,9 @@
 ## Timeline
 | When | Milestone |
 |---|---|
-| **Sun Dec 6, 11 pm** | Test plan frozen; new questions generated; Sachs pairs frozen; GPU confirmed |
-| **Mon Dec 7, 11 pm** | All must-do runs done, raw outputs saved; prompt v2 merged |
-| **Tue Dec 8, 6 pm** | **Results freeze** (no new runs); full draft by 11 pm |
-| **Wed Dec 9** | Cut to 4 pages, jargon pass, clean-clone check, merge to `main`, tag `v1.0-final`, submit |
+| **Mon Dec 7** | 11 pm: test plan, questions, Sachs pairs frozen; API key works; patch applied; **start writing** |
+| **Tue Dec 8** | 6 pm: core runs done (R0, R2, O1, R4; Sachs on 8B + API), outputs saved. 11 pm: **results freeze** |
+| **Wed Dec 9** | Full draft by noon; cut to 4 pages, jargon pass, clean-clone check, merge to `main`, tag `v1.0-final`, submit |
 
 <div style="page-break-before: always"></div>
 
@@ -52,7 +51,7 @@ These are the questions the professor or TA will ask, and where each one gets an
 | # | Gap | Severity | Addressed by |
 |---|---|---|---|
 | G1 | Track A failure is confounded with prompt and protocol design (2/50 tool runs). The TA has already raised this. | **Critical** | §2 ablation ladder |
-| G2 | Single small model (Qwen3-8B, thinking off for main runs). We cannot tell whether the failures are "LLMs" or "this 8B model". | **Critical** | §2, §3 add qwen3:32b |
+| G2 | Single small model (Qwen3-8B, thinking off for main runs). We cannot tell whether the failures are "LLMs" or "this 8B model". | **Critical** | §2, §3 add a hosted Qwen3 |
 | G3 | No untouched real-data holdout: all 38 Tübingen labels were opened, and the docs say "no untouched eligible holdout remained". | **Critical** | §3 Sachs |
 | G4 | Tübingen labels are not intervention-verified. | High | §3 Sachs has intervention-backed edges |
 | G5 | In E4 the LLM copied ANM on 38/38, so the LLM added **zero** value over ANM-only. The report must say this plainly and test one fix (warning or thinking). | High | §3 condition E4w (P1) |
@@ -62,7 +61,7 @@ These are the questions the professor or TA will ask, and where each one gets an
 | G9 | Repo hygiene: two READMEs (`README.md`, `readme_new.md`); work lives on a `codex/...` branch; the report draft `report/CausalBridge-final.md` is jargon-heavy and dated Nov 20. | Medium | §6 |
 | G10 | The checker validates citations, not causal truth. We could add an answer-form check (a "does X increase Y?" question must receive a sign answer). This is cheap and fixes the G006_sign_complete failure class. | Medium | §2 (P1) |
 
-## 1. Freeze the protocol (tonight). Owner: Arunima (writes it); all five sign off in the group chat
+## 1. Freeze the protocol (tonight, Mon Dec 7). Owner: Arunima (writes it); all five sign off in the group chat
 **New file:** `docs/research/final-protocol.md`, committed **before** any run. It must contain:
 - **Track A hypotheses:**
   - HA1: fixing the interface (prompt v2 + abstaining after the tool) raises correct-answer yield on answerable holdout questions versus prompt v1.
@@ -70,10 +69,11 @@ These are the questions the professor or TA will ask, and where each one gets an
   - Safety constraint: at most 1 released answer on unanswerable questions per condition.
 - **Track B hypotheses:**
   - HB1: on Sachs, E4 (with ANM) does not lower wrong-answer yield versus E3.
-  - HB2: the 32B model departs from ANM's arrow more often than the 8B model.
+  - HB2: the hosted Qwen3 departs from ANM's arrow more often than the 8B model.
   - HB3 (P1): the warning condition E4w lowers wrong-answer yield versus E4.
 - **Primary metrics** (already defined in the midterm, so do not invent new ones): correct-answer yield, wrong-answer yield, coverage, selective risk (wrong answers ÷ answers given), and abstention on unanswerable questions. Execution errors are counted separately.
-- **Fixed settings:** temperature 0, seed 261; thinking off/on as listed; token budgets (Track A 8192/1024, raised to 4096 output tokens when thinking is on); ANM config = the existing 512-row config with threshold 0.001, **unchanged**.
+- **Stronger model:** name the exact hosted model, provider and model ID here **before** any run (the midterm promised a model chosen in advance).
+- **Fixed settings:** temperature 0, seed 261 (where the API supports seeds); thinking off/on as listed; token budgets (Track A 8192/1024, raised to 4096 output tokens when thinking is on); ANM config = the existing 512-row config with threshold 0.001, **unchanged**.
 - **Dev/test rule:** G001–G010 and all Tübingen pairs are development only. Prompt v2 may be tuned on G001–G010 and nothing else.
 - **Required SHA-256 hashes:** the holdout cases file, the oracle file, and the Sachs roster/label file.
 
@@ -97,33 +97,39 @@ These are the questions the professor or TA will ask, and where each one gets an
 - `src/causalbridge/llm/tool_planner.py`: `canonical_proposal()`, used with `tool_selection="canonical"`, which picks the tool from `CANONICAL_OPERATION`. This is an ablation rung: the LLM only parses the question, and code plans the tool call.
 - `src/causalbridge/verifier/contracts.py` (P1, G10): reject a final answer whose *form* does not match the question's form. For example, a numeric probability returned for a direction question is rejected. Use the type the parser assigned to the original question.
 - `src/causalbridge/cli.py`: add flags `--prompt-version`, `--abstain-stage`, `--tool-selection canonical`, `--gold-queries` (oracle query, which already exists via `run(query=...)` as `public_query_spec`).
-- **New configs:** `configs/track-a-v2-{8b,8b-think,32b,32b-think}.json`.
+- **New API client** (not built yet): `src/causalbridge/llm/api_client.py`, a new file next to the Ollama client in `client.py`. It calls an OpenAI-compatible chat endpoint with the same JSON schema the pipeline already sends, temperature 0, and reads the key from an environment variable (`CAUSALBRIDGE_API_KEY`), which is **never committed**. It saves the provider's model ID and response IDs in each trace. Add one config `configs/track-a-v2-api.json` and a `--backend`-style switch in the CLI.
+- **New configs:** `configs/track-a-v2-{8b,8b-think}.json` (the 32B configs in the patch are no longer used).
 - **New scripts:** `scripts/run_track_a_ladder.sh` (runs R0–R5, O1, O2) and `scripts/analyze_track_a_ablation.py` (still to write).
-- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built and included as `next-steps-plan/Track_A_v2_code.patch` (not yet applied to the code). The answer-form check in `contracts.py` is not done yet.
+- **Status (Dec 7):** prompt v2, `abstain_stage`, `tool_selection`, CLI flags, configs, ladder script and tests are built and included as `next-steps-plan/Track_A_v2_code.patch` (not yet applied to the code). The API client and the answer-form check in `contracts.py` are not done yet.
 
 ### 2c. Ablation ladder on the holdout. Runs: **Vaishak**. Analysis: **Arunima**
-Each rung changes one thing, so each difference has a clear cause.
+Each rung changes one thing, so each difference has a clear cause. **Core rungs (must run): R0, R2, O1, R4.** R1, R3, O2 and R5 are extras, run only if time allows.
 
 | Rung | Prompt | Abstain | Model / think | What the step from the previous rung isolates |
 |---|---|---|---|---|
-| R0 | v1 | plan | 8B / off | Replicates the original setup on fresh questions |
+| **R0** | v1 | plan | 8B / off | Replicates the original setup on fresh questions |
 | R1 | v2 | plan | 8B / off | Effect of the prompt wording alone |
-| R2 | v2 | after_check | 8B / off | Effect of the abstention protocol |
+| **R2** | v2 | after_check | 8B / off | Effect of the abstention protocol (together with R1) |
 | R3 | v2 | after_check | 8B / **on** | Effect of reasoning (thinking) |
-| R4 | v2 | after_check | **32B** / off | Effect of model size |
-| R5 | v2 | after_check | 32B / on | Best configuration |
-| O1 | **gold query** given | after_check | 8B / off | Upper bound if question parsing were perfect |
+| **R4** | v2 | after_check | **hosted Qwen3** / off | Effect of model size |
+| R5 | v2 | after_check | hosted Qwen3 / on | Best configuration |
+| **O1** | **gold query** given | after_check | 8B / off | Upper bound if question parsing were perfect |
 | O2 | v2 parse + **code chooses tool** | after_check | 8B / off | Shows whether the remaining errors come from parsing or from planning |
 
-- **Cost:** 8B ≈ 11 s per question, so about 20 min per rung for 100 questions; 32B is roughly 1 hour per rung. **Start R0–R3, O1, and O2 on Monday morning, then run R4 and R5.**
+- **Cost:** 8B ≈ 11 s per question, so about 20 min per rung for 100 questions. The hosted model is a few hundred API calls per rung, so cents to a few dollars in total. **Run R0, R2 and O1 locally Tuesday morning while R4 runs on the API.**
 - **Deliverables:**
   - **Table A** (one row per rung): correct yield on answerable, wrong releases, abstention on unanswerable, execution errors, and the tool-ran rate.
   - **Figure A**: a stacked bar per rung.
   - Optionally, rerun R2 on the old G001–G010 to show the fix on the original set, labelled **"dev, not evidence"**.
 
+**How to score it honestly:**
+- **Same wording vs reworded.** The v2 prompt's examples have the same shape as the original question templates. Report scores on same-template questions and on reworded questions separately; the reworded score is the real test.
+- **Say where abstentions come from.** With `after_check`, correct abstentions on unanswerable questions come from the code's evidence check, not the model. Report this split, so it is clear the LLM's job is to read the question and report the tool's answer.
+- **Small numbers.** About 100 questions (≈60 answerable): compare rungs question by question on the same items (paired counts), and write "suggests", not "improves", unless the interval excludes 0.
+
 **How to report either outcome:**
 - If R2/R5 fixes Track A: "The original failure was mainly an interface failure. A tool is only as reliable as the contract between the model and the tool." This is still a responsible-AI finding.
-- If it does not: "Even with a corrected interface and a 4× larger model, ..."
+- If it does not: "Even with a corrected interface and a much larger model from the same family, ..."
 
 **Either way, this subsection answers the TA's question directly and turns a 1/29 result into a mechanism-level result.**
 
@@ -131,20 +137,20 @@ Each rung changes one thing, so each difference has a clear cause.
 
 ### 3a. Sachs roster. Owner: **Faizah**
 - **Data:** the observational CD3/CD28 condition (853 rows, 11 proteins). Use the public file, record its source URL, and hash it. Do **not** mix in the interventional conditions.
-- **Labels:** directed edges in the Sachs et al. (2005) consensus network that connect a pair directly. Exclude reported feedback or two-way pairs. That leaves about 15–17 pairs. Document every inclusion and exclusion in `data/sachs/README.md`.
+- **Labels:** directed edges in the Sachs et al. (2005) consensus network that connect a pair directly **and are confirmed by the paper's interventions**. Exclude disputed edges and reported feedback or two-way pairs. That leaves about 15–17 pairs. Document every inclusion and exclusion in `data/sachs/README.md`.
 - **Files:** `src/causalbridge/discovery/sachs.py` (loader, mirroring `loader.py`); `data/sachs/roster.json` (frozen, hashed); a short eligibility note.
 - **Must flag in the report:**
   - **Memorization risk.** The Sachs network is well known, so E1 (names only) may simply recall it. E2 (anonymous data) controls for this, and the E1-vs-E2 gap becomes a finding.
-  - **Model mismatch.** Protein signalling has feedback loops and noise that may break ANM's assumptions. That is consistent with Diagnostic 1.
+  - **Model mismatch.** Protein levels are heavily skewed, and signalling has feedback loops, both of which break ANM's assumptions. Expect ANM to do only modestly and say so; that is consistent with Diagnostic 1.
 
 ### 3b. Frozen ANM on Sachs. Owner: **Anish**
 - Run `causalbridge anm-run` with the existing frozen config (no retuning) on every roster pair, and save the request and result artifacts.
 - Pre-register the noise-spread check you already prototyped (`evaluation/anm_real_noise.py`). Report how many Sachs pairs violate the equal-noise assumption, and whether ANM is more often wrong on those pairs. Use descriptive counts only. This links Diagnostic 1 to new real data.
 - **Output:** `artifacts/final-delivery/sachs/anm/`.
 
-### 3c. Packages and runs. Owner: **Kris** (packages and runner), **Vaishak** (live model server)
+### 3c. Packages and runs. Owner: **Kris** (packages and runner), **Vaishak** (live model runs)
 - Build E1–E4 for Sachs pairs with `discovery/evidence.py` / `study.py`. Use the same orientation rules and row display.
-- Run E1–E4 × S0 (S1/S2 only if time) on **8B think-off, 8B think-on, and 32B think-off**. That is about 17 × 4 × 3 ≈ 204 calls, which is cheap.
+- Run E1–E4 × S0 (S1/S2 only if time) on **8B think-off and the hosted Qwen3 think-off** (8B think-on only if time). That is about 17 × 4 × 2 ≈ 136 calls, which is cheap.
 - **P1:** an `E4w` arm (ANM + "check the assumption" warning), using the exact wording from the cue study v3.
 - **P1 fixes** (only if they land before the Monday runs, and noted as protocol changes):
   - `llm/predictor.py`: stop requiring the model to copy `package_digest`; inject it in code (D1016).
@@ -195,20 +201,21 @@ Each rung changes one thing, so each difference has a clear cause.
 - **README "Reproduce in 3 commands":**
   1. `uv sync`
   2. `bash scripts/verify-final.sh` (replays saved results, no model calls)
-  3. One command per new experiment (live runs, Ollama required)
+  3. One command per new experiment (live runs: Ollama for the 8B, an API key for the hosted model)
 - Make `scripts/verify-final.sh` also check the hashes of the holdout, the Sachs roster, and the new artifacts. CI (`.github/workflows/ci.yml`) must pass.
-- Commit raw outputs (gzipped, as was done for Track A traces) along with their configs and the model digests reported by `ollama show`.
+- Commit raw outputs (gzipped, as was done for Track A traces) along with their configs, the model digests reported by `ollama show`, and the hosted model's provider, model ID and run date. Note in the README that a hosted model can change over time, so a fresh API rerun may not match exactly; the saved outputs are the record.
 
 ## 7. Risks and fallbacks
 | Risk | Fallback |
 |---|---|
-| No GPU for 32B by Monday noon | Use `qwen3:14b`. If that fails too, report 8B think-on as the "stronger reasoning" arm and say so plainly. |
+| Hosted Qwen3 unavailable, rate-limited, or no strict JSON output | Switch to another provider hosting the same model, then to hosted Qwen3-32B. If no API works by Tue noon, report 8B think-on as the "stronger reasoning" arm and say so plainly. |
+| API key or cost | Whoever runs it uses their own key (never committed). Total cost should be a few dollars; set a spending cap. |
 | Sachs pair extraction is contentious | Use only pairs with direct edges and sources everyone agrees on. Fewer pairs is acceptable; report the exact number. |
 | The v2 prompt still fails | That is still a result. The O1/O2 rungs show which stage fails. |
 | A run is still going at the results freeze | Leave it out. Never put partial runs in the tables. |
 | Page overflow | Cut D2/D3 detail first, then trim the related work. Keep Table A, Table B, and the witness example. |
 
 ## 8. Open decisions for the team today
-1. Which GPU or machine hosts `qwen3:32b`? (Vaishak, by 8 pm Sunday)
+1. Which hosted model and provider, and whose API key? (Vaishak + Arunima, by tonight, Mon Dec 7)
 2. The exact due date and time, and whether an appendix is allowed beyond 4 pages. (Check Canvas; Arunima)
-3. Is P1 (the E4w warning arm and checker fixes) in scope? This is decided by Monday noon, based on progress on the P0 work.
+3. Is P1 (the E4w warning arm and checker fixes) in scope? Default: **no**, unless the core runs finish by Tuesday noon.
