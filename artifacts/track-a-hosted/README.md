@@ -22,7 +22,7 @@ The step-4 decisions were recorded at 14:15 on Dec 8 (`data/holdout/README.md`).
 - **`luna-strict`** (config at 15:11): a rerun of the same frozen questions with OpenAI's strict format mode on. Strict mode fixes response formatting, not answers. Its R2 result (87/90 right) is a rerun with the format fix, not the frozen main result.
 - **The second reading** (18:34–18:52): enforcing it offline, with `luna-strict` reading for Grok, is an exploratory comparison. The reader was chosen after seeing the readings.
 
-The 60 unanswerable questions stay correctly refused throughout.
+None of the 60 unanswerable questions is ever answered, in any setup. Where "Correctly refused" is below 60 (`luna` R0, R2 and O1, and `luna-strict` R0), the rest ended in a format error rather than a refusal.
 
 Format errors: in the `luna` runs OpenAI's strict format mode was off, and about 1 in 6 replies on R2/O1/O2 did not match the required format (`execution_error`). `luna-strict` reruns the same questions with strict mode on (code in #24); it had 1 format error in 1,800 questions.
 
@@ -68,7 +68,7 @@ Step 4 results (mean of 3 runs; 90 answerable, 60 unanswerable questions; check 
 | luna-strict R2 | luna-strict | 87.0 | 1.0 | 0.0 | 0.0 |
 | luna-strict R2 | grok | 76.0 | 1.0 | 0.0 | 11.0 |
 
-All 60 unanswerable questions stay correctly refused in every row. The script prints the full table (also `luna`, O2).
+No unanswerable question is answered in any row; the `luna-strict` R0 rows refuse 59.7 of 60, with the rest ending in a format error. The script prints the full table (also `luna`, O2).
 
 ## Question check enforced (step 4)
 
