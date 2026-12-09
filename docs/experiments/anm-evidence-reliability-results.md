@@ -5,8 +5,9 @@ cost of correct answers and coverage. On Causal Chambers, it removed a correct
 answer and prevented no errors. On the synthetic controlled mechanisms, it
 withheld 8 wrong and 5 correct directions. It caught the noise-spread violations
 it is designed to detect (multiplicative and heteroscedastic noise). It also
-withheld every near-deterministic correct answer and kept the post-nonlinear,
-measurement-error and serial-dependence errors. The simple policy does not
+withheld every near-deterministic correct answer. It retained all post-nonlinear
+and measurement-error wrong directions and four of five serial-dependence wrong
+directions. The simple policy does not
 establish an improvement in causal reliability. It trades coverage for fewer
 wrong releases, and it only targets one assumption failure.
 
@@ -75,8 +76,9 @@ arrow, P = policy abstention.
 
 The check withheld nothing where the additive-noise assumptions hold (S001–S003,
 S015). It removed most errors caused by changing noise spread (S004, S005). It
-did not detect post-nonlinear distortion, measurement error, or serial
-dependence, which leave the residual spread roughly constant. On S010, where
+retained all five wrong directions in each of the post-nonlinear and
+measurement-error mechanisms and withheld one of five wrong directions in the
+serial-dependence mechanism. On S010, where
 there is very little noise, it withheld five correct answers. A flag means the
 estimated residual spread changes. It is not a general test of whether an ANM
 direction is reliable.
@@ -118,16 +120,15 @@ sensor values are quantized, so many sampled rows are exact duplicates. Their
 residual differences can be exactly zero on one machine and about 1e-16 on
 another, which moves the median-positive-distance HSIC bandwidth. The refitted
 score can then differ from the saved one by up to about 1%. When this happens,
-`prepare` checks the refitted residuals against the saved record and recomputes
-the scores with the saved bandwidths, which must match exactly. The frozen ANM
-and the original reconstruction check are unchanged. Re-preparing from the
-saved attempts on Apple Silicon reproduced both evidence arms and case results.
-A fresh run without `--attempts` gave the same Chambers decisions, p-values and
-policy actions. For synthetic or another new suite, omit `--attempts`. Preparation then saves
-the originals in `BUNDLE/anm`. The saved outputs were generated with the Python
-and NumPy versions listed in their manifests. On another machine, the evidence
-arms, decisions, p-values and case results match, but floating-point values in
-`audit.json`, and therefore the manifest hashes, can differ in the last digits.
+`prepare` verifies the refitted residual mean and standard deviation against
+the saved record. It recomputes HSIC with the saved bandwidths and compares the
+scores using relative tolerance `1e-9` and absolute tolerance `1e-12`.
+Re-preparing from saved attempts on the tested Apple Silicon setup reproduced
+both evidence arms and case results. A fresh run without `--attempts` on that
+setup gave the same Chambers decisions, p-values and policy actions. For the
+synthetic suite or another new suite, omit `--attempts` to save the originals in
+`BUNDLE/anm`. The manifests record the Python and NumPy versions. Cross-machine
+replay can produce small differences in `audit.json` and its manifest hashes.
 
 | Path within each suite output | Contents |
 |---|---|
