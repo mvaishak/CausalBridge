@@ -1,0 +1,233 @@
+{
+  "version": "controlled-suite-runtime-v1",
+  "suite": "causal-chambers-lt-v1",
+  "case_id_base": 4000,
+  "mapping_seed": 261,
+  "minimum_rows": 100,
+  "cases": [
+    {
+      "name": "chambers-C01",
+      "file": "chambers-C01.txt",
+      "sha256": "fa97ee4be0295ccb688c358e4f60e43cf6ecc6ede58aa34a16158e4aa7a554be",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Current drawn by the light source",
+          "unit": "sensor reading (device units)"
+        },
+        {
+          "name": "Red light-source brightness setting",
+          "unit": "integer level"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C02",
+      "file": "chambers-C02.txt",
+      "sha256": "fbebc4c7d5177cdbb3002915211d6117cd00b5601bae31cc47f6f24b43db3a61",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Current drawn by the light source",
+          "unit": "sensor reading (device units)"
+        },
+        {
+          "name": "Green light-source brightness setting",
+          "unit": "integer level"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C03",
+      "file": "chambers-C03.txt",
+      "sha256": "283a24c75b8c49cd1ff9c3a7588aca53e8c536ff07f9038136b8d7590a550eca",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Blue light-source brightness setting",
+          "unit": "integer level"
+        },
+        {
+          "name": "Current drawn by the light source",
+          "unit": "sensor reading (device units)"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C04",
+      "file": "chambers-C04.txt",
+      "sha256": "c107c53ea7bc6240887031d306ce3c9f5bf989d8d6cfe6e6f70926fa11978304",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Measured angle of polarizer 1",
+          "unit": "sensor reading (device units)"
+        },
+        {
+          "name": "Polarizer 1 angle setting",
+          "unit": "degrees"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C05",
+      "file": "chambers-C05.txt",
+      "sha256": "612bf3556d103259675c19a1071e05ba15cb4cb193ac6da3ffefb16c65423fe0",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Measured angle of polarizer 2",
+          "unit": "sensor reading (device units)"
+        },
+        {
+          "name": "Polarizer 2 angle setting",
+          "unit": "degrees"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C06",
+      "file": "chambers-C06.txt",
+      "sha256": "469aab20cb1c30234e75d38bbaf135879c715890eaf1f1f4ed23ac1032be6cb5",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Infrared light reading, sensor 1 (before the polarizers)",
+          "unit": "sensor reading (device units)"
+        },
+        {
+          "name": "Red light-source brightness setting",
+          "unit": "integer level"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C07",
+      "file": "chambers-C07.txt",
+      "sha256": "e443067cc3fb531255d5599fbac732df17427774aab9e7304dd3022a81277813",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Blue light-source brightness setting",
+          "unit": "integer level"
+        },
+        {
+          "name": "Visible light reading, sensor 1 (before the polarizers)",
+          "unit": "sensor reading (device units)"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C08",
+      "file": "chambers-C08.txt",
+      "sha256": "d0a0a8e9473960e9760afed4bb9752846ef18e95f881739625f708cba379e65e",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Polarizer 1 angle setting",
+          "unit": "degrees"
+        },
+        {
+          "name": "Infrared light reading, sensor 3 (after the polarizers)",
+          "unit": "sensor reading (device units)"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C09",
+      "file": "chambers-C09.txt",
+      "sha256": "c81d05283df919bdc49b95e92a5cb8401466493f75993fb5fe5438f493bbd894",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Polarizer 2 angle setting",
+          "unit": "degrees"
+        },
+        {
+          "name": "Visible light reading, sensor 3 (after the polarizers)",
+          "unit": "sensor reading (device units)"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C10",
+      "file": "chambers-C10.txt",
+      "sha256": "8076d5bf89c6edf7819927453492a49033576b29cc307265ae1477d9fe7b018d",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Brightness of LED 1 beside sensor 1",
+          "unit": "integer level"
+        },
+        {
+          "name": "Infrared light reading, sensor 1 (before the polarizers)",
+          "unit": "sensor reading (device units)"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C11",
+      "file": "chambers-C11.txt",
+      "sha256": "446a39c5e80351d14b32b2b4ed36c4d3bee98775fcf8b2655b5f902a1bc1555c",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Infrared light reading, sensor 3 (after the polarizers)",
+          "unit": "sensor reading (device units)"
+        },
+        {
+          "name": "Brightness of LED 1 beside sensor 3",
+          "unit": "integer level"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C12",
+      "file": "chambers-C12.txt",
+      "sha256": "6443272340a5108dabf16fe54591abe2ae1aa8cc4b373cd5166d0ea9d8d7606f",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Infrared light reading, sensor 2 (between the polarizers)",
+          "unit": "sensor reading (device units)"
+        },
+        {
+          "name": "Infrared light reading, sensor 1 (before the polarizers)",
+          "unit": "sensor reading (device units)"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C13",
+      "file": "chambers-C13.txt",
+      "sha256": "b8b8b1871064dd7be5752b50ab8e1d444a3417ca230d4f00aeb3e71ed3ffb302",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Current drawn by the light source",
+          "unit": "sensor reading (device units)"
+        },
+        {
+          "name": "Visible light reading, sensor 1 (before the polarizers)",
+          "unit": "sensor reading (device units)"
+        }
+      ]
+    },
+    {
+      "name": "chambers-C14",
+      "file": "chambers-C14.txt",
+      "sha256": "35d9363db8382384b438c75d0cfbf9f7a2c86fa93061eebdbabd6117ae0715d9",
+      "row_count": 1000,
+      "variables": [
+        {
+          "name": "Polarizer 1 angle setting",
+          "unit": "degrees"
+        },
+        {
+          "name": "Red light-source brightness setting",
+          "unit": "integer level"
+        }
+      ]
+    }
+  ]
+}

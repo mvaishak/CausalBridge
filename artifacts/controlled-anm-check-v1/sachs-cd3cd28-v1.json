@@ -1,0 +1,280 @@
+{
+  "suite": "sachs-cd3cd28-v1",
+  "frozen_config": "configs/final-track-b-integrated-38.json",
+  "threshold": 0.001,
+  "case_count": 14,
+  "outcome_counts": {
+    "abstain": 5,
+    "correct": 2,
+    "wrong": 7
+  },
+  "flagged": [],
+  "cases": [
+    {
+      "case_id": "D3010",
+      "suite_case": "sachs-Mek-Erk",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.023930477603929717,
+      "score_ab": 0.0017218370376525045,
+      "score_ba": 0.02565231464158222,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3009",
+      "suite_case": "sachs-PIP3-PIP2",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.010807447346811796,
+      "score_ab": 0.001662400795445468,
+      "score_ba": 0.012469848142257264,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3001",
+      "suite_case": "sachs-PKA-Akt",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0006086260938719945,
+      "score_ab": 0.006612160063964807,
+      "score_ba": 0.007220786157836802,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3003",
+      "suite_case": "sachs-PKA-Erk",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.002816472347561152,
+      "score_ab": 0.012544072270780828,
+      "score_ba": 0.009727599923219676,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3007",
+      "suite_case": "sachs-PKA-Jnk",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -7.208320347190916e-06,
+      "score_ab": 0.0028705366513818607,
+      "score_ba": 0.0028633283310346698,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3005",
+      "suite_case": "sachs-PKA-Mek",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0011549601765660567,
+      "score_ab": 0.0016593954917602644,
+      "score_ba": 0.002814355668326321,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3013",
+      "suite_case": "sachs-PKA-P38",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.0020280064045202534,
+      "score_ab": 0.003211704518713908,
+      "score_ba": 0.0011836981141936545,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3011",
+      "suite_case": "sachs-PKA-Raf",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0005791304272374036,
+      "score_ab": 0.0012699952776300837,
+      "score_ba": 0.0018491257048674874,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3004",
+      "suite_case": "sachs-PKC-Jnk",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.010895913868328385,
+      "score_ab": 0.004571982829921108,
+      "score_ba": 0.015467896698249493,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3008",
+      "suite_case": "sachs-PKC-Mek",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.0007299091786779578,
+      "score_ab": 0.0012951094842444317,
+      "score_ba": 0.0005652003055664739,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3012",
+      "suite_case": "sachs-PKC-P38",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.0020587661834832087,
+      "score_ab": 0.004772897575482176,
+      "score_ba": 0.002714131391998967,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3002",
+      "suite_case": "sachs-PKC-Raf",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0002979787453068839,
+      "score_ab": 0.002142788841872148,
+      "score_ba": 0.002440767587179032,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3000",
+      "suite_case": "sachs-Plcg-PIP2",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.00391221212327575,
+      "score_ab": 0.0054485736366440595,
+      "score_ba": 0.0015363615133683096,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D3006",
+      "suite_case": "sachs-Raf-Mek",
+      "source_group": "sachs-cd3cd28",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.008478574547772646,
+      "score_ab": 0.003162393066300193,
+      "score_ba": 0.011640967614072838,
+      "method_rows": 512
+    }
+  ]
+}
