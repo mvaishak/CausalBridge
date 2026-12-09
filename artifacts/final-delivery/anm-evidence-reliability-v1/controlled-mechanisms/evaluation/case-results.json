@@ -1,0 +1,682 @@
+[
+  {
+    "case_id": "D2019",
+    "case": "S001-d1",
+    "source_group": "S001",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2038",
+    "case": "S001-d2",
+    "source_group": "S001",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2051",
+    "case": "S001-d3",
+    "source_group": "S001",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2079",
+    "case": "S001-d4",
+    "source_group": "S001",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2016",
+    "case": "S001-d5",
+    "source_group": "S001",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2062",
+    "case": "S002-d1",
+    "source_group": "S002",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2080",
+    "case": "S002-d2",
+    "source_group": "S002",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2006",
+    "case": "S002-d3",
+    "source_group": "S002",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2000",
+    "case": "S002-d4",
+    "source_group": "S002",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2039",
+    "case": "S002-d5",
+    "source_group": "S002",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2047",
+    "case": "S003-d1",
+    "source_group": "S003",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2063",
+    "case": "S003-d2",
+    "source_group": "S003",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2058",
+    "case": "S003-d3",
+    "source_group": "S003",
+    "reference_ab": "A_to_B",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2011",
+    "case": "S003-d4",
+    "source_group": "S003",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2067",
+    "case": "S003-d5",
+    "source_group": "S003",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2070",
+    "case": "S004-d1",
+    "source_group": "S004",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2074",
+    "case": "S004-d2",
+    "source_group": "S004",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2073",
+    "case": "S004-d3",
+    "source_group": "S004",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2061",
+    "case": "S004-d4",
+    "source_group": "S004",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2012",
+    "case": "S004-d5",
+    "source_group": "S004",
+    "reference_ab": "B_to_A",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2040",
+    "case": "S005-d1",
+    "source_group": "S005",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2008",
+    "case": "S005-d2",
+    "source_group": "S005",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2068",
+    "case": "S005-d3",
+    "source_group": "S005",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2056",
+    "case": "S005-d4",
+    "source_group": "S005",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2024",
+    "case": "S005-d5",
+    "source_group": "S005",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2042",
+    "case": "S006-d1",
+    "source_group": "S006",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2048",
+    "case": "S006-d2",
+    "source_group": "S006",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2034",
+    "case": "S006-d3",
+    "source_group": "S006",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2043",
+    "case": "S006-d4",
+    "source_group": "S006",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2005",
+    "case": "S006-d5",
+    "source_group": "S006",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2020",
+    "case": "S007-d1",
+    "source_group": "S007",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "released_without_reference"
+  },
+  {
+    "case_id": "D2081",
+    "case": "S007-d2",
+    "source_group": "S007",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2052",
+    "case": "S007-d3",
+    "source_group": "S007",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2013",
+    "case": "S007-d4",
+    "source_group": "S007",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2025",
+    "case": "S007-d5",
+    "source_group": "S007",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "released_without_reference"
+  },
+  {
+    "case_id": "D2032",
+    "case": "S008-d1",
+    "source_group": "S008",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2014",
+    "case": "S008-d2",
+    "source_group": "S008",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2017",
+    "case": "S008-d3",
+    "source_group": "S008",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2021",
+    "case": "S008-d4",
+    "source_group": "S008",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "released_without_reference"
+  },
+  {
+    "case_id": "D2041",
+    "case": "S008-d5",
+    "source_group": "S008",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2026",
+    "case": "S009-d1",
+    "source_group": "S009",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2060",
+    "case": "S009-d2",
+    "source_group": "S009",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2082",
+    "case": "S009-d3",
+    "source_group": "S009",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2046",
+    "case": "S009-d4",
+    "source_group": "S009",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2037",
+    "case": "S009-d5",
+    "source_group": "S009",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2072",
+    "case": "S010-d1",
+    "source_group": "S010",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2066",
+    "case": "S010-d2",
+    "source_group": "S010",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2028",
+    "case": "S010-d3",
+    "source_group": "S010",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2018",
+    "case": "S010-d4",
+    "source_group": "S010",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2049",
+    "case": "S010-d5",
+    "source_group": "S010",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2057",
+    "case": "S011-d1",
+    "source_group": "S011",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2065",
+    "case": "S011-d2",
+    "source_group": "S011",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2002",
+    "case": "S011-d3",
+    "source_group": "S011",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "released_without_reference"
+  },
+  {
+    "case_id": "D2007",
+    "case": "S011-d4",
+    "source_group": "S011",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2064",
+    "case": "S011-d5",
+    "source_group": "S011",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2044",
+    "case": "S012-d1",
+    "source_group": "S012",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "released_without_reference"
+  },
+  {
+    "case_id": "D2053",
+    "case": "S012-d2",
+    "source_group": "S012",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2035",
+    "case": "S012-d3",
+    "source_group": "S012",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2071",
+    "case": "S012-d4",
+    "source_group": "S012",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2045",
+    "case": "S012-d5",
+    "source_group": "S012",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "released_without_reference"
+  },
+  {
+    "case_id": "D2009",
+    "case": "S013-d1",
+    "source_group": "S013",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2001",
+    "case": "S013-d2",
+    "source_group": "S013",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2027",
+    "case": "S013-d3",
+    "source_group": "S013",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "released_without_reference"
+  },
+  {
+    "case_id": "D2083",
+    "case": "S013-d4",
+    "source_group": "S013",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "released_without_reference"
+  },
+  {
+    "case_id": "D2029",
+    "case": "S013-d5",
+    "source_group": "S013",
+    "reference_ab": null,
+    "unchanged": "released_without_reference",
+    "assessed": "released_without_reference"
+  },
+  {
+    "case_id": "D2036",
+    "case": "S014-d1",
+    "source_group": "S014",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2010",
+    "case": "S014-d2",
+    "source_group": "S014",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2015",
+    "case": "S014-d3",
+    "source_group": "S014",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2084",
+    "case": "S014-d4",
+    "source_group": "S014",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2076",
+    "case": "S014-d5",
+    "source_group": "S014",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2077",
+    "case": "S015-d1",
+    "source_group": "S015",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2031",
+    "case": "S015-d2",
+    "source_group": "S015",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2030",
+    "case": "S015-d3",
+    "source_group": "S015",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2054",
+    "case": "S015-d4",
+    "source_group": "S015",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2059",
+    "case": "S015-d5",
+    "source_group": "S015",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D2050",
+    "case": "S016-d1",
+    "source_group": "S016",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2078",
+    "case": "S016-d2",
+    "source_group": "S016",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2023",
+    "case": "S016-d3",
+    "source_group": "S016",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2033",
+    "case": "S016-d4",
+    "source_group": "S016",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D2075",
+    "case": "S016-d5",
+    "source_group": "S016",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D2069",
+    "case": "S017-d1",
+    "source_group": "S017",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2004",
+    "case": "S017-d2",
+    "source_group": "S017",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2022",
+    "case": "S017-d3",
+    "source_group": "S017",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2003",
+    "case": "S017-d4",
+    "source_group": "S017",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D2055",
+    "case": "S017-d5",
+    "source_group": "S017",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  }
+]

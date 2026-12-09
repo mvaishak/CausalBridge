@@ -30,6 +30,9 @@ were flagged. The Sachs fractions among correct and wrong directions were
 similar, and Chambers gave no wrong releases for comparison. The results do not
 support using this check as an automatic filter. A spread flag may reflect
 remaining regression error or data structure as well as changing noise spread.
+The [evidence policy](anm-evidence-reliability-results.md) then tested that
+filter directly, using the ANM-selected direction and no Holm adjustment. It did
+not establish an improvement in reliability.
 
 ## Historical score gap
 
