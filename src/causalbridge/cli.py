@@ -69,6 +69,18 @@ def parser() -> argparse.ArgumentParser:
                 "save the result only; enforce = abstain when they disagree",
             )
             cmd.add_argument(
+                "--second-reading",
+                choices=("off", "record", "enforce"),
+                default="off",
+                help="Read the question a second time in a separate call and compare. "
+                "record = save the result only; enforce = abstain when the readings disagree",
+            )
+            cmd.add_argument(
+                "--second-reading-config",
+                type=Path,
+                help="Model config for the second reading; default is the main model",
+            )
+            cmd.add_argument(
                 "--gold-queries",
                 type=Path,
                 help="JSONL with case_id and query; skips the parse call (ablation O1). "
@@ -175,6 +187,23 @@ def main(argv: list[str] | None = None) -> int:
                     and not os.environ.get(config.api_key_env, "").strip()
                 ):
                     raise ValueError(f"Set the {config.api_key_env} environment variable")
+                reader = None
+                if args.second_reading_config:
+                    reader_config = load_model_config(
+                        args.second_reading_config.read_text(encoding="utf-8")
+                    )
+                    if (
+                        isinstance(reader_config, APIModelConfig)
+                        and not os.environ.get(reader_config.api_key_env, "").strip()
+                    ):
+                        raise ValueError(
+                            f"Set the {reader_config.api_key_env} environment variable"
+                        )
+                    reader = (
+                        APIModel(reader_config)
+                        if isinstance(reader_config, APIModelConfig)
+                        else OllamaModel(reader_config)
+                    )
                 bridge = CausalBridge(
                     APIModel(config) if isinstance(config, APIModelConfig) else OllamaModel(config),
                     CausalEngineBackend() if args.backend == "engine" else ReferenceBackend(),
@@ -184,6 +213,8 @@ def main(argv: list[str] | None = None) -> int:
                     abstain_stage=args.abstain_stage,
                     tool_selection=args.tool_selection,
                     question_check=args.question_check,
+                    second_reading=args.second_reading,
+                    second_reader=reader,
                 )
                 gold = read_gold_queries(args.gold_queries) if args.gold_queries else None
                 with args.input.open(encoding="utf-8") as source:

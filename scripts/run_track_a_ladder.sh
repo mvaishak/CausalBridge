@@ -20,21 +20,33 @@
 # OUTPUT_DIRs (e.g. runs/track-a-pilot/luna/rep1 .. rep3) and report the spread.
 # Every rung records the Fix 3 question check (--question-check record), so
 # scripts/replay_question_check.py scores each rung with and without it, no extra calls.
+# Set SECOND_READER to also record a second, separate reading of each question
+# (--second-reading record): "same" uses the run's own model, or name another model
+# (luna, luna-strict, grok). Scored with and without enforcing it, no extra calls.
 # Existing outputs are never overwritten.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [[ $# -lt 4 ]]; then
-  sed -n '2,26p' "$0"
+  sed -n '2,29p' "$0"
   exit 2
 fi
 model=$1 input=$2 gold=$3 out=$4
 shift 4
-case $model in
-  luna) config=configs/track-a-gpt-5.6-luna.json ;;
-  grok) config=configs/track-a-grok-4.20.json ;;
-  luna-strict) config=configs/track-a-gpt-5.6-luna-strict.json ;;
-  *) echo "MODEL must be luna, luna-strict or grok, not: $model" >&2; exit 2 ;;
+config_for() {
+  case $1 in
+    luna) echo configs/track-a-gpt-5.6-luna.json ;;
+    grok) echo configs/track-a-grok-4.20.json ;;
+    luna-strict) echo configs/track-a-gpt-5.6-luna-strict.json ;;
+    *) echo "MODEL must be luna, luna-strict or grok, not: $1" >&2; exit 2 ;;
+  esac
+}
+config=$(config_for "$model")
+reading=()
+case ${SECOND_READER:-} in
+  "") ;;
+  same) reading=(--second-reading record) ;;
+  *) reading=(--second-reading record --second-reading-config "$(config_for "$SECOND_READER")") ;;
 esac
 rungs=("$@")
 [[ ${#rungs[@]} -eq 0 ]] && rungs=(R0 R2 O1 O2)
@@ -58,6 +70,6 @@ for rung in "${rungs[@]}"; do
   echo "== $model $rung: ${args[*]}"
   # A run that ends with execution_error rows exits 1; keep going and record it.
   cb run --benchmark-rows --input "$input" --output "$out/$rung.jsonl" --config "$config" \
-    "${args[@]}" --question-check record \
+    "${args[@]}" --question-check record ${reading[@]+"${reading[@]}"} \
     | tee "$out/$rung.console.log" || echo "$rung exited with status $?" | tee -a "$out/$rung.console.log"
 done

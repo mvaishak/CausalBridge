@@ -15,6 +15,7 @@ from causalbridge.llm.parser import (
     parse_json,
     plan_messages,
     query_messages,
+    query_messages_v2,
 )
 from causalbridge.llm.tool_planner import canonical_proposal, plan_request
 from causalbridge.schemas import (
@@ -42,6 +43,27 @@ class LLMCall(Record):
 AbstainStage = Literal["plan", "after_check"]
 ToolSelection = Literal["model", "canonical"]
 QuestionCheckMode = Literal["record", "enforce"]
+SecondReadingMode = Literal["off", "record", "enforce"]
+# Fields compared between the two readings of the question.
+READING_FIELDS = (
+    "question_type",
+    "cause",
+    "outcome",
+    "from_value",
+    "to_value",
+    "intervention_value",
+    "adjustment_set",
+)
+
+
+class SecondReading(Record):
+    """An independent second reading of the question, compared with the first."""
+
+    status: Literal["agree", "disagree", "failed"]
+    model: str | None = None
+    query: Query | None = None
+    differences: tuple[str, ...] = ()
+    error: str | None = None
 
 
 class RunTrace(Record):
@@ -53,6 +75,9 @@ class RunTrace(Record):
     plan_abstained: bool | None = None
     question_check_mode: QuestionCheckMode = "record"
     question_check: QuestionCheck | None = None
+    # Defaults keep traces saved before the second reading existed valid.
+    second_reading_mode: SecondReadingMode = "off"
+    second_reading: SecondReading | None = None
     run_id: str = Field(default_factory=lambda: uuid4().hex)
     runtime_case: RuntimeCase
     query_source: str
@@ -74,6 +99,17 @@ class RunTrace(Record):
     output_tokens: int | None = None
 
 
+def compare_readings(first: Query, second: Query, model: str | None = None) -> SecondReading:
+    """Compare two readings of the same question on the fields that change the answer."""
+    differences = tuple(f for f in READING_FIELDS if getattr(first, f) != getattr(second, f))
+    return SecondReading(
+        status="disagree" if differences else "agree",
+        model=model,
+        query=second,
+        differences=differences,
+    )
+
+
 class CausalBridge:
     def __init__(
         self,
@@ -87,6 +123,8 @@ class CausalBridge:
         abstain_stage: AbstainStage = "plan",
         tool_selection: ToolSelection = "model",
         question_check: QuestionCheckMode = "record",
+        second_reading: SecondReadingMode = "off",
+        second_reader: JSONModel | None = None,
     ):
         """Run settings.
 
@@ -101,6 +139,13 @@ class CausalBridge:
             (Fix 3). "record" (default) saves the result in the trace and changes nothing;
             "enforce" abstains as soon as the parse contradicts the question. Unrecognised
             wording never blocks.
+        second_reading: reads the question a second time in a separate call and compares
+            the two readings. "off" (default) skips it; "record" saves the result only;
+            "enforce" abstains when the readings disagree. The second reading always uses
+            the fixed v2 question prompt, whatever prompt_version is, so a weak main prompt
+            is still checked. A failed second call never blocks. Skipped when the query is
+            supplied (gold queries).
+        second_reader: the model for the second reading; defaults to the main model.
         """
         import math
 
@@ -118,6 +163,10 @@ class CausalBridge:
             raise ValueError("question_check must be 'record' or 'enforce'")
         self.abstain_stage, self.tool_selection = abstain_stage, tool_selection
         self.question_check = question_check
+        if second_reading not in ("off", "record", "enforce"):
+            raise ValueError("second_reading must be 'off', 'record' or 'enforce'")
+        self.second_reading = second_reading
+        self.second_reader = second_reader or model
 
     def run(self, case: RuntimeCase, *, query: Query | None = None) -> RunTrace:
         started = perf_counter()
@@ -136,6 +185,7 @@ class CausalBridge:
             abstain_stage=self.abstain_stage,
             tool_selection=self.tool_selection,
             question_check_mode=self.question_check,
+            second_reading_mode=self.second_reading,
         )
         version = self.prompt_version
 
@@ -154,10 +204,10 @@ class CausalBridge:
                 output_tokens=total("output_tokens"),
             )
 
-        def generate(stage, prompt, shape):
+        def generate(stage, prompt, shape, model=None):
             schema = shape.model_json_schema()
             try:
-                generation = self.model.generate(prompt, schema)
+                generation = (model or self.model).generate(prompt, schema)
                 if generation.status != "complete":
                     raise GenerationFailure(generation)
             except Exception as exc:
@@ -178,14 +228,41 @@ class CausalBridge:
             )
             return parse_json(generation.text, shape)
 
+        def read_again(first: Query) -> SecondReading:
+            name = getattr(getattr(self.second_reader, "config", None), "model", None)
+            try:
+                second = generate(
+                    "second_reading", query_messages_v2(case), Query, self.second_reader
+                )
+                second.bind(case)
+            except (RuntimeError, ValueError, ValidationError, TypeError) as exc:
+                return SecondReading(status="failed", model=name, error=str(exc.__cause__ or exc))
+            return compare_readings(first, second, name)
+
         stage = "parse"
         try:
+            read_by_model = query is None
             if query is None:
                 query = generate(stage, query_messages(case, version), Query)
                 state["query"] = query
             query.bind(case)
             checked = check_question(case, query)
             state["question_check"] = checked
+            if self.second_reading != "off" and read_by_model:
+                stage = "second_reading"
+                reread = read_again(query)
+                state["second_reading"] = reread
+                stage = "parse"
+                if self.second_reading == "enforce" and reread.status == "disagree":
+                    return finish(
+                        abstention(
+                            "wrong_operation",
+                            "second_reading_disagrees",
+                            "A second reading of the question gave a different query ("
+                            + ", ".join(reread.differences)
+                            + ").",
+                        )
+                    )
             if self.question_check == "enforce" and checked.status == "mismatch":
                 return finish(
                     abstention(
