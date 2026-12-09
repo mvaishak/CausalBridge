@@ -1,0 +1,281 @@
+[
+  {
+    "condition": "names_only",
+    "n": 17,
+    "counts": {
+      "correct": 14,
+      "wrong": 0,
+      "abstention": 3,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 14,
+        "denominator": 17,
+        "rate": 0.8235294117647058
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 3,
+        "denominator": 17,
+        "rate": 0.17647058823529413
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 14,
+      "denominator": 14,
+      "rate": 1.0
+    },
+    "coverage_before_verification": {
+      "numerator": 14,
+      "denominator": 17,
+      "rate": 0.8235294117647058
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 14,
+      "correct_yield": {
+        "numerator": 14,
+        "denominator": 17,
+        "rate": 0.8235294117647058
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 14,
+        "denominator": 17,
+        "rate": 0.8235294117647058
+      },
+      "directional_accuracy": {
+        "numerator": 14,
+        "denominator": 14,
+        "rate": 1.0
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 5.582,
+        "denominator": 6.081,
+        "rate": 0.9179411281039301
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 0.499,
+        "denominator": 6.081,
+        "rate": 0.08205887189606972
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    }
+  },
+  {
+    "condition": "anonymous_measurements",
+    "n": 17,
+    "counts": {
+      "correct": 0,
+      "wrong": 0,
+      "abstention": 17,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 17,
+        "denominator": 17,
+        "rate": 1.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "coverage_before_verification": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 0,
+      "correct_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "directional_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 6.081,
+        "denominator": 6.081,
+        "rate": 1.0
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    }
+  },
+  {
+    "condition": "names_and_measurements",
+    "n": 17,
+    "counts": {
+      "correct": 16,
+      "wrong": 0,
+      "abstention": 1,
+      "execution_failure": 0
+    },
+    "rates_before_verification": {
+      "correct": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 1,
+        "denominator": 17,
+        "rate": 0.058823529411764705
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "directional_accuracy_before_verification": {
+      "numerator": 16,
+      "denominator": 16,
+      "rate": 1.0
+    },
+    "coverage_before_verification": {
+      "numerator": 16,
+      "denominator": 17,
+      "rate": 0.9411764705882353
+    },
+    "verification_rejection": {
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0
+    },
+    "rejected_underlying": {},
+    "after_verification": {
+      "released": 16,
+      "correct_yield": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 17,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 16,
+        "denominator": 17,
+        "rate": 0.9411764705882353
+      },
+      "directional_accuracy": {
+        "numerator": 16,
+        "denominator": 16,
+        "rate": 1.0
+      }
+    },
+    "benchmark_weighted_yields_before_verification": {
+      "correct": {
+        "numerator": 5.914,
+        "denominator": 6.081,
+        "rate": 0.9725374116099325
+      },
+      "wrong": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      },
+      "abstention": {
+        "numerator": 0.167,
+        "denominator": 6.081,
+        "rate": 0.027462588390067422
+      },
+      "execution_failure": {
+        "numerator": 0,
+        "denominator": 6.081,
+        "rate": 0.0
+      }
+    }
+  }
+]

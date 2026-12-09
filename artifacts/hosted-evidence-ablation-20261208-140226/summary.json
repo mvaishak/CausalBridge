@@ -1,0 +1,10 @@
+{
+  "new_calls": 34,
+  "reused": 17,
+  "responses": 51,
+  "estimated_additional_cost_usd": 0.010309600000000009,
+  "cumulative_estimated_cost_usd": 0.043032600000000004,
+  "authorized_budget_usd": 0.15,
+  "within_budget": true,
+  "checker_rejections": 0
+}

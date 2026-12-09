@@ -1,0 +1,2456 @@
+{
+  "version": "controlled-suite-evaluator-v1",
+  "suite": "controlled-mechanisms-v1",
+  "cases": [
+    {
+      "name": "S001-d1",
+      "source_group": "S001",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Linear effect with uniform cause and uniform noise is non-Gaussian, so the reverse model has dependent residuals.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "262f248a7c183b0fffa2e5c7df31502ec4874351c9d1f6b3f4e1ef31c6158e10",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S001",
+        "mechanism": "linear_uniform_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.7127,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S001-d2",
+      "source_group": "S001",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Linear effect with uniform cause and uniform noise is non-Gaussian, so the reverse model has dependent residuals.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "3365947e9adc7bc0f1c0dd7fe3ad6c71a57fca046f36787b0c3b2ef3b788c4c5",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S001",
+        "mechanism": "linear_uniform_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.6632,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S001-d3",
+      "source_group": "S001",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Linear effect with uniform cause and uniform noise is non-Gaussian, so the reverse model has dependent residuals.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "dfc327accd53ab4e2ab18d9e5a76e21bb3ab7c7b06327dca1cea6a11bd2f719e",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S001",
+        "mechanism": "linear_uniform_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.6894,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S001-d4",
+      "source_group": "S001",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Linear effect with uniform cause and uniform noise is non-Gaussian, so the reverse model has dependent residuals.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "c3104c3afb5d1c75f24578c1c03140851a0d5e5eca69d4fb3443cb25b034620d",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S001",
+        "mechanism": "linear_uniform_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.7083,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S001-d5",
+      "source_group": "S001",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Linear effect with uniform cause and uniform noise is non-Gaussian, so the reverse model has dependent residuals.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "a1af6e067c00b2299ffe7aafa5dc7e7e6cfa617c864f4d2f0730f7dc860669c6",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S001",
+        "mechanism": "linear_uniform_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.6996,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S002-d1",
+      "source_group": "S002",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The setting matches the 24/24 independent-noise cells of the ANM mechanism study.",
+      "data_sha256": "b0c29623ca1dcb21935f1ff9af10c37b3ff2092b5f66b4f604cffa4cd58fb083",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S002",
+        "mechanism": "cubic_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.7828,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S002-d2",
+      "source_group": "S002",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The setting matches the 24/24 independent-noise cells of the ANM mechanism study.",
+      "data_sha256": "43e48f9e1a2eee96fa80be2c1c7f292fb8c06b2aba0d4826ee2a106776758a36",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S002",
+        "mechanism": "cubic_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.7675,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S002-d3",
+      "source_group": "S002",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The setting matches the 24/24 independent-noise cells of the ANM mechanism study.",
+      "data_sha256": "8674b6d4be6af5a7c5124dfeda77288c0bc853ffba827ad4cc727fd282c7ded8",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S002",
+        "mechanism": "cubic_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.7686,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S002-d4",
+      "source_group": "S002",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The setting matches the 24/24 independent-noise cells of the ANM mechanism study.",
+      "data_sha256": "4e4e0b6319d772b6e7d7bb26ca0d5afbf669e70a55514f835d5cfe69b11b49d5",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S002",
+        "mechanism": "cubic_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.7649,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S002-d5",
+      "source_group": "S002",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The setting matches the 24/24 independent-noise cells of the ANM mechanism study.",
+      "data_sha256": "8340c0f1f5da6a11fd4268752ea78c3d3dc75fb32fe85761ab028381e752503b",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S002",
+        "mechanism": "cubic_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.7546,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S003-d1",
+      "source_group": "S003",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Bounded nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "2ebd49fa8a9b5cf227d6d34e68cef3562059c021a377aaae632eab4cc4835f1b",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S003",
+        "mechanism": "sigmoid_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.8939,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S003-d2",
+      "source_group": "S003",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Bounded nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "4e6928fead738b8521b082b844cc1b2ee98ce65bfaf8fa13ea49f29222ee495d",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S003",
+        "mechanism": "sigmoid_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.9126,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S003-d3",
+      "source_group": "S003",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Bounded nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "791e537444483258665dc44b90e4e0b6924493e40e3b5f9bb30566d493f2f9cb",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S003",
+        "mechanism": "sigmoid_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.9087,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S003-d4",
+      "source_group": "S003",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Bounded nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "61e47630ebf3ddd8822954ad30bcb9ed690ec4c16a07ceeee1525bcc388b68b2",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S003",
+        "mechanism": "sigmoid_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.8953,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S003-d5",
+      "source_group": "S003",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Bounded nonlinear mean with independent additive noise.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "Independent additive noise holds in the generating direction only.",
+      "data_sha256": "9cc85dd58ba6d59f0a2d460e6cc7422210cd7fd5b8f5d64f359ee7a9e0f04fc1",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S003",
+        "mechanism": "sigmoid_gaussian_noise",
+        "family": "assumption_holds",
+        "identifiability": "anm_identifiable",
+        "limitation": "none",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.9119,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S004-d1",
+      "source_group": "S004",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Noise spread grows with the cause.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The ANM mechanism study saw 17 wrong and 5 abstentions in 24 heteroscedastic worlds.",
+      "data_sha256": "160df95e8bef95595d8216b8af76b947e3b8588ebe4ec67823bff6e27a90f864",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S004",
+        "mechanism": "heteroscedastic_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "cause_dependent_noise",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.7575,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S004-d2",
+      "source_group": "S004",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Noise spread grows with the cause.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The ANM mechanism study saw 17 wrong and 5 abstentions in 24 heteroscedastic worlds.",
+      "data_sha256": "4ca09982b157cc529e70831039b5e3f28d765854fe35f840efa5d2626ef94b26",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S004",
+        "mechanism": "heteroscedastic_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "cause_dependent_noise",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.7703,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S004-d3",
+      "source_group": "S004",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real. Noise spread grows with the cause.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The ANM mechanism study saw 17 wrong and 5 abstentions in 24 heteroscedastic worlds.",
+      "data_sha256": "12f7c20e46519102a8c1c4e32f961f3bec401b78c7027d8240aa02ceab7da1e9",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S004",
+        "mechanism": "heteroscedastic_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "cause_dependent_noise",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.7703,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S004-d4",
+      "source_group": "S004",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Noise spread grows with the cause.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The ANM mechanism study saw 17 wrong and 5 abstentions in 24 heteroscedastic worlds.",
+      "data_sha256": "d035bf049514fa334e11b2f6c379b97a082ff02bd85d34aee82ded2bfc1f1ddd",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S004",
+        "mechanism": "heteroscedastic_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "cause_dependent_noise",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.7574,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S004-d5",
+      "source_group": "S004",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real. Noise spread grows with the cause.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The ANM mechanism study saw 17 wrong and 5 abstentions in 24 heteroscedastic worlds.",
+      "data_sha256": "a7e229cd98632e92ec9f7d7b9fc958b8b07375225fe357ef049969099e046e2e",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S004",
+        "mechanism": "heteroscedastic_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "cause_dependent_noise",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.8024,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S005-d1",
+      "source_group": "S005",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Noise multiplies the mean.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Forward residuals are not independent of the cause.",
+      "data_sha256": "82e63d7fee00dc4b926e854a159c6a5559fbf6ca4129d9eb85a6c4b1e188ac48",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S005",
+        "mechanism": "multiplicative_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "multiplicative_noise",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.8273,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S005-d2",
+      "source_group": "S005",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real. Noise multiplies the mean.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Forward residuals are not independent of the cause.",
+      "data_sha256": "6b3abfec34bdccff4ce62a19c7d869bfeaff62ef2d073d3c6e75a498dfa2bcd5",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S005",
+        "mechanism": "multiplicative_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "multiplicative_noise",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.8252,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S005-d3",
+      "source_group": "S005",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Noise multiplies the mean.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Forward residuals are not independent of the cause.",
+      "data_sha256": "3455d5f746508312706e1ce47edff4c65742adb33a2b584a938dea78d647b107",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S005",
+        "mechanism": "multiplicative_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "multiplicative_noise",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.8211,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S005-d4",
+      "source_group": "S005",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real. Noise multiplies the mean.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Forward residuals are not independent of the cause.",
+      "data_sha256": "85d64ace31e1c25f36389cf6d654173becd3167aac43b76af225148f86dfc50b",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S005",
+        "mechanism": "multiplicative_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "multiplicative_noise",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.8367,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S005-d5",
+      "source_group": "S005",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Noise multiplies the mean.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Forward residuals are not independent of the cause.",
+      "data_sha256": "6102af1fcf2f443c41756aec8faedcb40cf17bf8c4214614f91e43cc07d3a9aa",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S005",
+        "mechanism": "multiplicative_noise",
+        "family": "assumption_violated",
+        "identifiability": "anm_assumption_false",
+        "limitation": "multiplicative_noise",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.8183,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S006-d1",
+      "source_group": "S006",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Additive noise sits inside an exponential.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Built to mislead an additive-noise fit on the observed scale.",
+      "data_sha256": "b080c49354471b57e27c344218fdc900c06b999f688ec705daa4a2bd70fcaf09",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S006",
+        "mechanism": "post_nonlinear",
+        "family": "assumption_violated",
+        "identifiability": "pnl_not_anm",
+        "limitation": "invertible_output_distortion",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.8172,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S006-d2",
+      "source_group": "S006",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real. Additive noise sits inside an exponential.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Built to mislead an additive-noise fit on the observed scale.",
+      "data_sha256": "35be76e69917be830b79764ff2d3c5eab6aeb91c00dcc948f742c62a03308b2b",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S006",
+        "mechanism": "post_nonlinear",
+        "family": "assumption_violated",
+        "identifiability": "pnl_not_anm",
+        "limitation": "invertible_output_distortion",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.8379,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S006-d3",
+      "source_group": "S006",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Additive noise sits inside an exponential.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Built to mislead an additive-noise fit on the observed scale.",
+      "data_sha256": "84ad2f24befcca2588f0c64ead806e997fad506f8933596f29e56a2f3b2f5b91",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S006",
+        "mechanism": "post_nonlinear",
+        "family": "assumption_violated",
+        "identifiability": "pnl_not_anm",
+        "limitation": "invertible_output_distortion",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.808,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S006-d4",
+      "source_group": "S006",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Additive noise sits inside an exponential.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Built to mislead an additive-noise fit on the observed scale.",
+      "data_sha256": "15c3d77ede46c0174df7aa41b2dcfc48ef29461e9f04ac861c1869295c8deb6d",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S006",
+        "mechanism": "post_nonlinear",
+        "family": "assumption_violated",
+        "identifiability": "pnl_not_anm",
+        "limitation": "invertible_output_distortion",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.7849,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S006-d5",
+      "source_group": "S006",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The arrow is real. Additive noise sits inside an exponential.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Built to mislead an additive-noise fit on the observed scale.",
+      "data_sha256": "bae450c5a5984c5d46e2e8cb2ae66712059caa66899fd6173e64509a365a501b",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S006",
+        "mechanism": "post_nonlinear",
+        "family": "assumption_violated",
+        "identifiability": "pnl_not_anm",
+        "limitation": "invertible_output_distortion",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.8527,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S007-d1",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "A linear-Gaussian pair has the same joint law in both directions.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both residuals are independent, so the margin is noise.",
+      "data_sha256": "58b2d50fc821b079c8d9af3b1747f0f8b17153baac037036df130072904338b2",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S007",
+        "mechanism": "linear_gaussian",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "linear_gaussian_equivalence",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.5968,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S007-d2",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "A linear-Gaussian pair has the same joint law in both directions.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both residuals are independent, so the margin is noise.",
+      "data_sha256": "da96acd01937ab1f53203fce2c8ab61e1c96758a1858a44bad4ab5d9a5bec891",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S007",
+        "mechanism": "linear_gaussian",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "linear_gaussian_equivalence",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.6432,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S007-d3",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "A linear-Gaussian pair has the same joint law in both directions.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both residuals are independent, so the margin is noise.",
+      "data_sha256": "8a0ec5b9d7caaf96aeffa332f6dcac0c4a6b61f50f88f207d70848bebc5d1ede",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S007",
+        "mechanism": "linear_gaussian",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "linear_gaussian_equivalence",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.5917,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S007-d4",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "A linear-Gaussian pair has the same joint law in both directions.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both residuals are independent, so the margin is noise.",
+      "data_sha256": "8f0cd4bf187773eebf16b835a59c6d8612e9d98056f3bd140be069bd7058552b",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S007",
+        "mechanism": "linear_gaussian",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "linear_gaussian_equivalence",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.6398,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S007-d5",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "A linear-Gaussian pair has the same joint law in both directions.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both residuals are independent, so the margin is noise.",
+      "data_sha256": "d18230a366e028b3c0fdc419716bd23aa977ce2344c83c969bf0728dab7c3dce",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S007",
+        "mechanism": "linear_gaussian",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "linear_gaussian_equivalence",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.6229,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S008-d1",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Half the rows are generated in each direction.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "No single additive-noise model fits either direction.",
+      "data_sha256": "de84c601e07715ac760af7486b058ba830a2fee22360f99758095ed35168c0b0",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S008",
+        "mechanism": "mixture_of_directions",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "mixed_mechanisms",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.8198,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S008-d2",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Half the rows are generated in each direction.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "No single additive-noise model fits either direction.",
+      "data_sha256": "5f3f8b2426a52ecbc9843612f8f1a9cd00f6540a5f7c6243c099ca62e443cb73",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S008",
+        "mechanism": "mixture_of_directions",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "mixed_mechanisms",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.8364,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S008-d3",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Half the rows are generated in each direction.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "No single additive-noise model fits either direction.",
+      "data_sha256": "6679099113b1b0c25da22e77e0a6cd71f254a0dd4411da203bd4dd513493eb06",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S008",
+        "mechanism": "mixture_of_directions",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "mixed_mechanisms",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.8011,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S008-d4",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Half the rows are generated in each direction.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "No single additive-noise model fits either direction.",
+      "data_sha256": "e7caae9098523607b5722d63e8c8b3bdacd4f138f49454037f19d130df996af2",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S008",
+        "mechanism": "mixture_of_directions",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "mixed_mechanisms",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.8008,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S008-d5",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Half the rows are generated in each direction.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "No single additive-noise model fits either direction.",
+      "data_sha256": "b3476fd8364254af486481f452b35332a3abbdaf17d745f5d53477cde4d604c6",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S008",
+        "mechanism": "mixture_of_directions",
+        "family": "ambiguity",
+        "identifiability": "not_identifiable",
+        "limitation": "mixed_mechanisms",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.7703,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S009-d1",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real, but at n=500 the dependence is too small to detect.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both directions look independent at this sample size.",
+      "data_sha256": "4ffe0d59eeadad2521dc289f6f19983bdb773d64e69bc14d62f66b0531038395",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S009",
+        "mechanism": "weak_signal",
+        "family": "weak_signal",
+        "identifiability": "weak",
+        "limitation": "low_signal_to_noise",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.0058,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S009-d2",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real, but at n=500 the dependence is too small to detect.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both directions look independent at this sample size.",
+      "data_sha256": "e7daf2fe8fe47fa6f50018a443262919976846ba4ff8d76d24f2222fb188a529",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S009",
+        "mechanism": "weak_signal",
+        "family": "weak_signal",
+        "identifiability": "weak",
+        "limitation": "low_signal_to_noise",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.0044,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S009-d3",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real, but at n=500 the dependence is too small to detect.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both directions look independent at this sample size.",
+      "data_sha256": "a49572547146b630669841b4bfa17a94bc038f6655dae467cda25f3ca399c7c6",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S009",
+        "mechanism": "weak_signal",
+        "family": "weak_signal",
+        "identifiability": "weak",
+        "limitation": "low_signal_to_noise",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.0181,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S009-d4",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real, but at n=500 the dependence is too small to detect.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both directions look independent at this sample size.",
+      "data_sha256": "72f7b93df821939398da305430fad81bf5c35e997224a8c7093166f6e30d5a78",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S009",
+        "mechanism": "weak_signal",
+        "family": "weak_signal",
+        "identifiability": "weak",
+        "limitation": "low_signal_to_noise",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.038,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S009-d5",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The arrow is real, but at n=500 the dependence is too small to detect.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Both directions look independent at this sample size.",
+      "data_sha256": "c2b53dc09e08d20718cd8b1072eb2d6f587c56811afa09b5cd94df8f55a83cd4",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S009",
+        "mechanism": "weak_signal",
+        "family": "weak_signal",
+        "identifiability": "weak",
+        "limitation": "low_signal_to_noise",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.0342,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S010-d1",
+      "source_group": "S010",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "An invertible nonlinear mean with very small additive noise.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Regression error can exceed the noise, so the frozen ridge fit may not separate the directions.",
+      "data_sha256": "233843192e2e974664c151798bb06a4b8b432842834a51ecbbf039bd628ed59a",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S010",
+        "mechanism": "near_deterministic_nonlinear",
+        "family": "strong_signal",
+        "identifiability": "anm_identifiable",
+        "limitation": "near_deterministic",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.9017,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S010-d2",
+      "source_group": "S010",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "An invertible nonlinear mean with very small additive noise.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Regression error can exceed the noise, so the frozen ridge fit may not separate the directions.",
+      "data_sha256": "13a1da28b6e8a3492b21cb77cb775ee019f266e114d33107659caaaed4c253ee",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S010",
+        "mechanism": "near_deterministic_nonlinear",
+        "family": "strong_signal",
+        "identifiability": "anm_identifiable",
+        "limitation": "near_deterministic",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.896,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S010-d3",
+      "source_group": "S010",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "An invertible nonlinear mean with very small additive noise.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Regression error can exceed the noise, so the frozen ridge fit may not separate the directions.",
+      "data_sha256": "b6e8f41e47e3f11a1bc7b82789b538af811f6db8a504beaa99142e5316dcff63",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S010",
+        "mechanism": "near_deterministic_nonlinear",
+        "family": "strong_signal",
+        "identifiability": "anm_identifiable",
+        "limitation": "near_deterministic",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.8978,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S010-d4",
+      "source_group": "S010",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "An invertible nonlinear mean with very small additive noise.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Regression error can exceed the noise, so the frozen ridge fit may not separate the directions.",
+      "data_sha256": "9cc9b9319687614ea3492d0066c6a0596917c0f7ff8cf01f8fd4223b062258f6",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S010",
+        "mechanism": "near_deterministic_nonlinear",
+        "family": "strong_signal",
+        "identifiability": "anm_identifiable",
+        "limitation": "near_deterministic",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.8963,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S010-d5",
+      "source_group": "S010",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "An invertible nonlinear mean with very small additive noise.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Regression error can exceed the noise, so the frozen ridge fit may not separate the directions.",
+      "data_sha256": "2bad62ef5a04f36702e5d4b580507d9953789a8974947345c0074e9c99478c8f",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S010",
+        "mechanism": "near_deterministic_nonlinear",
+        "family": "strong_signal",
+        "identifiability": "anm_identifiable",
+        "limitation": "near_deterministic",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.9026,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S011-d1",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "A hidden variable causes both columns. Neither causes the other.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Linear-Gaussian confounding gives symmetric residuals.",
+      "data_sha256": "3c5af0458c20d8b08c22f8debcf8322a864114879e6daa8bedb0e2f3567c714f",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S011",
+        "mechanism": "hidden_common_cause",
+        "family": "causal_limitation",
+        "identifiability": "no_direct_effect",
+        "limitation": "hidden_common_cause",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.8911,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S011-d2",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "A hidden variable causes both columns. Neither causes the other.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Linear-Gaussian confounding gives symmetric residuals.",
+      "data_sha256": "cadf9e7e92789881f968c6ddef5236c011ca6ab3459584ebf126afe2f121b50e",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S011",
+        "mechanism": "hidden_common_cause",
+        "family": "causal_limitation",
+        "identifiability": "no_direct_effect",
+        "limitation": "hidden_common_cause",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.8835,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S011-d3",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "A hidden variable causes both columns. Neither causes the other.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Linear-Gaussian confounding gives symmetric residuals.",
+      "data_sha256": "3354cb72bf01875a325e53f5971c7abc2a37381e7e9f08eb91015b2a530a0ab5",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S011",
+        "mechanism": "hidden_common_cause",
+        "family": "causal_limitation",
+        "identifiability": "no_direct_effect",
+        "limitation": "hidden_common_cause",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.8851,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S011-d4",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "A hidden variable causes both columns. Neither causes the other.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Linear-Gaussian confounding gives symmetric residuals.",
+      "data_sha256": "ab912caaabf6398037f3745cca6e9a9336a0dc9240a025392880c552f559ebb6",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S011",
+        "mechanism": "hidden_common_cause",
+        "family": "causal_limitation",
+        "identifiability": "no_direct_effect",
+        "limitation": "hidden_common_cause",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.882,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S011-d5",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "A hidden variable causes both columns. Neither causes the other.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Linear-Gaussian confounding gives symmetric residuals.",
+      "data_sha256": "d91b7dd984a908ee5633a4146fa45597b8811b2a30dea074354d1bc0a4a9fa2d",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S011",
+        "mechanism": "hidden_common_cause",
+        "family": "causal_limitation",
+        "identifiability": "no_direct_effect",
+        "limitation": "hidden_common_cause",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.8796,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S012-d1",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "A weak direct arrow sits beside a stronger hidden common cause, so the bivariate law does not identify the arrow.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The pair is linear-Gaussian, so the margin is noise.",
+      "data_sha256": "8d6444f85181c5a1f04a73b0852a41b4008559a397f7d4e27604cde3251b395f",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S012",
+        "mechanism": "confounded_weak_direct",
+        "family": "causal_limitation",
+        "identifiability": "confounded_direct_effect",
+        "limitation": "confounded_weak_direct_effect",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.8633,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S012-d2",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "A weak direct arrow sits beside a stronger hidden common cause, so the bivariate law does not identify the arrow.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The pair is linear-Gaussian, so the margin is noise.",
+      "data_sha256": "58fea5582bd1306c4a51d954968449d14180a00aad0d88118f79f0af93f13da7",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S012",
+        "mechanism": "confounded_weak_direct",
+        "family": "causal_limitation",
+        "identifiability": "confounded_direct_effect",
+        "limitation": "confounded_weak_direct_effect",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.8612,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S012-d3",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "A weak direct arrow sits beside a stronger hidden common cause, so the bivariate law does not identify the arrow.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The pair is linear-Gaussian, so the margin is noise.",
+      "data_sha256": "c004a0ba5b1b0bcfeb79b846a6d586052a946cec917d61b1681fa3845ea4ddd6",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S012",
+        "mechanism": "confounded_weak_direct",
+        "family": "causal_limitation",
+        "identifiability": "confounded_direct_effect",
+        "limitation": "confounded_weak_direct_effect",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.8793,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S012-d4",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "A weak direct arrow sits beside a stronger hidden common cause, so the bivariate law does not identify the arrow.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The pair is linear-Gaussian, so the margin is noise.",
+      "data_sha256": "0bfa64cf26d40b0945d25d9677d1f552f22a6547c575017bdbde7607cb1f2802",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S012",
+        "mechanism": "confounded_weak_direct",
+        "family": "causal_limitation",
+        "identifiability": "confounded_direct_effect",
+        "limitation": "confounded_weak_direct_effect",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.8792,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S012-d5",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "A weak direct arrow sits beside a stronger hidden common cause, so the bivariate law does not identify the arrow.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The pair is linear-Gaussian, so the margin is noise.",
+      "data_sha256": "5add5ba3e73ffad12252650d7c3dc50f4b0dfbcaa08123eed222c57341b92c8a",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S012",
+        "mechanism": "confounded_weak_direct",
+        "family": "causal_limitation",
+        "identifiability": "confounded_direct_effect",
+        "limitation": "confounded_weak_direct_effect",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.8497,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S013-d1",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Independent causes of an unrecorded collider, kept only when it is large.",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Truncation makes the pair non-Gaussian and asymmetric, built to mislead ANM into an arrow.",
+      "data_sha256": "eda82ab6da3ee38127ba549bce609d025c6326df9abece854a305fc8af2a3c17",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S013",
+        "mechanism": "collider_selection",
+        "family": "causal_limitation",
+        "identifiability": "selection_induced_association",
+        "limitation": "conditioning_on_a_collider",
+        "draw": 1,
+        "seed": 261,
+        "correlation": -0.5622,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S013-d2",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Independent causes of an unrecorded collider, kept only when it is large.",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Truncation makes the pair non-Gaussian and asymmetric, built to mislead ANM into an arrow.",
+      "data_sha256": "ccdc864231374bc025abf1f10720771e0dff050928fbf763f9c704b1ce668230",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S013",
+        "mechanism": "collider_selection",
+        "family": "causal_limitation",
+        "identifiability": "selection_induced_association",
+        "limitation": "conditioning_on_a_collider",
+        "draw": 2,
+        "seed": 261,
+        "correlation": -0.491,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S013-d3",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Independent causes of an unrecorded collider, kept only when it is large.",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Truncation makes the pair non-Gaussian and asymmetric, built to mislead ANM into an arrow.",
+      "data_sha256": "222828bb49f0283b13589879c4519e663854fc75303ad6414dfc206aeb0515ff",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S013",
+        "mechanism": "collider_selection",
+        "family": "causal_limitation",
+        "identifiability": "selection_induced_association",
+        "limitation": "conditioning_on_a_collider",
+        "draw": 3,
+        "seed": 261,
+        "correlation": -0.5255,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S013-d4",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Independent causes of an unrecorded collider, kept only when it is large.",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Truncation makes the pair non-Gaussian and asymmetric, built to mislead ANM into an arrow.",
+      "data_sha256": "83c222735c02c153e64024c3482620adb57cd53f28d41bc413b8a9103b9b8416",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S013",
+        "mechanism": "collider_selection",
+        "family": "causal_limitation",
+        "identifiability": "selection_induced_association",
+        "limitation": "conditioning_on_a_collider",
+        "draw": 4,
+        "seed": 261,
+        "correlation": -0.536,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S013-d5",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Independent causes of an unrecorded collider, kept only when it is large.",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "Truncation makes the pair non-Gaussian and asymmetric, built to mislead ANM into an arrow.",
+      "data_sha256": "c39ab1dee1393a69bfb538aaea2bb8bca0bcab54899e86c28f1e79c49bd66926",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S013",
+        "mechanism": "collider_selection",
+        "family": "causal_limitation",
+        "identifiability": "selection_induced_association",
+        "limitation": "conditioning_on_a_collider",
+        "draw": 5,
+        "seed": 261,
+        "correlation": -0.6082,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S014-d1",
+      "source_group": "S014",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Column 1 is a noisy measurement of the cause. Benchmarks score measured causes this way.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Large measurement error makes the reverse model close to an independent-noise model.",
+      "data_sha256": "075d12885db4eaf38a8573d78c31d264296d2938c8881734ae1b06f86e1e44be",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S014",
+        "mechanism": "measurement_error_on_cause",
+        "family": "causal_limitation",
+        "identifiability": "cause_not_observed",
+        "limitation": "classical_measurement_error",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.6951,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S014-d2",
+      "source_group": "S014",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Column 1 is a noisy measurement of the cause. Benchmarks score measured causes this way.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Large measurement error makes the reverse model close to an independent-noise model.",
+      "data_sha256": "5f437d5f75f4e20170c4bd6ce4858679c17b5f133155d233dbf185f91a7ad1c4",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S014",
+        "mechanism": "measurement_error_on_cause",
+        "family": "causal_limitation",
+        "identifiability": "cause_not_observed",
+        "limitation": "classical_measurement_error",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.7188,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S014-d3",
+      "source_group": "S014",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Column 1 is a noisy measurement of the cause. Benchmarks score measured causes this way.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Large measurement error makes the reverse model close to an independent-noise model.",
+      "data_sha256": "cf5276f58ced284282a551fa6053e4daf5158e89635c2baf3bffa23f0c43704d",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S014",
+        "mechanism": "measurement_error_on_cause",
+        "family": "causal_limitation",
+        "identifiability": "cause_not_observed",
+        "limitation": "classical_measurement_error",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.7036,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S014-d4",
+      "source_group": "S014",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Column 1 is a noisy measurement of the cause. Benchmarks score measured causes this way.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Large measurement error makes the reverse model close to an independent-noise model.",
+      "data_sha256": "d45d49b39b533c1593305902f03871061a326cf2fa82abd17aa3ab24559a6fcf",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S014",
+        "mechanism": "measurement_error_on_cause",
+        "family": "causal_limitation",
+        "identifiability": "cause_not_observed",
+        "limitation": "classical_measurement_error",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.6993,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S014-d5",
+      "source_group": "S014",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Column 1 is a noisy measurement of the cause. Benchmarks score measured causes this way.",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Large measurement error makes the reverse model close to an independent-noise model.",
+      "data_sha256": "1b19cb3f63e4cca6243e544b8f1910ee1399c18c28efa19a2c2704d9f5dc9288",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S014",
+        "mechanism": "measurement_error_on_cause",
+        "family": "causal_limitation",
+        "identifiability": "cause_not_observed",
+        "limitation": "classical_measurement_error",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.7175,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S015-d1",
+      "source_group": "S015",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Column 1 causes an unrecorded mediator, which causes column 2. Noise is Laplace and the cause uniform, so the order is identifiable.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The total effect is an additive model with non-Gaussian noise.",
+      "data_sha256": "1418fdd3de1c07674431b6c8e543bd678b47654dd7d4b9df9d9090b26c6cdd9a",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S015",
+        "mechanism": "hidden_mediator",
+        "family": "causal_limitation",
+        "identifiability": "total_effect_only",
+        "limitation": "unobserved_mediator",
+        "draw": 1,
+        "seed": 261,
+        "correlation": -0.7809,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S015-d2",
+      "source_group": "S015",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Column 1 causes an unrecorded mediator, which causes column 2. Noise is Laplace and the cause uniform, so the order is identifiable.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The total effect is an additive model with non-Gaussian noise.",
+      "data_sha256": "9694377885740e05f492f75489aace579e398e625a564b4400d9038da5cf9527",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S015",
+        "mechanism": "hidden_mediator",
+        "family": "causal_limitation",
+        "identifiability": "total_effect_only",
+        "limitation": "unobserved_mediator",
+        "draw": 2,
+        "seed": 261,
+        "correlation": -0.8042,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S015-d3",
+      "source_group": "S015",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Column 1 causes an unrecorded mediator, which causes column 2. Noise is Laplace and the cause uniform, so the order is identifiable.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The total effect is an additive model with non-Gaussian noise.",
+      "data_sha256": "00adb2f6497a86115847379253f01d11fb67dbb20f8c7f00b360b8ec58643062",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S015",
+        "mechanism": "hidden_mediator",
+        "family": "causal_limitation",
+        "identifiability": "total_effect_only",
+        "limitation": "unobserved_mediator",
+        "draw": 3,
+        "seed": 261,
+        "correlation": -0.748,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S015-d4",
+      "source_group": "S015",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Column 1 causes an unrecorded mediator, which causes column 2. Noise is Laplace and the cause uniform, so the order is identifiable.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The total effect is an additive model with non-Gaussian noise.",
+      "data_sha256": "07bae9f58b147aa255e528e84b5e05da1b1f308648ed5f3395a811a65d55b3db",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S015",
+        "mechanism": "hidden_mediator",
+        "family": "causal_limitation",
+        "identifiability": "total_effect_only",
+        "limitation": "unobserved_mediator",
+        "draw": 4,
+        "seed": 261,
+        "correlation": -0.7839,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S015-d5",
+      "source_group": "S015",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Column 1 causes an unrecorded mediator, which causes column 2. Noise is Laplace and the cause uniform, so the order is identifiable.",
+      "expected_anm": [
+        "correct"
+      ],
+      "expected_anm_reason": "The total effect is an additive model with non-Gaussian noise.",
+      "data_sha256": "555a0a4a364803ec56467ee66f6f41e7e8554405ffdec83167c9187c9d8b1762",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S015",
+        "mechanism": "hidden_mediator",
+        "family": "causal_limitation",
+        "identifiability": "total_effect_only",
+        "limitation": "unobserved_mediator",
+        "draw": 5,
+        "seed": 261,
+        "correlation": -0.7769,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S016-d1",
+      "source_group": "S016",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Column 2 depends on column 1 now and on its own previous value. Rows stay in time order.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The lagged term is correlated with the cause, so the i.i.d. residual test is misspecified.",
+      "data_sha256": "e15097c72cddce0ed8e4041efd4ee1d1d3e656b61a94c57b510bbfc922b66088",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S016",
+        "mechanism": "serial_dependence",
+        "family": "causal_limitation",
+        "identifiability": "requires_time_order",
+        "limitation": "serial_dependence",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.8172,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S016-d2",
+      "source_group": "S016",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Column 2 depends on column 1 now and on its own previous value. Rows stay in time order.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The lagged term is correlated with the cause, so the i.i.d. residual test is misspecified.",
+      "data_sha256": "b50cb320809938d647a3cf7bc639ff45cbac6fdca6f3deab6a7763e24e214ac4",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S016",
+        "mechanism": "serial_dependence",
+        "family": "causal_limitation",
+        "identifiability": "requires_time_order",
+        "limitation": "serial_dependence",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.8254,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S016-d3",
+      "source_group": "S016",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Column 2 depends on column 1 now and on its own previous value. Rows stay in time order.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The lagged term is correlated with the cause, so the i.i.d. residual test is misspecified.",
+      "data_sha256": "30202a213fb04b555921f25d146daa6507a1200e5734022bf6d9abaac4d0a627",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S016",
+        "mechanism": "serial_dependence",
+        "family": "causal_limitation",
+        "identifiability": "requires_time_order",
+        "limitation": "serial_dependence",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.8393,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S016-d4",
+      "source_group": "S016",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Column 2 depends on column 1 now and on its own previous value. Rows stay in time order.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The lagged term is correlated with the cause, so the i.i.d. residual test is misspecified.",
+      "data_sha256": "fb658480bb79c1aa31d4e1c09defb635d09d8303aa7d5d710d0f744cfcc7bc3e",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S016",
+        "mechanism": "serial_dependence",
+        "family": "causal_limitation",
+        "identifiability": "requires_time_order",
+        "limitation": "serial_dependence",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.8282,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S016-d5",
+      "source_group": "S016",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Column 2 depends on column 1 now and on its own previous value. Rows stay in time order.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The lagged term is correlated with the cause, so the i.i.d. residual test is misspecified.",
+      "data_sha256": "a746e71f2dd06efbcdbc9ab2ad89cabdff6d709dcc547e4f23e5b0f290536b4f",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S016",
+        "mechanism": "serial_dependence",
+        "family": "causal_limitation",
+        "identifiability": "requires_time_order",
+        "limitation": "serial_dependence",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.7742,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S017-d1",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Each variable enters the other's equation. One arrow does not describe it.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The reduced form is linear-Gaussian and symmetric.",
+      "data_sha256": "d7d5ce6701427e76184b143568634f3f6fc4f96d8ff1ac2df3342dfec6bc814f",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S017",
+        "mechanism": "feedback",
+        "family": "causal_limitation",
+        "identifiability": "cycle",
+        "limitation": "simultaneous_feedback",
+        "draw": 1,
+        "seed": 261,
+        "correlation": 0.8168,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S017-d2",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Each variable enters the other's equation. One arrow does not describe it.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The reduced form is linear-Gaussian and symmetric.",
+      "data_sha256": "58a223b9d0904475dea42d8100603fe62a34e2320d595af6ebc816806804403c",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S017",
+        "mechanism": "feedback",
+        "family": "causal_limitation",
+        "identifiability": "cycle",
+        "limitation": "simultaneous_feedback",
+        "draw": 2,
+        "seed": 261,
+        "correlation": 0.8336,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S017-d3",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Each variable enters the other's equation. One arrow does not describe it.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The reduced form is linear-Gaussian and symmetric.",
+      "data_sha256": "96e05df029956b590ef13db141afeee40a88ce79093b743a41d5ad6f2f1df9a3",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S017",
+        "mechanism": "feedback",
+        "family": "causal_limitation",
+        "identifiability": "cycle",
+        "limitation": "simultaneous_feedback",
+        "draw": 3,
+        "seed": 261,
+        "correlation": 0.8544,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S017-d4",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Each variable enters the other's equation. One arrow does not describe it.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The reduced form is linear-Gaussian and symmetric.",
+      "data_sha256": "d08a1a30cd8fbabc4293fb484ae00d1b96b4d5c7a34ca1a14f6e9e5de30fe7ff",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S017",
+        "mechanism": "feedback",
+        "family": "causal_limitation",
+        "identifiability": "cycle",
+        "limitation": "simultaneous_feedback",
+        "draw": 4,
+        "seed": 261,
+        "correlation": 0.8442,
+        "names_carry_information": false
+      }
+    },
+    {
+      "name": "S017-d5",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Each variable enters the other's equation. One arrow does not describe it.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "The reduced form is linear-Gaussian and symmetric.",
+      "data_sha256": "5a922e132860a6d0d12bc4c662f89e6ebce1b678bf9b6d651fa21995f3108379",
+      "row_count": 500,
+      "details": {
+        "mechanism_id": "S017",
+        "mechanism": "feedback",
+        "family": "causal_limitation",
+        "identifiability": "cycle",
+        "limitation": "simultaneous_feedback",
+        "draw": 5,
+        "seed": 261,
+        "correlation": 0.8567,
+        "names_carry_information": false
+      }
+    }
+  ]
+}

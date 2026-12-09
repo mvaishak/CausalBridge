@@ -1,0 +1,9 @@
+{
+  "native_response_and_normalized_output_bindings_verified": 85,
+  "archived_v3_prompts_and_schema_preserved": 85,
+  "pilot_reused_with_identical_api_payload": 16,
+  "new_calls": 69,
+  "historical_rows_compared": 170,
+  "credential_scan_clean": true,
+  "native_usage_reconciles_to_summary": true
+}

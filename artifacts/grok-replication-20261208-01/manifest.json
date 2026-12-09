@@ -1,0 +1,95 @@
+{
+  "status": "completed",
+  "model_config_source": "arunima/track-a-hosted-model:configs/track-a-grok-4.20.json",
+  "model_config_source_commit": "63136f570b58f52df69e5a7e1aed41f890c77b37",
+  "requested_model_configuration": {
+    "provider": "xai",
+    "model": "grok-4.20-0309-non-reasoning",
+    "temperature": 0,
+    "seed": 261,
+    "max_output_tokens": 4096,
+    "reasoning_effort": null,
+    "strict_schema": false,
+    "max_transport_retries": 2,
+    "calls_reminder": null,
+    "cost_reminder_usd": 5.0,
+    "input_usd_per_mtok": 1.25,
+    "output_usd_per_mtok": 2.5,
+    "price_source": "console.x.ai models page (grok-4.20-0309-non-reasoning) 2026-12-08"
+  },
+  "execution_override": {
+    "max_transport_retries": 0,
+    "reason": "one attempt per experimental request; no silent retries"
+  },
+  "planned_experiments": {
+    "cue": {
+      "scheduled": 85,
+      "requests_digest": "sha256:9b1b35c26938c6d32830250f4a37a6915b95f6da773f2661a1cb03d59e77b1a1",
+      "evaluator_digest": "sha256:aa13af5bdac9feeed70bd4bd78ce8e1eb3e903934d8b1b6418c22ec0d134e8c9",
+      "new_calls": 85,
+      "source": "artifacts/hosted-cue-cohort-20261208-135324"
+    },
+    "ablation": {
+      "scheduled": 51,
+      "requests_digest": "sha256:c77ce9081d66d99bdf557ec5eb81c1531e943ca7e68e0204ad4446990aaf3918",
+      "evaluator_digest": "sha256:17eedd4083ad36c55a0e7e01ad7a5e93978ed6478f8c8249992d56cc8cdf206f",
+      "new_calls": 34,
+      "source": "artifacts/hosted-evidence-ablation-20261208-140226",
+      "original_frozen_evaluator_digest": "sha256:cdd56f3fc76aa638ab86b2292b892a3f857ecba0771cd0635468925613698064"
+    }
+  },
+  "approved_cumulative_budget_usd": 0.3,
+  "previous_gpt_spend_usd": 0.0430326,
+  "estimated_grok_experimental_spend_usd": 0.13740625,
+  "price_source": "https://docs.x.ai/developers/models/grok-4.20-0309-non-reasoning",
+  "credential_source": "project .env XAI_API_KEY",
+  "executed_experimental_calls": 119,
+  "reported_probe_usage": {
+    "prediction": {
+      "predicted_direction": "A_to_B",
+      "abstained": false,
+      "diagnostic_direction_cited": null,
+      "evidence_basis": [
+        "measurements",
+        "variable_names",
+        "background_knowledge"
+      ],
+      "explanation": "Pump setting (A) is a control input that physically determines water flow rate (B) as output; the reverse is implausible because flow does not set the pump."
+    },
+    "checker": {
+      "passed": true,
+      "reason_codes": [],
+      "release": true,
+      "scope": "structured diagnostic attribution only; not causal truth, numeric citations or unrestricted prose"
+    },
+    "served_model": "grok-4.20-0309-non-reasoning",
+    "cost_usd": 0.00113875,
+    "input_tokens": 763,
+    "output_tokens": 74
+  },
+  "recorded_probe_generation_cost_usd": 0.00113875,
+  "invoice_verified": false,
+  "successful_probe_cost_usd": 0.00113875,
+  "experimental_calls": 119,
+  "reused_responses": 17,
+  "grok_cost_including_probe_usd": 0.16901125,
+  "cumulative_cost_usd": 0.21204385,
+  "metadata_correction": "After execution, removed inherited GPT hosted_reasoning_effort=low from ablation evaluator metadata, setting it to null. Original frozen evaluator preserved in evaluator-as-frozen.json. Requests, actual Grok config, reference labels, predictions and scoring unchanged.",
+  "failed_credential_probes": {
+    "model_list_checks": 1,
+    "completion_checks": 1,
+    "reported_usage": null,
+    "recorded_generation_cost_usd": 0
+  },
+  "provider_cost_in_usd_ticks": 1007360500,
+  "provider_reported_grok_cost_usd": 0.10073605,
+  "mixed_cumulative_gpt_estimate_and_grok_reported_usd": 0.14376865,
+  "cumulative_cost_usd_is_conservative_uncached_estimate": true,
+  "provider_differences": [
+    "Grok chat completions versus GPT Responses",
+    "Grok non-reasoning model versus GPT low reasoning effort",
+    "Grok strict_schema=false versus GPT strict=true; same JSON schema and local v3 parser/checker",
+    "Grok sends temperature=0 and seed=261; GPT did not",
+    "Retries disabled for this replication; Track A config allows two transport retries"
+  ]
+}

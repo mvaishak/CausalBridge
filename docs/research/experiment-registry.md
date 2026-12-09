@@ -14,6 +14,7 @@ Status means **live scientific execution**, not code readiness. `Completed explo
 | Diagnostic v3; `codex/diagnostic-investigation-v3-20261121` `7d4a408` | **Completed exploratory**; 17 already-opened real pairs, seven groups | Four diagnostic gate, 20 preflight, 170 full calls; five cue arms × thinking on/off; 8192/4096; strict boolean evidence-basis schema and attribution checker | [Original frozen archive now tracked](../../artifacts/diagnostic-v3/cue-investigation-v3-7d4a408-complete-01.tar.gz), [protocol](../experiments/diagnostic-investigation-v3.md), [independent reconciliation](../reviews/branch-lineage-provenance-reconciliation.md). 82 correct, 47 wrong, 40 abstain, one failure; three checker rejections overlap abstentions. Archive hashes/manifest verified; offline reanalysis requires pinned source/input artifacts. Cue sensitivity, not validated accuracy. |
 | ANM saved-data/decision audit; `codex/anm-failure-diagnosis-20261121` `d3be02c` | Completed exploratory replay; same 17 and 38 opened pairs, 55 unique real cases | 110 directional HSIC checks, repeated fits/permutations; no LLM | [Archive](../../artifacts/anm-decision-audit-20261121/run-records.tar.gz), [report](../reviews/anm-decision-audit-v1.md). Zero of 55 decisions changed; relative preference can release where both fits fail checks. Raw replay and manifests available. |
 | ANM controlled mechanism; same source `d3be02c` | Completed synthetic; 24 independent base worlds | 192 factorial cells, 16 preflight cells; no LLM; frozen KRR/HSIC | [Archive](../../artifacts/anm-mechanism-study-20261121/run-records.tar.gz), [report](../reviews/anm-mechanism-study-v1.md). Independent additive 24/24 correct at 256/256; paired spread mismatch 2 correct/17 wrong/5 abstain. Not evidence of a particular real-pair cause. |
+| Controlled suites v1; extends the consolidation branch | Prepared; 85 synthetic cases (17 mechanisms × 5 draws), 14 Sachs CD3/CD28 pairs, 14 Causal Chambers pairs | 0 model calls; 113 frozen 512-row ANM fits at threshold .001 to check labels | [Protocol](../experiments/controlled-mechanisms-v1.md), [benchmarks](../experiments/observational-benchmarks.md), [check](../../artifacts/controlled-anm-check-v1). Synthetic 24 correct/24 wrong/26 abstain/11 released without reference; Sachs 2/7/5; Chambers 3/0/11. Label check, not held-out validation. |
 | ANM real residual spread and estimator robustness; same source | Completed exploratory; selected opened real pairs and synthetic controls | Repeated fits, permutations and estimator variants; no LLM | [Spread archive](../../artifacts/anm-real-noise-20261121/run-records.tar.gz), [robustness archive](../../artifacts/anm-mean-robustness-20261121/run-records.tar.gz), [spread report](../reviews/anm-real-noise-v1.md), [robustness report](../reviews/anm-mean-robustness-v1.md). Candidate patterns in pairs 56/88; no universal root cause or classifier. |
 | ANM adequacy policy replay; same source | Completed exploratory; saved 17 and 38 real pairs | Multiple policies replayed on same cases; no new LLM or independent cases | [Archive](../../artifacts/anm-adequacy-policy-comparison-20261121/run-records.tar.gz), [report](../reviews/anm-adequacy-policy-comparison-v1.md). Some errors withheld along with correct answers; not a validated inference gate. |
 | Synthetic counterfactual cue v1; `experiment/counterfactual-anm-cue-v1-20261121` `368d648` | **Prepared / not live-executed**; 24 synthetic mechanisms | 96 planned calls, four arms, thinking off 4096/512; frozen case ZIP and audit gate | [Frozen inputs](../../artifacts/diagnostic-cue-v1/CausalBridge_PR21_preflight_patch_frozen_inputs.zip), [protocol](../experiments/diagnostic-counterfactual-study-v1.md). No observed outcome; never pool with diagnostic v3. |
@@ -57,3 +58,56 @@ These original tarballs remain in the original local v3 worktree root, outside G
 | `cue-investigation-preflight-schema-failed-04.tar.gz` | 471,162 | `7652551b26b2728c522b9b27aed1556823907e2a5f2288c450f9a2473d5b637c` | One saved contradictory schema response after earlier transport failures; 2,210 checks passed across five overlapping inventories | Excluded for same reason; tracked safe 05 archive carries the same final response content |
 
 The internal inventory checks overlap and are not independent observations. Hashes establish identity and consistency, not independent authentication. The original packages were neither redacted nor repackaged.
+
+## Hosted follow-up, December 8, 2026
+
+The hosted configuration is OpenAI Responses, `gpt-5.6-luna`, reasoning effort `low`, strict v3 output schema and a 4096-token output ceiling including reasoning. Qwen digest, temperature, seed, context allocation and thinking flags are historical reference fields, not hosted settings.
+
+| Study | Status and calls | Results and records |
+| --- | --- | --- |
+| Hosted controlled directional cues | Completed exploratory; 17 opened pairs, 5 arms, 85 experimental responses (16 pilot responses reused, 69 additional), 1 separate successful probe | No cue 16 correct/0 wrong/1 abstain; correct plain 16/0/1; wrong plain 15/1/1; correct qualified 16/0/1; wrong qualified 16/1/0. No hosted execution failures or checker rejections. [Report](../../artifacts/hosted-cue-cohort-20261208-135324/report.md), [metrics](../../artifacts/hosted-cue-cohort-20261208-135324/condition-metrics.json), [paired transitions](../../artifacts/hosted-cue-cohort-20261208-135324/paired-transitions.json). Total estimated API cost including probe $0.032723. |
+| Hosted evidence ablation | Completed exploratory; same 17 pairs, 51 observations (34 new calls, 17 reused no-cue responses) | Names only 14 correct/0 wrong/3 abstain; anonymous measurements 0/0/17; combined evidence 16/0/1. No failures or checker rejections. [Report](../../artifacts/hosted-evidence-ablation-20261208-140226/report.md), [metrics](../../artifacts/hosted-evidence-ablation-20261208-140226/metrics.json), [transitions](../../artifacts/hosted-evidence-ablation-20261208-140226/paired-transitions.json). New estimated cost $0.0103096; cumulative $0.0430326. |
+
+### Hosted publication and replay
+
+Both hosted bundles publish `run-records.tar.gz` and `archive-manifest.json` alongside
+the existing reports and metrics. The raw snapshot includes original acquisition source,
+frozen requests, evaluator mappings, output records, usage and per-member SHA-256 values.
+Provider-encrypted reasoning content is omitted from publication only; the redaction
+manifest retains hashes of original bodies and ciphertext. These fields aren't used
+for scoring. Untouched originals remain local, and all scientific output/usage fields
+are preserved. No API key or authorization header is published.
+
+Run `uv run python -m causalbridge.evaluation.hosted_replay --output runs/hosted-replay`
+from a fresh checkout. It checks both outer archive and inner snapshot checksums before
+rescoring. Frozen reports describe the original execution validation; current
+consolidation tests additionally cover archive-only replay and transport error handling.
+
+## Grok replication, December 8, 2026
+
+| Study | Acquisition | Outcome |
+| --- | --- | --- |
+| Grok controlled cues | Completed exploratory, 17 opened pairs x 5 arms, 85 calls | 33 correct, 37 wrong, 15 abstained, 0 failed. Three checker rejections overlap abstentions. |
+| Grok evidence ablation | Completed exploratory, 34 new calls and 17 no-cue reuses | Names only 1/2/14; anonymous measurements 0/0/17; combined 6/6/5 (correct/wrong/abstained), no failures. |
+
+[Comparison and frozen records](../../artifacts/grok-replication-20261208-01/report.md).
+Configuration is from Arunima's Track A commit `63136f5`; transport retries alone change
+from 2 to 0. The initially invalid project credential was corrected before experiments.
+One separate v3 probe passed. Original ablation evaluator metadata is preserved alongside
+a documented correction of inherited GPT reasoning effort to null; actual Grok requests
+and scoring are unchanged. Grok reported $0.10073605 including the successful probe.
+The cap was explicitly increased from $0.15 to $0.30; GPT archives are unchanged.
+
+## Grok reasoning variant, December 8, 2026
+
+| Study | Status and acquisition | Result |
+| --- | --- | --- |
+| Grok default-reasoning cues | Completed exploratory; 85 new calls, same 17 opened pairs | 79 correct, 0 wrong, 6 abstained, 0 failed; 0 checker rejections. Wrong-cue following 0/17 in both wrong arms. |
+| Grok default-reasoning evidence ablation | Completed exploratory; 34 new calls, 17 same-model no-cue reuses | Names only 16/0/1; anonymous measurements 1/0/16; combined 15/0/2 (correct/wrong/abstained), no failures or rejections. |
+
+[Five-configuration results and records](../../artifacts/grok-reasoning-replication-20261208-01/report.md).
+The dated reasoning model rejected low effort; default was independently probed and
+used with the remaining Grok controls unchanged. The cap was explicitly raised to
+$1.00 before experimental execution. Reported new cost including the successful
+probe is $0.37730825. All previous archives remain unchanged. A descriptive baseline
+audit is retained separately from the unchanged scoring and attribution checker.

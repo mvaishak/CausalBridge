@@ -298,3 +298,44 @@ def test_strict_rewrite_keeps_a_field_named_default():
     rewritten = strict_schema(schema)
     assert rewritten["properties"] == {"default": {"type": "integer"}}
     assert rewritten["required"] == ["default"]
+
+
+def test_xai_separate_reasoning_tokens_are_counted_in_spend_and_generation():
+    body = completion(model="test-model-2026-01-01")
+    body["usage"] = {
+        "prompt_tokens": 100,
+        "completion_tokens": 20,
+        "total_tokens": 170,
+        "completion_tokens_details": {"reasoning_tokens": 50},
+    }
+    generation, _, model = run(httpx.Response(200, json=body), config(provider="xai"))
+    assert generation.output_tokens == 70
+    assert model.spend.spent_usd == pytest.approx(model.spend.cost(100, 70))
+    assert json.loads(generation.raw_response)["estimated_cost_usd"] == pytest.approx(
+        model.spend.cost(100, 70)
+    )
+
+
+def test_inclusive_reasoning_tokens_are_not_double_counted():
+    body = completion(model="test-model-2026-01-01")
+    body["usage"] = {
+        "prompt_tokens": 100,
+        "completion_tokens": 70,
+        "total_tokens": 170,
+        "completion_tokens_details": {"reasoning_tokens": 50},
+    }
+    generation, _, _ = run(httpx.Response(200, json=body), config(provider="xai"))
+    assert generation.output_tokens == 70
+
+
+def test_openai_completion_detail_remains_inclusive():
+    body = completion()
+    body["usage"] = {
+        "prompt_tokens": 100,
+        "completion_tokens": 70,
+        "total_tokens": 170,
+        "completion_tokens_details": {"reasoning_tokens": 50},
+    }
+    generation, _, model = run(httpx.Response(200, json=body), config(provider="openai"))
+    assert generation.output_tokens == 70
+    assert model.spend.spent_usd == pytest.approx(model.spend.cost(100, 70))

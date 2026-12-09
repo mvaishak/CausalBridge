@@ -119,6 +119,17 @@ class APIModelConfig(Record):
         return self
 
 
+def billed_output_tokens(usage: dict, provider: str) -> int | None:
+    """Include separately reported xAI reasoning without double-counting inclusive totals."""
+    completion = usage.get("completion_tokens")
+    if completion is None or provider != "xai":
+        return completion
+    reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
+    if reasoning and usage.get("total_tokens") != (usage.get("prompt_tokens") or 0) + completion:
+        return completion + reasoning
+    return completion
+
+
 def usd(amount: float) -> str:
     return f"${amount:.2f}" if amount >= 0.1 else f"${amount:.4f}"
 
@@ -156,7 +167,7 @@ class SpendTracker:
         c = self.config
         self.calls += 1
         self.spent_usd += self.cost(
-            usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
+            usage.get("prompt_tokens") or 0, billed_output_tokens(usage, c.provider) or 0
         )
         if c.cost_reminder_usd is not None:
             crossed = None
@@ -339,7 +350,8 @@ class APIModel:
             "schema_sha256": _digest(schema),
             "attempts": attempts,
             "estimated_cost_usd": self.spend.cost(
-                usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
+                usage.get("prompt_tokens") or 0,
+                billed_output_tokens(usage, self.config.provider) or 0,
             ),
             "final": payload,
         }
@@ -347,7 +359,7 @@ class APIModel:
             text=content if isinstance(content, str) else "",
             model=str(payload.get("model") or self.config.model),
             input_tokens=usage.get("prompt_tokens"),
-            output_tokens=usage.get("completion_tokens"),
+            output_tokens=billed_output_tokens(usage, self.config.provider),
             latency_seconds=perf_counter() - started,
             status=status,
             failure_reason=reason,

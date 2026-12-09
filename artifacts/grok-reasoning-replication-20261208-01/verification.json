@@ -1,0 +1,16 @@
+{
+  "cue_cells": 85,
+  "new_ablation_calls": 34,
+  "reused_combined_cells": 17,
+  "messages_evidence_and_schema_match_prior_hosted_inputs": true,
+  "checker_unchanged": true,
+  "cue_execution_failures": 0,
+  "cue_checker_rejections": 0,
+  "ablation_execution_failures": 0,
+  "ablation_checker_rejections": 0,
+  "probe_low_http_status": 400,
+  "selected_reasoning_effort": "provider_default_parameter_omitted",
+  "successful_probe_reasoning_tokens": 923,
+  "reasoning_token_accounting": "visible completion plus separately reported reasoning tokens",
+  "manual_audit_scope": "17 no-diagnostic cases x five configurations; descriptive assistant audit, not validated semantic checker"
+}

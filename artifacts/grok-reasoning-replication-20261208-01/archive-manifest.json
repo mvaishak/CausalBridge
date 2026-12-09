@@ -1,0 +1,7 @@
+{
+  "archive": "run-records.tar.gz",
+  "sha256": "01851f7df769c3517bd3a119797452b346d91c7da591ecf6e886972a70d33b47",
+  "bytes": 363939,
+  "snapshot_files": 587,
+  "scope": "119 new default-reasoning calls, 17 exact combined-input reuses, supported/default probes, all original final outputs and descriptive baseline audit"
+}
