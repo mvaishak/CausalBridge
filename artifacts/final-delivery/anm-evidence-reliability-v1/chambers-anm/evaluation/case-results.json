@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "D4010",
+    "case": "chambers-C01",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "A_to_B",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4009",
+    "case": "chambers-C02",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "A_to_B",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4001",
+    "case": "chambers-C03",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "A_to_B",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D4003",
+    "case": "chambers-C04",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "A_to_B",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4007",
+    "case": "chambers-C05",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "B_to_A",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4005",
+    "case": "chambers-C06",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D4013",
+    "case": "chambers-C07",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D4011",
+    "case": "chambers-C08",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "B_to_A",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4004",
+    "case": "chambers-C09",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "B_to_A",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4008",
+    "case": "chambers-C10",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "A_to_B",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4012",
+    "case": "chambers-C11",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": "A_to_B",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4002",
+    "case": "chambers-C12",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4000",
+    "case": "chambers-C13",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D4006",
+    "case": "chambers-C14",
+    "source_group": "chambers-light-tunnel",
+    "reference_ab": null,
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  }
+]

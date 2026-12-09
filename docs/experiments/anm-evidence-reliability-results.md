@@ -1,0 +1,125 @@
+# ANM evidence reliability v1 results and integration handoff
+
+The fixed screening rule reduced wrong directional releases on Sachs at the
+cost of correct answers and coverage. On Causal Chambers, it removed a correct
+answer and prevented no errors. The two opened suites do not establish an
+improvement in causal reliability. They are useful for validating the handoff
+and illustrating the trade-off before a separate evaluation.
+
+## Paired offline results
+
+Each yield is its count divided by all cases with a benchmark arrow in the
+suite. Coverage counts retained directional answers over that same denominator.
+Original ANM abstentions and additional policy abstentions are separate. There
+were zero execution failures in both suites. These are statistical-evidence
+outputs before any LLM or verification.
+
+| Dataset and arm | Correct yield | Wrong yield | Coverage | Original abstentions | Policy abstentions |
+|---|---:|---:|---:|---:|---:|
+| Sachs unchanged | 2/14 (14.3%) | 7/14 (50.0%) | 9/14 (64.3%) | 5 | 0 |
+| Sachs screened | 1/14 (7.1%) | 4/14 (28.6%) | 5/14 (35.7%) | 5 | 4 |
+| Chambers unchanged | 3/11 (27.3%) | 0/11 (0.0%) | 3/11 (27.3%) | 8 | 0 |
+| Chambers screened | 2/11 (18.2%) | 0/11 (0.0%) | 2/11 (18.2%) | 8 | 1 |
+
+- **Sachs.** The policy withheld three wrong and one correct direction. Wrong
+  yield fell by 21.4 percentage points, correct yield fell by 7.1 points and
+  coverage fell by 28.6 points. Among directional answers, 2/9 baseline and 1/5
+  screened answers matched the reference.
+- **Chambers.** The policy withheld one correct direction. Correct yield and
+  coverage fell by 9.1 percentage points each. All three pairs without a
+  reference arrow kept their original ANM abstentions in both arms.
+
+The comparison uses the tests for the **ANM-selected** direction and a fixed
+nominal cutoff of 0.025. The [earlier diagnosis](sachs-anm-reliability-results.md)
+used the **benchmark-reference** direction and suite-level Holm adjustment.
+Its diagnostic flag counts answer a separate question. Historical score-gap
+curves were inconsistent and no score-gap cutoff entered this rule. The
+prepared Sachs, Chambers, and synthetic controlled suites already had published
+ANM results. The historical Tübingen roster has no untouched eligible holdout.
+A fresh source-separated suite could evaluate the same frozen rule without
+selecting it again. Sachs reuses one source condition, and Chambers releases
+were sparse, so we report descriptive counts and no inferential claims.
+
+## Reproduce and inspect
+
+The [frozen policy](anm-evidence-reliability-policy.md) keeps the original ANM
+producer, request format, configuration, and threshold. Preparation can reuse
+the saved request records or generate new attempts with the same configuration.
+It accepts any suite with the existing controlled-suite runtime manifest. It
+does not need the evaluator directory. Scoring reads labels separately and
+verifies the prepared bundle and runtime hashes first.
+
+```sh
+uv sync --frozen --extra anm --group dev
+SUITE=data/sachs-cd3cd28-v1
+ATTEMPTS=artifacts/final-delivery/sachs/anm
+BUNDLE=runs/sachs-policy-replay
+uv run python -m causalbridge.evaluation.anm_evidence_reliability prepare \
+  --suite "$SUITE" --attempts "$ATTEMPTS" --bundle "$BUNDLE"
+uv run python -m causalbridge.evaluation.anm_evidence_reliability score \
+  --suite "$SUITE" --bundle "$BUNDLE" --output runs/sachs-policy-replay-results
+```
+
+For Chambers, use `data/causal-chambers-lt-v1`, the attempts in
+`artifacts/final-delivery/chambers-anm/anm`, and fresh output paths. For a new
+suite, omit `--attempts` and preparation saves the originals in `BUNDLE/anm`.
+The saved outputs were generated with the Python and NumPy versions listed
+in their manifests.
+
+| Path within each suite output | Contents |
+|---|---|
+| `bundle/unchanged.json` | Raw E4 model evidence keyed by opaque case ID |
+| `bundle/assessed.json` | Same E4 where retained and existing E3 where withheld |
+| `bundle/audit.json` | Exact A/B labels, units, runtime column indices, original request, scores, both directional spread checks and reason for the decision |
+| `bundle/manifest.json` | Frozen policy, runtime and bundle hashes |
+| `evaluation/case-results.json` | Evaluator-only reference and paired outcomes |
+| `evaluation/metrics.json` | Exact counts, denominators, transitions and hashes |
+
+[Sachs evidence and metrics](../../artifacts/final-delivery/anm-evidence-reliability-v1/sachs/) ·
+[Chambers evidence and metrics](../../artifacts/final-delivery/anm-evidence-reliability-v1/chambers-anm/)
+
+## Integrated runner handoff
+
+Use one independent native journal per arm, with the same pinned model
+identity, configuration, protocol and settings. The loader binds both arms to
+the verified original attempts. Use the directory with the saved ANM requests
+that belongs to the bundle. The model prompt should only carry native evidence
+generated by the runner. The audit and evaluator records are for the analyst.
+
+Once the team approves a run, use the following from the repository root with
+the chosen model configuration and model identity. This example uses Sachs.
+The existing runner schedules S0 and S1 for each case. Use its S2 replay
+to measure checker decisions on the S1 results.
+
+```python
+from pathlib import Path
+
+from causalbridge.evaluation.anm_evidence_reliability import ARMS, load_arm
+from causalbridge.evaluation.integration import COMPACT_PROTOCOL, IntegratedRunner
+from causalbridge.llm.api_client import model_from_config_file
+
+suite = Path("data/sachs-cd3cd28-v1")
+bundle = Path("artifacts/final-delivery/anm-evidence-reliability-v1/sachs/bundle")
+attempts = Path("artifacts/final-delivery/sachs/anm")
+model = model_from_config_file(Path("path/to/frozen-model-config.json"))
+for arm in ARMS:
+    packages = load_arm(suite, bundle, arm, attempts=attempts)
+    runner = IntegratedRunner(
+        Path("runs/policy-live") / arm,
+        model_identity="replace-with-recorded-model-identity",
+        config=model.config,
+        protocol=COMPACT_PROTOCOL,
+        observation_kind="real_observational",
+    )
+    result = runner.run(packages, model)
+    runner.replay_s2(result["manifest_id"])
+```
+
+Join the two journals and the evaluation records by case ID and prompt
+condition after inference. Report correct yield, wrong yield and coverage
+before and after checking. Track explicit abstentions, execution failures,
+and checker rejections separately. Keep no-reference cases separate. Report
+changes on all reference cases and on the four Sachs and one Chambers case
+where the method evidence differs. Identical-input cases help interpret
+nondeterministic variation. The offline check validates evidence delivery,
+not the downstream model effect.

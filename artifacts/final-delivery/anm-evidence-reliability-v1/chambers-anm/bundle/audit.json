@@ -1,0 +1,2186 @@
+{
+  "D4010": {
+    "ab_mapping_id": "sha256:b28806f5e347382aac04a1e66232d0367155c497c7eb641e54afc64d20fb2d78",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Red light-source brightness setting",
+        "unit": "integer level"
+      },
+      "B": {
+        "name": "Current drawn by the light source",
+        "unit": "sensor reading (device units)"
+      }
+    },
+    "source_digest": "16a7d2ca6f0ecf9f92f4ac130849aed08b4774046a32a92763cd09405e6603ff",
+    "request": {
+      "case_id": "D4010",
+      "ab_mapping_id": "sha256:b28806f5e347382aac04a1e66232d0367155c497c7eb641e54afc64d20fb2d78",
+      "sample_digest": "sha256:8f78e0aad7f487f4e3f12460146768f41e540bf810a825596b22999ea2f54284",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0023592173445126435,
+      "score_ba": 0.0027418483460485044,
+      "margin": 0.0003826310015358609,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:8f78e0aad7f487f4e3f12460146768f41e540bf810a825596b22999ea2f54284",
+        "ab_mapping_id": "sha256:b28806f5e347382aac04a1e66232d0367155c497c7eb641e54afc64d20fb2d78",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:e7d7a73b027068574dffbc9f18687715a28e0815c0b64e598cadcbabcc0f858e",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0003826310015358609,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          71,
+          93,
+          92
+        ],
+        "edges": [
+          -0.6234599077688833,
+          0.5802032625843152
+        ],
+        "bin_residual_mean": [
+          0.031046036717695607,
+          -0.08349039052881005,
+          0.06749405873216842
+        ],
+        "bin_residual_median": [
+          -0.004156766561443426,
+          -0.09029284660313619,
+          -0.08520957051741268
+        ],
+        "bin_residual_variance": [
+          0.5205796360547356,
+          0.687791932704268,
+          1.1425322336688024
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.5724938498254968,
+          0.6601083156926808,
+          0.8823944893884371
+        ],
+        "spread_ratio": 1.5413169759944179,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.16879666987423733,
+        "statistic_eta2": 0.05748666318993626,
+        "permutations": 1999,
+        "exceedances": 1,
+        "pvalue_nominal": 0.001
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          88,
+          90,
+          78
+        ],
+        "edges": [
+          -0.5868220205103999,
+          0.3181565171441927
+        ],
+        "bin_residual_mean": [
+          -0.10511954171392451,
+          0.15458780370496905,
+          -0.07293449503031808
+        ],
+        "bin_residual_median": [
+          -0.23870316663648267,
+          0.1465455832486327,
+          -0.008280946938081513
+        ],
+        "bin_residual_variance": [
+          0.8148208515733517,
+          0.925125899610142,
+          0.6058789408109717
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.7351822840109925,
+          0.8026193720790025,
+          0.6062084708981905
+        ],
+        "spread_ratio": 1.3239989386651083,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.29135041371131076,
+        "statistic_eta2": 0.023758574028573582,
+        "permutations": 1999,
+        "exceedances": 105,
+        "pvalue_nominal": 0.053
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4009": {
+    "ab_mapping_id": "sha256:4b4d397140147710d7cc7ee7868481ad965c92b3c047c6067fd100a06922c25d",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Green light-source brightness setting",
+        "unit": "integer level"
+      },
+      "B": {
+        "name": "Current drawn by the light source",
+        "unit": "sensor reading (device units)"
+      }
+    },
+    "source_digest": "3d0f42c70df84102d0cb6416ecf55e74695420ff307e6b561cc4d942936be374",
+    "request": {
+      "case_id": "D4009",
+      "ab_mapping_id": "sha256:4b4d397140147710d7cc7ee7868481ad965c92b3c047c6067fd100a06922c25d",
+      "sample_digest": "sha256:2442d5d668a5a1e9f675a33d2fd82e0d78e8f76628d4025a8d1203a16584c25f",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0003960905982413246,
+      "score_ba": 0.001371709236224868,
+      "margin": 0.0009756186379835434,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:2442d5d668a5a1e9f675a33d2fd82e0d78e8f76628d4025a8d1203a16584c25f",
+        "ab_mapping_id": "sha256:4b4d397140147710d7cc7ee7868481ad965c92b3c047c6067fd100a06922c25d",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:9d5a85bf2de205ad396b477a7820f94e3cba09975b821b5db00f502a126e612e",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0009756186379835434,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          70,
+          108,
+          78
+        ],
+        "edges": [
+          -0.6716553502594315,
+          0.6109270184095733
+        ],
+        "bin_residual_mean": [
+          -0.015555723090179528,
+          -0.012132275297827752,
+          0.016255032072974504
+        ],
+        "bin_residual_median": [
+          -0.08480150785107873,
+          -0.1104064747901207,
+          -0.039107212572641936
+        ],
+        "bin_residual_variance": [
+          0.8079196653016221,
+          0.6686581029188045,
+          1.0391384061039546
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.7125943551753827,
+          0.6504758556239693,
+          0.8076785368656204
+        ],
+        "spread_ratio": 1.2416733532574462,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.03534571162665573,
+        "statistic_eta2": 0.014373629017484246,
+        "permutations": 1999,
+        "exceedances": 331,
+        "pvalue_nominal": 0.166
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          59,
+          100,
+          97
+        ],
+        "edges": [
+          -0.6304939836582463,
+          0.43640423986921106
+        ],
+        "bin_residual_mean": [
+          0.0416885713168208,
+          -0.0339710595978012,
+          0.0035545238526407067
+        ],
+        "bin_residual_median": [
+          -0.01600532367196475,
+          -0.07451555441806318,
+          0.16236716350092242
+        ],
+        "bin_residual_variance": [
+          0.6516258063863287,
+          0.7779066981251208,
+          0.6722800012658193
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.6375138148722269,
+          0.7250589425956506,
+          0.6710893951842389
+        ],
+        "spread_ratio": 1.1373227147100646,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.09033891826616239,
+        "statistic_eta2": 0.005016861690734285,
+        "permutations": 1999,
+        "exceedances": 1076,
+        "pvalue_nominal": 0.5385
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4001": {
+    "ab_mapping_id": "sha256:66366fb9a05b45cbfddac53a158cd653d88c4e9920bb247b23312a1b4080baf7",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "Blue light-source brightness setting",
+        "unit": "integer level"
+      },
+      "B": {
+        "name": "Current drawn by the light source",
+        "unit": "sensor reading (device units)"
+      }
+    },
+    "source_digest": "560694b4e4edc47a0322cfb25383dccefae75e46eaafeadd6c24ed829c019bb4",
+    "request": {
+      "case_id": "D4001",
+      "ab_mapping_id": "sha256:66366fb9a05b45cbfddac53a158cd653d88c4e9920bb247b23312a1b4080baf7",
+      "sample_digest": "sha256:64bf83582fc383f683903c6302e01706d96bd734862423d2b9c021eddb8b1f12",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0017371294314119513,
+      "score_ba": 0.006052503418689216,
+      "margin": 0.004315373987277264,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:64bf83582fc383f683903c6302e01706d96bd734862423d2b9c021eddb8b1f12",
+        "ab_mapping_id": "sha256:66366fb9a05b45cbfddac53a158cd653d88c4e9920bb247b23312a1b4080baf7",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:15a5785c3d5d7c5282fe0e7fb140ecc06d1934eb27f7355fbe36e8aaa9143996",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.004315373987277264,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          85,
+          81,
+          90
+        ],
+        "edges": [
+          -0.525619144661126,
+          0.5372442126315142
+        ],
+        "bin_residual_mean": [
+          -0.016145435015701298,
+          0.08257237612491496,
+          -0.0598070886460943
+        ],
+        "bin_residual_median": [
+          0.00952925867740445,
+          0.05447729486917506,
+          -0.057179920081555057
+        ],
+        "bin_residual_variance": [
+          0.46679423129832776,
+          0.7193904022521533,
+          0.6988440541903834
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.5543775381438952,
+          0.6680853845507305,
+          0.6748709796366255
+        ],
+        "spread_ratio": 1.2173490684636192,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.18017879565512251,
+        "statistic_eta2": 0.01383337148897576,
+        "permutations": 1999,
+        "exceedances": 358,
+        "pvalue_nominal": 0.1795
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          96,
+          81,
+          79
+        ],
+        "edges": [
+          -0.4458125037281144,
+          0.29049717984864226
+        ],
+        "bin_residual_mean": [
+          -0.043311587476215295,
+          -0.07135685316025094,
+          0.1277692489852692
+        ],
+        "bin_residual_median": [
+          -0.021573045999920992,
+          -0.0956793211195449,
+          0.27798980431167436
+        ],
+        "bin_residual_variance": [
+          0.7199741999369992,
+          1.0471788141940612,
+          0.7930337521752983
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.7031379454556458,
+          0.852116818471711,
+          0.7473316819572382
+        ],
+        "spread_ratio": 1.2118771629079472,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.21682592423195388,
+        "statistic_eta2": 0.015132282016938762,
+        "permutations": 1999,
+        "exceedances": 307,
+        "pvalue_nominal": 0.154
+      }
+    },
+    "action": "retain",
+    "reason": "selected_direction_spread_not_flagged",
+    "assessed_result": {
+      "status": "ok",
+      "direction": "A_to_B"
+    }
+  },
+  "D4003": {
+    "ab_mapping_id": "sha256:bfe482ec9602ea68903a79cc674512f18a3e166cc42c0a007be16d1da8170e3d",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Polarizer 1 angle setting",
+        "unit": "degrees"
+      },
+      "B": {
+        "name": "Measured angle of polarizer 1",
+        "unit": "sensor reading (device units)"
+      }
+    },
+    "source_digest": "048e95c94321a647e3ea41f2a77324e9c84a4dacb0d8108965d90192c3a9d563",
+    "request": {
+      "case_id": "D4003",
+      "ab_mapping_id": "sha256:bfe482ec9602ea68903a79cc674512f18a3e166cc42c0a007be16d1da8170e3d",
+      "sample_digest": "sha256:eb7f8cac8b324acb98b437b9b9598a053d36763771eed7dc579dd40f921e0ab4",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0018343747730799394,
+      "score_ba": 0.001312237830966646,
+      "margin": -0.0005221369421132935,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:eb7f8cac8b324acb98b437b9b9598a053d36763771eed7dc579dd40f921e0ab4",
+        "ab_mapping_id": "sha256:bfe482ec9602ea68903a79cc674512f18a3e166cc42c0a007be16d1da8170e3d",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:2c23ca59c636010f717d105854effeec4ae3663f60f82802a4d7f4a2cbf3caaf",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0005221369421132935,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          75,
+          100,
+          81
+        ],
+        "edges": [
+          -0.6554792256022607,
+          0.643738407064973
+        ],
+        "bin_residual_mean": [
+          0.0008397587918550545,
+          -0.0018375342204957359,
+          0.0015275456873972794
+        ],
+        "bin_residual_median": [
+          0.0021318370881333896,
+          -0.001284405319157373,
+          0.008881473304201942
+        ],
+        "bin_residual_variance": [
+          0.0014752556377657796,
+          0.00230553689871766,
+          0.0016557940124379308
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.0318690877299381,
+          0.038224640189600645,
+          0.032611991707389355
+        ],
+        "spread_ratio": 1.1994268713783132,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.0784971634846371,
+        "statistic_eta2": 0.01304108983644819,
+        "permutations": 1999,
+        "exceedances": 358,
+        "pvalue_nominal": 0.1795
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          79,
+          93,
+          84
+        ],
+        "edges": [
+          -0.6195038985793401,
+          0.6195038985793401
+        ],
+        "bin_residual_mean": [
+          -0.0010653691186099541,
+          0.0004023368759907019,
+          4.637003285396391e-05
+        ],
+        "bin_residual_median": [
+          -0.007668908504602147,
+          0.0030371231211669993,
+          0.000642467293224566
+        ],
+        "bin_residual_variance": [
+          0.0011976180394072744,
+          0.0022988301852773143,
+          0.0015807904394829226
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.027907609527023026,
+          0.038347064390279094,
+          0.03165078213372538
+        ],
+        "spread_ratio": 1.374071983956473,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.03555586777867218,
+        "statistic_eta2": 0.029873773034358068,
+        "permutations": 1999,
+        "exceedances": 47,
+        "pvalue_nominal": 0.024
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4007": {
+    "ab_mapping_id": "sha256:cd5a5582f5de865a902edd93446a775b2ea6b46ec06f42e99c2ed04d40ea58fe",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "Measured angle of polarizer 2",
+        "unit": "sensor reading (device units)"
+      },
+      "B": {
+        "name": "Polarizer 2 angle setting",
+        "unit": "degrees"
+      }
+    },
+    "source_digest": "1eef3b6116eec9bf4f002e2b9a86f55673a0395cfdee62f2cbf696375669fafd",
+    "request": {
+      "case_id": "D4007",
+      "ab_mapping_id": "sha256:cd5a5582f5de865a902edd93446a775b2ea6b46ec06f42e99c2ed04d40ea58fe",
+      "sample_digest": "sha256:66c962c7246bc1bb36691d075500d850a319de7d554477efcf2c2ffa7511b4bb",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0022853536565987137,
+      "score_ba": 0.0031366794498644598,
+      "margin": 0.0008513257932657461,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:66c962c7246bc1bb36691d075500d850a319de7d554477efcf2c2ffa7511b4bb",
+        "ab_mapping_id": "sha256:cd5a5582f5de865a902edd93446a775b2ea6b46ec06f42e99c2ed04d40ea58fe",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:ac987d6c7e1d800e881b695e22ca906a8292c5d01b92fc4223ee76c14a4b1db3",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0008513257932657461,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          95,
+          82,
+          79
+        ],
+        "edges": [
+          -0.5024693966533464,
+          0.5491987937871784
+        ],
+        "bin_residual_mean": [
+          0.0019533734038982334,
+          -7.4495950320390435e-06,
+          -0.0022010985628348216
+        ],
+        "bin_residual_median": [
+          -0.006061921396757148,
+          -0.009311304650507102,
+          0.003152520568175436
+        ],
+        "bin_residual_variance": [
+          0.0035534839086289525,
+          0.003608372899751433,
+          0.002650870032557099
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.048943464753377686,
+          0.0494766791379869,
+          0.039368564891073196
+        ],
+        "spread_ratio": 1.2567559745924526,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.07279475713204882,
+        "statistic_eta2": 0.017427159786494752,
+        "permutations": 1999,
+        "exceedances": 228,
+        "pvalue_nominal": 0.1145
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          88,
+          89,
+          79
+        ],
+        "edges": [
+          -0.49747918368635363,
+          0.5803464961813801
+        ],
+        "bin_residual_mean": [
+          -0.0024349917039817193,
+          0.0012603417534643939,
+          0.0014478501880791643
+        ],
+        "bin_residual_median": [
+          0.004598847340563497,
+          0.0020289821858949023,
+          -0.0038931938069413346
+        ],
+        "bin_residual_variance": [
+          0.002930496227001868,
+          0.0035078098367013312,
+          0.0028442687590469885
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.042299637373411504,
+          0.05053302406158779,
+          0.04109447844716878
+        ],
+        "spread_ratio": 1.229679167885127,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.0700599136466183,
+        "statistic_eta2": 0.016369177739048748,
+        "permutations": 1999,
+        "exceedances": 270,
+        "pvalue_nominal": 0.1355
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4005": {
+    "ab_mapping_id": "sha256:214c6c6e61c7e783432ae6df89ccf5030c9cd64b82ce3e89f0cd4c9737800480",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "Infrared light reading, sensor 1 (before the polarizers)",
+        "unit": "sensor reading (device units)"
+      },
+      "B": {
+        "name": "Red light-source brightness setting",
+        "unit": "integer level"
+      }
+    },
+    "source_digest": "81aa0aa28e62e1183d097a3d2e4a500ea14068a28cd62c206ec47332d0ad7ab4",
+    "request": {
+      "case_id": "D4005",
+      "ab_mapping_id": "sha256:214c6c6e61c7e783432ae6df89ccf5030c9cd64b82ce3e89f0cd4c9737800480",
+      "sample_digest": "sha256:3b816ac96e14b1e714256e01e940c3371254f173c1574c4e2f16a7a9cb5058c3",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.002792085788658397,
+      "score_ba": 0.0011542036577312715,
+      "margin": -0.0016378821309271255,
+      "threshold": 0.001,
+      "decision": "B_to_A",
+      "predicted_direction": "B_to_A",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:3b816ac96e14b1e714256e01e940c3371254f173c1574c4e2f16a7a9cb5058c3",
+        "ab_mapping_id": "sha256:214c6c6e61c7e783432ae6df89ccf5030c9cd64b82ce3e89f0cd4c9737800480",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:4644ac594408ac2c796f8884a46b1d09a0afbf80a968252a7e66be09d43d2fc4",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0016378821309271255,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          75,
+          91,
+          90
+        ],
+        "edges": [
+          -0.5263816983699712,
+          0.4530285144786362
+        ],
+        "bin_residual_mean": [
+          -0.0812547290248734,
+          0.09492940861764165,
+          -0.027467082761069416
+        ],
+        "bin_residual_median": [
+          -0.045044660330677014,
+          0.22669987483893855,
+          0.04582251094916773
+        ],
+        "bin_residual_variance": [
+          0.3117506834709197,
+          0.6289039589248978,
+          0.42050575711665245
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.46287322966119326,
+          0.6676156960718562,
+          0.5127798976496464
+        ],
+        "spread_ratio": 1.4423294614824174,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.2589798924095508,
+        "statistic_eta2": 0.04766608582348992,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          80,
+          77,
+          99
+        ],
+        "edges": [
+          -0.58668066573974,
+          0.5131665709277629
+        ],
+        "bin_residual_mean": [
+          -0.013510417930341505,
+          -0.03775573025647222,
+          0.038176939865544816
+        ],
+        "bin_residual_median": [
+          -0.04426307045447023,
+          -0.1303646820985252,
+          -0.04406231223836882
+        ],
+        "bin_residual_variance": [
+          0.41564610137199576,
+          0.506523252623332,
+          0.4716035542027498
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.5174382689533495,
+          0.5704790912598018,
+          0.5843696643859442
+        ],
+        "spread_ratio": 1.1293514597750576,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.11192931776624153,
+        "statistic_eta2": 0.005453509460846325,
+        "permutations": 1999,
+        "exceedances": 1010,
+        "pvalue_nominal": 0.5055
+      }
+    },
+    "action": "retain",
+    "reason": "selected_direction_spread_not_flagged",
+    "assessed_result": {
+      "status": "ok",
+      "direction": "B_to_A"
+    }
+  },
+  "D4013": {
+    "ab_mapping_id": "sha256:f242560eceee9a242739009a28510534f3c0b4215bb20595b9c85cf1e6edf24d",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Visible light reading, sensor 1 (before the polarizers)",
+        "unit": "sensor reading (device units)"
+      },
+      "B": {
+        "name": "Blue light-source brightness setting",
+        "unit": "integer level"
+      }
+    },
+    "source_digest": "55c11d1cbab6827c7988b04abe8168696b1c51c0621d0427db91c22c2e77001d",
+    "request": {
+      "case_id": "D4013",
+      "ab_mapping_id": "sha256:f242560eceee9a242739009a28510534f3c0b4215bb20595b9c85cf1e6edf24d",
+      "sample_digest": "sha256:859f99d14901ca6f44d6fd6ee71b79265aa245609edf58e5f4cc97fbb04047a1",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.005857656892870361,
+      "score_ba": 0.001762795197213932,
+      "margin": -0.004094861695656429,
+      "threshold": 0.001,
+      "decision": "B_to_A",
+      "predicted_direction": "B_to_A",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:859f99d14901ca6f44d6fd6ee71b79265aa245609edf58e5f4cc97fbb04047a1",
+        "ab_mapping_id": "sha256:f242560eceee9a242739009a28510534f3c0b4215bb20595b9c85cf1e6edf24d",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:fa3de73d8bb84b7f83f297695ec1e09ef73a2cf2654479611c7cbc8fba68e413",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.004094861695656429,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          88,
+          87,
+          81
+        ],
+        "edges": [
+          -0.5651426688953067,
+          0.4295672372231259
+        ],
+        "bin_residual_mean": [
+          -0.010164988700552947,
+          -0.06050188427029046,
+          0.07376098561093422
+        ],
+        "bin_residual_median": [
+          -0.06921490598057202,
+          -0.07450742269595224,
+          0.12195032945004808
+        ],
+        "bin_residual_variance": [
+          0.2104704843402977,
+          0.5466552164630465,
+          0.32798825718083263
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.3597927248884238,
+          0.6092777359586212,
+          0.4605921319241387
+        ],
+        "spread_ratio": 1.6934131621131747,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.2235647922541748,
+        "statistic_eta2": 0.08107353148459395,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          102,
+          67,
+          87
+        ],
+        "edges": [
+          -0.5381336625577398,
+          0.5481922356896601
+        ],
+        "bin_residual_mean": [
+          -0.009065649314418493,
+          -0.004584766328245957,
+          0.01696543481666112
+        ],
+        "bin_residual_median": [
+          -0.1140736224780025,
+          -0.018416181587513375,
+          -0.0822114997426602
+        ],
+        "bin_residual_variance": [
+          0.28411688165720694,
+          0.34314205331813685,
+          0.5235309755245314
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.4306623693428693,
+          0.4704681843766063,
+          0.5821647345001673
+        ],
+        "spread_ratio": 1.3517891878700001,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.042419980950009595,
+        "statistic_eta2": 0.03095329636379253,
+        "permutations": 1999,
+        "exceedances": 33,
+        "pvalue_nominal": 0.017
+      }
+    },
+    "action": "withhold",
+    "reason": "selected_direction_spread_flag",
+    "assessed_result": {
+      "status": "policy_abstention",
+      "direction": null
+    }
+  },
+  "D4011": {
+    "ab_mapping_id": "sha256:8c766ceaafa164f06770d42570fd39a17f90d4f1cfa1794664f1f5627f04407c",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Infrared light reading, sensor 3 (after the polarizers)",
+        "unit": "sensor reading (device units)"
+      },
+      "B": {
+        "name": "Polarizer 1 angle setting",
+        "unit": "degrees"
+      }
+    },
+    "source_digest": "8c6131ac50b793475c56e9809d648c91b123b147322e3fe77babe097a84e28be",
+    "request": {
+      "case_id": "D4011",
+      "ab_mapping_id": "sha256:8c766ceaafa164f06770d42570fd39a17f90d4f1cfa1794664f1f5627f04407c",
+      "sample_digest": "sha256:4817be430b017649d0f8e02e432ba469289c5fe3045d37540f749dc590ebfb8d",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0005891664423525374,
+      "score_ba": 0.0011705933201025156,
+      "margin": 0.0005814268777499782,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:4817be430b017649d0f8e02e432ba469289c5fe3045d37540f749dc590ebfb8d",
+        "ab_mapping_id": "sha256:8c766ceaafa164f06770d42570fd39a17f90d4f1cfa1794664f1f5627f04407c",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:9e1d3e57a55fb17c6851d1257762d260dddf6c1103808c6d2e2e13cb8e15601e",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0005814268777499782,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          85,
+          82,
+          89
+        ],
+        "edges": [
+          -0.4531052177712155,
+          0.4512779350002602
+        ],
+        "bin_residual_mean": [
+          -0.010397896151594723,
+          -0.051910653168298765,
+          0.045739045759193846
+        ],
+        "bin_residual_median": [
+          0.19772248064418416,
+          -0.2515289573788652,
+          0.024962097286110527
+        ],
+        "bin_residual_variance": [
+          1.0172745412595863,
+          0.8897876361536243,
+          1.1116124009197
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.8893592543458562,
+          0.7927236816070993,
+          0.8936218898525013
+        ],
+        "spread_ratio": 1.1272804264417202,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.09769595683484775,
+        "statistic_eta2": 0.007461302757607792,
+        "permutations": 1999,
+        "exceedances": 748,
+        "pvalue_nominal": 0.3745
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          83,
+          85,
+          88
+        ],
+        "edges": [
+          -0.6076991432994334,
+          0.597828911784105
+        ],
+        "bin_residual_mean": [
+          -0.0740460294844286,
+          0.15279676886528037,
+          -0.06964895012542636
+        ],
+        "bin_residual_median": [
+          -0.22878229523840937,
+          0.08348082141200804,
+          -0.028876261092178404
+        ],
+        "bin_residual_variance": [
+          1.1067542696064538,
+          1.1709273755513738,
+          1.0044387657531633
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.855679651205413,
+          0.8617823145884967,
+          0.8386803410323622
+        ],
+        "spread_ratio": 1.0275456242693104,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.21715059223053026,
+        "statistic_eta2": 0.00026659906369405693,
+        "permutations": 1999,
+        "exceedances": 1951,
+        "pvalue_nominal": 0.976
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4004": {
+    "ab_mapping_id": "sha256:ffb22ce58ba8b2dbf29f436177a99b204484a29c05d62cd43a71c01b922a4e25",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Visible light reading, sensor 3 (after the polarizers)",
+        "unit": "sensor reading (device units)"
+      },
+      "B": {
+        "name": "Polarizer 2 angle setting",
+        "unit": "degrees"
+      }
+    },
+    "source_digest": "28e10c782ea572942404ef03f93ead7bcc75255c8b7a4527ac3f7b8129307de8",
+    "request": {
+      "case_id": "D4004",
+      "ab_mapping_id": "sha256:ffb22ce58ba8b2dbf29f436177a99b204484a29c05d62cd43a71c01b922a4e25",
+      "sample_digest": "sha256:7acbe87bff263534bf2ad359a6f1c67c8e5ca9b750dfdf6e7e533453cb0fec7c",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0014784464129272519,
+      "score_ba": 0.0006969725202638198,
+      "margin": -0.0007814738926634321,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:7acbe87bff263534bf2ad359a6f1c67c8e5ca9b750dfdf6e7e533453cb0fec7c",
+        "ab_mapping_id": "sha256:ffb22ce58ba8b2dbf29f436177a99b204484a29c05d62cd43a71c01b922a4e25",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:008abfe39a86cde5ce16f036058b0f80f16af1d2e7b9262e5dfcd4fe0a842d3e",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0007814738926634321,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          91,
+          77,
+          88
+        ],
+        "edges": [
+          -0.4707304453228422,
+          0.4209703559652479
+        ],
+        "bin_residual_mean": [
+          -0.05270491974828301,
+          0.2927229299958451,
+          -0.21097975354489715
+        ],
+        "bin_residual_median": [
+          -0.37076325773861274,
+          0.34854387517925745,
+          -0.2342004868769724
+        ],
+        "bin_residual_variance": [
+          1.1342534300607106,
+          0.9208003943421484,
+          1.1038584136715224
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.9097850260889401,
+          0.8177979447876276,
+          0.8763355164128775
+        ],
+        "spread_ratio": 1.1124814288023193,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.4826115215925432,
+        "statistic_eta2": 0.004276499926833037,
+        "permutations": 1999,
+        "exceedances": 1152,
+        "pvalue_nominal": 0.5765
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          89,
+          80,
+          87
+        ],
+        "edges": [
+          -0.4808759971494709,
+          0.5825953170754041
+        ],
+        "bin_residual_mean": [
+          -0.01883374403399794,
+          0.039128898023614966,
+          -0.003441433944495233
+        ],
+        "bin_residual_median": [
+          -0.06720768343644881,
+          -0.03198683316394764,
+          -0.16926353465954536
+        ],
+        "bin_residual_variance": [
+          1.3133536532524042,
+          1.2583575746779752,
+          1.2519171540307175
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.9432553163528276,
+          0.8913882722976261,
+          0.8426051745924809
+        ],
+        "spread_ratio": 1.1194511317937554,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.05161801635224014,
+        "statistic_eta2": 0.003667749370856978,
+        "permutations": 1999,
+        "exceedances": 1258,
+        "pvalue_nominal": 0.6295
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4008": {
+    "ab_mapping_id": "sha256:bf6c1984bd10097906cb4af0006206211d4e259cf7678d10b51df63a041b096f",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "Brightness of LED 1 beside sensor 1",
+        "unit": "integer level"
+      },
+      "B": {
+        "name": "Infrared light reading, sensor 1 (before the polarizers)",
+        "unit": "sensor reading (device units)"
+      }
+    },
+    "source_digest": "a421453d117891d0c87d447b301003a1660a5df6e115924330ff0ce210a37471",
+    "request": {
+      "case_id": "D4008",
+      "ab_mapping_id": "sha256:bf6c1984bd10097906cb4af0006206211d4e259cf7678d10b51df63a041b096f",
+      "sample_digest": "sha256:d315b02d579c84336a2f77c3e3ed16d26f80a1ff3bc6782e056c30cbdce266e1",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0017408576424395408,
+      "score_ba": 0.001483650428281644,
+      "margin": -0.0002572072141578967,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:d315b02d579c84336a2f77c3e3ed16d26f80a1ff3bc6782e056c30cbdce266e1",
+        "ab_mapping_id": "sha256:bf6c1984bd10097906cb4af0006206211d4e259cf7678d10b51df63a041b096f",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:6d46c6d314c8d1f93e19d8d3f204d59a8e3db9933ee216c7f49f8123a56d9c4c",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0002572072141578967,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          76,
+          99,
+          81
+        ],
+        "edges": [
+          -0.5689664193396496,
+          0.5941546217088468
+        ],
+        "bin_residual_mean": [
+          -0.011152747538284718,
+          0.0465911228215769,
+          -0.04768700748033698
+        ],
+        "bin_residual_median": [
+          -0.014732805103628857,
+          -0.0816203572892645,
+          -0.10832051475301556
+        ],
+        "bin_residual_variance": [
+          0.9271581569423645,
+          1.121447878753284,
+          0.8406154625386433
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.749203091926936,
+          0.831848337620326,
+          0.7251938208076977
+        ],
+        "spread_ratio": 1.1470703607124504,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.09596163532178174,
+        "statistic_eta2": 0.005983146469133083,
+        "permutations": 1999,
+        "exceedances": 935,
+        "pvalue_nominal": 0.468
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          76,
+          95,
+          85
+        ],
+        "edges": [
+          -0.4998864507400782,
+          0.3917450792236277
+        ],
+        "bin_residual_mean": [
+          -0.010040907525700428,
+          -0.010353540550361423,
+          0.028274980990983568
+        ],
+        "bin_residual_median": [
+          -0.08922350953194355,
+          0.0688537363902238,
+          -0.012058829060589554
+        ],
+        "bin_residual_variance": [
+          0.8534554490778459,
+          0.9078375008591753,
+          0.9715878573828751
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.7788390850927741,
+          0.8147756306908358,
+          0.8409525543111036
+        ],
+        "spread_ratio": 1.0797513509622216,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.040661304147903025,
+        "statistic_eta2": 0.0024647624463351673,
+        "permutations": 1999,
+        "exceedances": 1499,
+        "pvalue_nominal": 0.75
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4012": {
+    "ab_mapping_id": "sha256:7b79b3089170d0183ebaa556ea7abd4a284fea5da173047376ecc9f0bb890bcf",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Brightness of LED 1 beside sensor 3",
+        "unit": "integer level"
+      },
+      "B": {
+        "name": "Infrared light reading, sensor 3 (after the polarizers)",
+        "unit": "sensor reading (device units)"
+      }
+    },
+    "source_digest": "b1e6c676b82f2a17796b80f0c4112d7ca6373f5ba36e7fb1960be03806b323a2",
+    "request": {
+      "case_id": "D4012",
+      "ab_mapping_id": "sha256:7b79b3089170d0183ebaa556ea7abd4a284fea5da173047376ecc9f0bb890bcf",
+      "sample_digest": "sha256:fa5d00e50d152d39a548894827b1bb892f93ed52b773eb9af6558ea143672474",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0024578583392376877,
+      "score_ba": 0.002195231736902248,
+      "margin": -0.0002626266023354395,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:fa5d00e50d152d39a548894827b1bb892f93ed52b773eb9af6558ea143672474",
+        "ab_mapping_id": "sha256:7b79b3089170d0183ebaa556ea7abd4a284fea5da173047376ecc9f0bb890bcf",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:0a7190d7a86a8c5c269895dafd146f9ef9db290e10806713df702a0f42d06652",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0002626266023354395,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          93,
+          97,
+          66
+        ],
+        "edges": [
+          -0.6048301352253642,
+          0.5914344639327087
+        ],
+        "bin_residual_mean": [
+          0.038834922252105546,
+          0.059739844917711046,
+          -0.14304297363931004
+        ],
+        "bin_residual_median": [
+          0.07061904410053838,
+          0.07330148299682857,
+          -0.021727984169597883
+        ],
+        "bin_residual_variance": [
+          0.9773680527446433,
+          1.3560353293438043,
+          0.9697148353267829
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.805820959763434,
+          0.8998181865308221,
+          0.783749360452995
+        ],
+        "spread_ratio": 1.1480943167988567,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.19220068190557826,
+        "statistic_eta2": 0.006261044503928451,
+        "permutations": 1999,
+        "exceedances": 924,
+        "pvalue_nominal": 0.4625
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          70,
+          103,
+          83
+        ],
+        "edges": [
+          -0.5225432716132004,
+          0.5259356038333162
+        ],
+        "bin_residual_mean": [
+          -0.0658559417712022,
+          0.11755843915839242,
+          -0.08290189049020118
+        ],
+        "bin_residual_median": [
+          0.08742125460230468,
+          0.016220803209527734,
+          -0.058764538250310916
+        ],
+        "bin_residual_variance": [
+          0.9729274553369887,
+          1.107528895005454,
+          0.9608047774889459
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.8455559541864547,
+          0.9098504406871497,
+          0.8199009455135505
+        ],
+        "spread_ratio": 1.109707758804033,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.19846177043642632,
+        "statistic_eta2": 0.005661378850306992,
+        "permutations": 1999,
+        "exceedances": 957,
+        "pvalue_nominal": 0.479
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4002": {
+    "ab_mapping_id": "sha256:45e38f6be63f93556c75a4c843a513779e4174356ce6a10bfd84facfc53e93ce",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Infrared light reading, sensor 1 (before the polarizers)",
+        "unit": "sensor reading (device units)"
+      },
+      "B": {
+        "name": "Infrared light reading, sensor 2 (between the polarizers)",
+        "unit": "sensor reading (device units)"
+      }
+    },
+    "source_digest": "88bf102f2b13b8f4fd4e517fd53283f8ff00e16b5d2e5b59392f8fd37aa10679",
+    "request": {
+      "case_id": "D4002",
+      "ab_mapping_id": "sha256:45e38f6be63f93556c75a4c843a513779e4174356ce6a10bfd84facfc53e93ce",
+      "sample_digest": "sha256:6bd42089cd50695f9c136adc2f73835b2fe3769216fac1759a6da68b5d05cc42",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.005388303065969734,
+      "score_ba": 0.006381040996024638,
+      "margin": 0.0009927379300549042,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:6bd42089cd50695f9c136adc2f73835b2fe3769216fac1759a6da68b5d05cc42",
+        "ab_mapping_id": "sha256:45e38f6be63f93556c75a4c843a513779e4174356ce6a10bfd84facfc53e93ce",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:527dbbd5b0afd5c99518b7f0d27f1282a16853ea238e66b0fc0f54a0a08b1c9e",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0009927379300549042,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          78,
+          89,
+          89
+        ],
+        "edges": [
+          -0.44757665932882507,
+          0.4646859421596852
+        ],
+        "bin_residual_mean": [
+          -0.030089322722322124,
+          -0.01257544970309715,
+          0.03138099820446719
+        ],
+        "bin_residual_median": [
+          -0.03040050282106392,
+          -0.05793923101494023,
+          0.03822929901147304
+        ],
+        "bin_residual_variance": [
+          0.06496434749458065,
+          0.10916745683325325,
+          0.19329871265440188
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.20656378412699233,
+          0.26588945698313426,
+          0.3535626849939189
+        ],
+        "spread_ratio": 1.7116392715605648,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.17443806526289332,
+        "statistic_eta2": 0.07673085160693761,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          84,
+          82,
+          90
+        ],
+        "edges": [
+          -0.4031266562125544,
+          0.41412141307693634
+        ],
+        "bin_residual_mean": [
+          0.016679780312306176,
+          -0.05240242317541951,
+          0.03450649646450098
+        ],
+        "bin_residual_median": [
+          0.03170270946431844,
+          -0.05605685954733589,
+          -0.005184720340409371
+        ],
+        "bin_residual_variance": [
+          0.05261105562486519,
+          0.16041401340958153,
+          0.22950622873529233
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.18249579135106503,
+          0.3053131582656297,
+          0.38726322092476007
+        ],
+        "spread_ratio": 2.122039188179339,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.22515599042686088,
+        "statistic_eta2": 0.11596520892064693,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4000": {
+    "ab_mapping_id": "sha256:e37026c3e40bef79b00a24659de2e058db64285189e9d06725d10af84e9fa5e9",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "Current drawn by the light source",
+        "unit": "sensor reading (device units)"
+      },
+      "B": {
+        "name": "Visible light reading, sensor 1 (before the polarizers)",
+        "unit": "sensor reading (device units)"
+      }
+    },
+    "source_digest": "383b43d78efef30afa9bb1384d587fd500b69421ac7024f084451711bde391d6",
+    "request": {
+      "case_id": "D4000",
+      "ab_mapping_id": "sha256:e37026c3e40bef79b00a24659de2e058db64285189e9d06725d10af84e9fa5e9",
+      "sample_digest": "sha256:db971879065ff9ed464df4565c410fc5c61c45db205308702b28b71f8d2ea8cf",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0022857517861043916,
+      "score_ba": 0.0013744062539227976,
+      "margin": -0.000911345532181594,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:db971879065ff9ed464df4565c410fc5c61c45db205308702b28b71f8d2ea8cf",
+        "ab_mapping_id": "sha256:e37026c3e40bef79b00a24659de2e058db64285189e9d06725d10af84e9fa5e9",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:d381b0fd897eb2b532b2b7a840ee7c9655ba35bb8c3f91d13e5cb828e25a70df",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.000911345532181594,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          79,
+          63,
+          114
+        ],
+        "edges": [
+          -0.43322128791619263,
+          0.24926886412408622
+        ],
+        "bin_residual_mean": [
+          0.05908793634890092,
+          -0.08354644477154131,
+          0.007895274900118905
+        ],
+        "bin_residual_median": [
+          -0.14336460736696188,
+          0.10653833206069072,
+          0.05092400223990182
+        ],
+        "bin_residual_variance": [
+          0.4924521471565998,
+          0.5723762244658633,
+          0.7851951977714224
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.5575722852982685,
+          0.664906946423134,
+          0.6964010058715782
+        ],
+        "spread_ratio": 1.2489878428929522,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.1785613063460359,
+        "statistic_eta2": 0.015099355312597337,
+        "permutations": 1999,
+        "exceedances": 336,
+        "pvalue_nominal": 0.1685
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          77,
+          74,
+          105
+        ],
+        "edges": [
+          -0.5062948132692517,
+          0.39245975077645345
+        ],
+        "bin_residual_mean": [
+          -0.019431433018193656,
+          0.056429635325296726,
+          -0.021045264810857844
+        ],
+        "bin_residual_median": [
+          -0.09633961823512328,
+          0.03711023548560321,
+          0.00297519743478708
+        ],
+        "bin_residual_variance": [
+          0.4037259529628767,
+          0.6680256377109028,
+          0.6788439284320642
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.48881694689850097,
+          0.6467214237277991,
+          0.640894923756792
+        ],
+        "spread_ratio": 1.3230339656413053,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.10109182846939462,
+        "statistic_eta2": 0.02165637045394337,
+        "permutations": 1999,
+        "exceedances": 141,
+        "pvalue_nominal": 0.071
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D4006": {
+    "ab_mapping_id": "sha256:031a8b32b5d1663e2b60cd09e6c546b7136da13203ffc9f5f540964ef3caf17d",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Red light-source brightness setting",
+        "unit": "integer level"
+      },
+      "B": {
+        "name": "Polarizer 1 angle setting",
+        "unit": "degrees"
+      }
+    },
+    "source_digest": "e89b23155f416271eace8fd790b4a58369eb7ffa1b9df05aef2fcd67b7ef551c",
+    "request": {
+      "case_id": "D4006",
+      "ab_mapping_id": "sha256:031a8b32b5d1663e2b60cd09e6c546b7136da13203ffc9f5f540964ef3caf17d",
+      "sample_digest": "sha256:64b22aa1f12c9ff0bff98303505674cc5af303e86e176f7169c4b3489245a76a",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.00044746320652089657,
+      "score_ba": 0.00024351174964770068,
+      "margin": -0.0002039514568731959,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:64b22aa1f12c9ff0bff98303505674cc5af303e86e176f7169c4b3489245a76a",
+        "ab_mapping_id": "sha256:031a8b32b5d1663e2b60cd09e6c546b7136da13203ffc9f5f540964ef3caf17d",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:376e8411ffb3cbdbf23a1dafddf48b74e9da090de8745206ea140ebbda83f7e9",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0002039514568731959,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          79,
+          82,
+          95
+        ],
+        "edges": [
+          -0.5550120740114095,
+          0.5142094497570251
+        ],
+        "bin_residual_mean": [
+          -0.03426592253155915,
+          0.019123161372095226,
+          0.01254990118835041
+        ],
+        "bin_residual_median": [
+          -0.14166173683678757,
+          -0.21509875015936997,
+          -0.016515304703905
+        ],
+        "bin_residual_variance": [
+          0.9951427722110617,
+          1.0866533494165798,
+          1.0098851409369267
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.8258937707441862,
+          0.8895195662665952,
+          0.8651636178740318
+        ],
+        "spread_ratio": 1.0770387158448693,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.05290492962903482,
+        "statistic_eta2": 0.0021703109554799442,
+        "permutations": 1999,
+        "exceedances": 1526,
+        "pvalue_nominal": 0.7635
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          68,
+          104,
+          84
+        ],
+        "edges": [
+          -0.6921558682770826,
+          0.6001597784560136
+        ],
+        "bin_residual_mean": [
+          -0.007244664340498006,
+          0.008642721760220492,
+          0.004788928925168833
+        ],
+        "bin_residual_median": [
+          -0.05863048071394709,
+          0.11756123501741236,
+          0.08247343486332696
+        ],
+        "bin_residual_variance": [
+          0.9707805752011155,
+          1.0675190215289536,
+          1.0596655083045081
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.8073847311235716,
+          0.8796128358665674,
+          0.8683358894366633
+        ],
+        "spread_ratio": 1.0894593394681638,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.015675732012162758,
+        "statistic_eta2": 0.003005692640658531,
+        "permutations": 1999,
+        "exceedances": 1380,
+        "pvalue_nominal": 0.6905
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  }
+}

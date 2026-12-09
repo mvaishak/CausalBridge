@@ -1,0 +1,23 @@
+{
+  "policy": {
+    "version": "anm-evidence-reliability-v1",
+    "rule": "Withhold an ANM directional result when the nominal mean-detrended IID residual-spread p-value for its chosen direction is at or below 0.025. Use E3 evidence for that case. Keep the original E4 evidence in every other case.",
+    "nominal_pvalue_cutoff": 0.025,
+    "mode": "mean_detrended",
+    "permutation_scheme": "iid",
+    "frozen_anm_sha256": "e93182d268276096deb9e21590d69db3e4eb0e9fb48a9e8f8be61cac76ffd588",
+    "spread_protocol_sha256": "2d77c17fa0b8cab08ef45377154b5fce4c421493f4561c2cc86b18325d49897e"
+  },
+  "policy_sha256": "068c9f1e91ac752741860a20e756fa50e88273f589b714d118d40a4f788930d2",
+  "protocol_sha256": "f759a64ab5946b75d8ea92576224880d47c9ca68dd90e8ed2cef75e409690d89",
+  "source_sha256": "477f2b75faffb9255d53fe3b375ed1c8581224301ece64590abc558059780e05",
+  "runtime_manifest_sha256": "03a8a0ad6f2bf67ea802324dd05c1c7ead2b899649e3fe6046f464c875770957",
+  "suite": "sachs-cd3cd28-v1",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "files": {
+    "audit.json": "209c4f4de368e3e16c30124407b77a6045bbbc7109a6d7bbfadc664e31b372f8",
+    "unchanged.json": "46913cbbc02182cb9ffb894d9ed8fee759d6e7b4e82adff5899dd49ed6a8835f",
+    "assessed.json": "2335730c370431f8f24802db68b7d7cc50ea39ff3d77e2eaa2cd4b11b43a2a3d"
+  }
+}

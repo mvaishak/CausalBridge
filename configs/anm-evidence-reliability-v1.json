@@ -1,0 +1,9 @@
+{
+  "version": "anm-evidence-reliability-v1",
+  "rule": "Withhold an ANM directional result when the nominal mean-detrended IID residual-spread p-value for its chosen direction is at or below 0.025. Use E3 evidence for that case. Keep the original E4 evidence in every other case.",
+  "nominal_pvalue_cutoff": 0.025,
+  "mode": "mean_detrended",
+  "permutation_scheme": "iid",
+  "frozen_anm_sha256": "e93182d268276096deb9e21590d69db3e4eb0e9fb48a9e8f8be61cac76ffd588",
+  "spread_protocol_sha256": "2d77c17fa0b8cab08ef45377154b5fce4c421493f4561c2cc86b18325d49897e"
+}
