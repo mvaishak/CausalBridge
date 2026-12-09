@@ -1,0 +1,18 @@
+{
+  "experimental_responses": 85,
+  "new_calls": 69,
+  "reused": 16,
+  "compatibility_probe_calls_previously_completed": 1,
+  "estimated_additional_cost_usd": 0.026364599999999995,
+  "estimated_total_cost_including_probe_usd": 0.032722999999999995,
+  "budget_usd": 0.15,
+  "within_budget": true,
+  "scope": "exploratory previously opened labels",
+  "counts": {
+    "correct": 79,
+    "wrong": 2,
+    "abstention": 4,
+    "execution_failure": 0
+  },
+  "checker_rejections": 0
+}

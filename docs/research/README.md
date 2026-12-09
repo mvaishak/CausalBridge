@@ -15,3 +15,25 @@ This is the entry point for final DSC-261 writing. The frozen [final report](../
 | Synthetic counterfactual cue protocol | [Protocol](../experiments/diagnostic-counterfactual-study-v1.md) | Prepared, no verified live run |
 
 See [results](results-summary.md), [limitations](limitations.md), [branch and experimental provenance](branch-provenance.md), the [file-level integration manifest](../reviews/scientific-integration-manifest.md), and the [consolidation verification report](../reviews/research-consolidation-report.md). The original [lineage audit](../reviews/branch-lineage-and-provenance-audit.md) must be read with its [v3 correction](../reviews/branch-lineage-provenance-reconciliation.md); the former's unexecuted-v3 claim is superseded.
+
+## Hosted follow-ups and offline reuse
+
+The [registry](experiment-registry.md) and [results summary](results-summary.md) include
+the completed controlled-cue and semantic/numeric ablation studies. Frozen records follow
+the existing `run-records.tar.gz` plus SHA-256 manifest convention.
+[Hosted API study notes](hosted-api-studies-2026-12-08.md)
+explain the endpoint distinction and key precedence. No API calls are needed for replay:
+
+```bash
+uv run python -m causalbridge.evaluation.hosted_replay --output runs/hosted-replay
+```
+
+The [Grok comparison](../../artifacts/grok-replication-20261208-01/report.md) repeats
+the 85 cue cells and 34 new evidence cells using Arunima's profile.
+Run `uv run python -m causalbridge.evaluation.grok_replay --output runs/grok-replay`
+for offline native-output, GPT-input, reuse and scoring checks.
+
+The [Grok default-reasoning repeat](../../artifacts/grok-reasoning-replication-20261208-01/report.md)
+adds the fifth configuration. Replay it offline with
+`uv run python -m causalbridge.evaluation.grok_replay --reasoning --output runs/grok-on-replay`.
+The preceding GPT and Grok-off replay commands and archives remain unchanged.

@@ -1,0 +1,11 @@
+{
+  "archive": "run-records.tar.gz",
+  "sha256": "ebf5d4034b4eb596756ec96cbb4b2a28f51b26a6f80103aca6adc244fa70c512",
+  "bytes": 680783,
+  "snapshot_files": 281,
+  "replay": "uv run python -m causalbridge.evaluation.hosted_replay --output runs/hosted-replay",
+  "note": "Raw snapshot and historical execution source are frozen; use the maintained offline replayer for rescoring. Live remeasurement is not bit reproducible.",
+  "acquisition_source_note": "Additional acquisition-source scripts reflect consolidation-time credential helper cleanup; original executed source snapshots and all experimental bytes remain unchanged.",
+  "published_files": 285,
+  "publication_redactions": "Provider encrypted reasoning omitted; publication-redactions.json retains original hashes. All scientific outputs and usage unchanged; originals retained locally."
+}

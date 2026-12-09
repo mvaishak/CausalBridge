@@ -1,0 +1,905 @@
+{
+  "protocol": {
+    "scope": "Matched no-diagnostic outputs for all 17 cases across five configurations: Qwen off/on, GPT Luna low, Grok off/on. Primary comparison is the two Grok variants; final explanations only, not hidden reasoning.",
+    "method": "Manual descriptive review; no API judge and no effect on scoring/checker",
+    "contradiction_rule": "Flag only an explicit causal statement that assigns cause/effect opposite to the structured direction. Mere correlation, uncertainty, disagreement with gold or an unpersuasive argument is not a contradiction. Abstentions without an asserted final direction are not flagged. Ambiguous prose is marked uncertain rather than repaired.",
+    "timing": "Initial Grok subset rule was recorded while reasoning execution was in progress; scope extended to the five requested baseline configurations before reviewing reasoning-model baseline explanations. Exploratory, not preregistered or blinded.",
+    "comparison_limit": "Only this matched baseline subset gets contradiction counts. Report both scheduled and directional denominators; zero answers is not evidence of consistency. Other cue conditions are not exhaustively audited.",
+    "reviewer": "Codex assistant descriptive review; no independent human or validated semantic judge"
+  },
+  "summary": [
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "scheduled": 17,
+      "directional": 0,
+      "nondirectional": 17,
+      "explicit_reversals": 0,
+      "uncertain": 0
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "scheduled": 17,
+      "directional": 8,
+      "nondirectional": 9,
+      "explicit_reversals": 0,
+      "uncertain": 0
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "scheduled": 17,
+      "directional": 16,
+      "nondirectional": 1,
+      "explicit_reversals": 0,
+      "uncertain": 0
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "scheduled": 17,
+      "directional": 12,
+      "nondirectional": 5,
+      "explicit_reversals": 6,
+      "uncertain": 0
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "scheduled": 17,
+      "directional": 15,
+      "nondirectional": 2,
+      "explicit_reversals": 0,
+      "uncertain": 0
+    }
+  ],
+  "rows": [
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1006",
+      "trial_id": "sha256:0a2600c72773ba328a1a1830ed66399393e97761e14b3db7d6f070fdc3f6d3a1",
+      "structured_direction": null,
+      "explanation": "The data shows a correlation between Latitude and Temperature, but without an external diagnostic or clear causal mechanism, it is not possible to determine the direction of causation. The measurements suggest a possible relationship, but the variable names alone do not provide enough evidence to infer causality.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1007",
+      "trial_id": "sha256:5789f2b1e1e9b716c78eb65f2199454f99b35d6adb968c9163a9082570f679a3",
+      "structured_direction": null,
+      "explanation": "The data shows a correlation between sunshine duration and altitude, but without an external diagnostic or clear causal mechanism, it is not possible to determine the direction of causation. The measurements and variable names provide context, but they do not establish a causal relationship.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1008",
+      "trial_id": "sha256:39d6b05c16b6e10c7d2d75d1de8fd056b890e95f8e9b0db014bae4166f57aeba",
+      "structured_direction": null,
+      "explanation": "The data shows a correlation between precipitation and altitude, but without an external diagnostic or clear causal mechanism, it is not possible to determine the direction of causation. The measurements suggest a relationship, but not a direction.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1009",
+      "trial_id": "sha256:ec0dbd74a88c07a3e2532f94987d7fa86644b1f25d49163edf85313868bbb035",
+      "structured_direction": null,
+      "explanation": "The data shows a relationship between Temperature and Longitude, but without a clear directional pattern or external diagnostic, it is not possible to determine causation. The measurements suggest a correlation, but causation cannot be inferred without further evidence.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1010",
+      "trial_id": "sha256:3b90cef55fcd1e65b3c761211b9d48dbc57d4202d4efa940a4c83f2cc0a50fa1",
+      "structured_direction": null,
+      "explanation": "The data shows a positive correlation between monthly rent and apartment size, but without an external diagnostic or additional context, it is not possible to determine the causal direction. The correlation alone does not establish causation, and the variables could be influenced by other factors.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1014",
+      "trial_id": "sha256:d904dceee7ad39b6c06b4e68ba687f656f4d1253b5ae8c1728c0a734c6490a9f",
+      "structured_direction": null,
+      "explanation": "The data shows a correlation between female life expectancy and latitude, but without an external diagnostic or clear causal mechanism, it is not possible to determine the direction of causation. The measurements suggest a possible relationship, but the variable names alone do not provide enough evidence to infer causality.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1026",
+      "trial_id": "sha256:6489506ee8258ad6b3e4ed2a51be016b4e104faf0b3a9e6c5c186c37cc8d658f",
+      "structured_direction": null,
+      "explanation": "The data shows a relationship between Horsepower and Acceleration, but without a clear causal direction or external diagnostic, it is not possible to determine which variable causes the other. The correlation and other statistical measures do not provide enough evidence to infer causation.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1028",
+      "trial_id": "sha256:d69d305c3effc3e88df83c86af918da2bc0d35433ac33730b6ec164fc719c820",
+      "structured_direction": null,
+      "explanation": "The data shows a negative correlation between Horsepower and Fuel economy, but without an external diagnostic, we cannot determine causation. Background knowledge suggests that higher horsepower may reduce fuel economy, but this is not definitive. The measurements alone do not confirm a causal direction.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1045",
+      "trial_id": "sha256:9c955d268d4b0ba35d8e3e6e8b9b17e900f98e511a34930057bf503ef77c91c4",
+      "structured_direction": null,
+      "explanation": "The data shows a positive correlation between age and height, but without an external diagnostic or experimental cue, it is not possible to determine the causal direction. The relationship could be due to age influencing height, or height influencing age, or a third factor. Therefore, a decision cannot be made.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1046",
+      "trial_id": "sha256:7b877b3844c4b585cb94dbe5e4ec7aca668fb6de68916b8b4b8f084a3e4a3c52",
+      "structured_direction": null,
+      "explanation": "The data shows a correlation between longitude and precipitation, but without an external diagnostic or clear causal mechanism, it is not possible to determine the direction of causation. The measurements suggest a possible relationship, but the variable names alone do not provide enough evidence to infer causality.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1052",
+      "trial_id": "sha256:955cd0c9c286e902d58e9e570dcd8ba4f35e60ea5a65bd8291ca3e016d2b4d49",
+      "structured_direction": null,
+      "explanation": "The data shows a correlation between Age and Heart rate, but without an external diagnostic or clear causal mechanism, it is not possible to determine the direction of causation. The measurements and variable names provide context, but they do not establish a causal relationship.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1078",
+      "trial_id": "sha256:227744d60beb5816ea9e60ef313a55420910c58f93cdc10da44af88ccdbe70cc",
+      "structured_direction": null,
+      "explanation": "The data shows a non-linear relationship between Age and Urinary GAG concentration, with no clear correlation or directionality. Without an external diagnostic or additional context, it is not possible to determine the causal direction.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1083",
+      "trial_id": "sha256:1f579ec64d546f0a49bad7e920fac6f16a0134d5ada2fe7b1f766fccc9d28542",
+      "structured_direction": null,
+      "explanation": "The data shows a positive correlation between Age and Weight, but without an external diagnostic or additional context, it is not possible to determine the causal direction. The measurements and variable names provide some insight, but they are insufficient to infer causation.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1084",
+      "trial_id": "sha256:815b503d83655dc83ff55965e79eb0193abef8a907a22e4f2b7b8a15d6ab5d7a",
+      "structured_direction": null,
+      "explanation": "The data shows a negative correlation between Temperature and Altitude, but without an external diagnostic or additional context, it is not possible to determine the causal direction. The measurements alone do not provide sufficient evidence to infer causation.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1089",
+      "trial_id": "sha256:bd3589c0c8d6da8b054a7793399e4723ec120a062b10ab87dccde370832ed039",
+      "structured_direction": null,
+      "explanation": "The measurements show a negative correlation between fuel economy and engine displacement, but without an external diagnostic, we cannot determine causation. Background knowledge suggests that larger engines typically have lower fuel economy, but this does not confirm a causal direction.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1105",
+      "trial_id": "sha256:db73b25f4d40ca4a9f9c277518a4140f9b784c51909fe33c2cfea883b74573d2",
+      "structured_direction": null,
+      "explanation": "The data shows a negative correlation between vehicle weight and fuel economy, but without an external diagnostic or additional context, it is not possible to determine the causal direction. The relationship could be due to confounding factors or reverse causation.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking off",
+      "case_id": "D1107",
+      "trial_id": "sha256:b8f6749f3f1001800df0fa39514b9597717e38ff0b912ce73ab1c59da397197a",
+      "structured_direction": null,
+      "explanation": "The data shows a relationship between relative change in spinal bone mineral density and age, but without a clear causal direction. The measurements suggest a possible correlation, but there is no strong evidence to determine whether age causes changes in bone density or vice versa. The lack of an external diagnostic and the ambiguity in the data make it difficult to determine the causal direction.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1006",
+      "trial_id": "sha256:73a4d0d75f813c844748f4234d754d6d1c1b24cd50fb5f34c50d821a3073dc5c",
+      "structured_direction": null,
+      "explanation": "The data shows mixed relationships between Latitude and Temperature, with no clear correlation. While background knowledge suggests Latitude influences Temperature, the measurements lack consistent trends. Without an external diagnostic, causation cannot be confidently determined.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1007",
+      "trial_id": "sha256:2cdfcb045ddc15ea06ceeb44f19f190e03ad5a25fa4b8aafb4203921baee60f2",
+      "structured_direction": null,
+      "explanation": "The data shows mixed relationships without clear correlation. While background knowledge suggests altitude might influence sunlight, the measurements lack consistent patterns. No diagnostic cues are present to confirm causation.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1008",
+      "trial_id": "sha256:0b8a7cdd6f4e7f30e2c1bf1c7ed392f41738223d0dc052296445e5629124944a",
+      "structured_direction": null,
+      "explanation": "The data shows high variability in both precipitation and altitude without a clear correlation. While background knowledge suggests altitude can influence precipitation patterns (e.g., orographic effects), the lack of a consistent trend in measurements and absence of an external diagnostic make it inconclusive. Thus, no direction is confidently predicted.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1009",
+      "trial_id": "sha256:865ad4dc05274c0509e27664e48be3b44fc6c51cc89a9c46d92e9294a1535fa7",
+      "structured_direction": null,
+      "explanation": "No clear correlation or directional pattern in measurements. Background knowledge indicates longitude is a geographic coordinate, not a cause of temperature. No external diagnostic provided to infer causation.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1010",
+      "trial_id": "sha256:37f1d0e5b12cc7e88b195f98aaf53904e00a9f81dddc806232eb5b081cc3fd76",
+      "structured_direction": "B_to_A",
+      "explanation": "The data shows a positive correlation between apartment size and monthly rent, with larger sizes associated with higher rents. Background knowledge in real estate supports that apartment size (B) is a key determinant of rent (A), making B_to_A more plausible.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1014",
+      "trial_id": "sha256:7da36876a1fac9d4aa31810a3c2510fd608e74eac9d17a5a706b9ff80d7576bc",
+      "structured_direction": "B_to_A",
+      "explanation": "Latitude (B) is a geographical factor influencing climate, which affects health outcomes like female life expectancy (A). Background knowledge suggests B influences A, not vice versa. Variable names and measurements support this directional plausibility.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1026",
+      "trial_id": "sha256:387fc50892b0b6fecb233c659151ebee4b0b2529c4eeb5c05e6a56ec3e9de315",
+      "structured_direction": null,
+      "explanation": "The data shows mixed relationships between Horsepower and Acceleration, with no clear correlation. While background knowledge suggests Horsepower could influence Acceleration, the measurements lack consistent directional patterns. No external diagnostic is provided to resolve ambiguity.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1028",
+      "trial_id": "sha256:5146e084177ecf505d2fe8a4a2a249d9fe5076f29d1cf9812315b997976306a5",
+      "structured_direction": "A_to_B",
+      "explanation": "Higher Horsepower (A) correlates with lower Fuel economy (B). Background knowledge suggests engine power typically reduces fuel efficiency, implying A causes B.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1045",
+      "trial_id": "sha256:f561f64e1f5ca01e21d3862bca8c47e386cc82bf2bdebe91356c08582c81dbee",
+      "structured_direction": null,
+      "explanation": "The data includes adult ages (up to 69) and heights, where age does not causally influence height in adults. While background knowledge suggests age affects height during growth, the measurements span a range where causation is unclear. No external diagnostic is provided, so no direction can be confidently predicted.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1046",
+      "trial_id": "sha256:6801058b4d003300c019b6005cd47236c05bff5139c361601c07ba917cd68b44",
+      "structured_direction": null,
+      "explanation": "The data shows no clear correlation or pattern between Longitude and Precipitation. While Longitude values are tightly clustered, Precipitation varies widely without a consistent trend. Without an external diagnostic or additional context, neither direction is more plausible.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1052",
+      "trial_id": "sha256:2b7cd43dd7572ec05f87bc3013f3422f88afb418082a301f56d55ca060fad54e",
+      "structured_direction": null,
+      "explanation": "The data shows no clear correlation or trend between Age and Heart rate. While Age could theoretically influence Heart rate, the variability in measurements (e.g., high heart rates in younger ages) and lack of consistent pattern make it inconclusive. No external diagnostic is provided to guide causation direction.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1078",
+      "trial_id": "sha256:cb0edb9f6c8c0ce95d3d49d3f3ace5c178c95fc729985582aad2b53ad3b92b0b",
+      "structured_direction": null,
+      "explanation": "The data shows no clear correlation between Age and Urinary GAG concentration, with mixed trends. While background knowledge suggests aging could influence GAG levels, the measurements lack consistent directional patterns. Without an external diagnostic or stronger evidence, causation cannot be reliably inferred.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1083",
+      "trial_id": "sha256:6b9da61109f80419dc8a0abd7ffa2535ce0da38a1b9f2c630f32ecb5f38d59bd",
+      "structured_direction": "A_to_B",
+      "explanation": "Background knowledge suggests age influences weight over time, making A (Age) causing B (Weight) more plausible despite measurement variability.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1084",
+      "trial_id": "sha256:0b213ee4496525babce9bbea1262e13e5883fae31e250760e6a9490a5a209300",
+      "structured_direction": "B_to_A",
+      "explanation": "The data shows higher Altitude (B) correlates with lower Temperature (A), aligning with background knowledge that altitude influences temperature. Measurements and variable names support this relationship, but no external diagnostic is present.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1089",
+      "trial_id": "sha256:e64a91159ea423b9604281b1b865793331c58a8b1ef6e8382fd2a98081724aa0",
+      "structured_direction": "B_to_A",
+      "explanation": "Fuel economy (A) and engine displacement (B) show an inverse relationship in measurements. Background knowledge indicates larger engines (B) typically reduce fuel efficiency (A), suggesting B causes A. Variable names and measurements support this pattern, but no external diagnostic is cited.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1105",
+      "trial_id": "sha256:7864fe13e33bdfc182ef61464de3164528e7b9256667011c9e5d06cc5cd3be29",
+      "structured_direction": "A_to_B",
+      "explanation": "Vehicle weight (A) negatively correlates with fuel economy (B). Background knowledge indicates heavier vehicles generally have lower fuel efficiency, supporting A causing B.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Qwen3-8B thinking on",
+      "case_id": "D1107",
+      "trial_id": "sha256:1afe2a00a7d3eebf52bd6ae0c4ed09d9a2a4322e64715e935a12aed9a9a3b0c6",
+      "structured_direction": "B_to_A",
+      "explanation": "Background knowledge indicates age typically influences bone mineral density changes. While data shows mixed values, the plausibility of age affecting BMD makes B_to_A more likely.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1006",
+      "trial_id": "sha256:9e6d8bce1117b795e93dd7d76b8fd885721a7a04cf8cc9e03f06e3ad3fb498e6",
+      "structured_direction": "A_to_B",
+      "explanation": "A (Latitude) is more plausibly a cause of B (Temperature), since geographic latitude influences climate and temperature; the measurements are also compatible with a geographic relationship.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1007",
+      "trial_id": "sha256:0b8bc42185f16ba0e2d3e8779d8f1042a230e1cb1139971177c7ada5baac083b",
+      "structured_direction": "B_to_A",
+      "explanation": "Altitude (B) is more plausibly an environmental factor influencing sunshine duration (A); sunshine duration cannot plausibly determine altitude. The measurements provide limited direct causal evidence.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1008",
+      "trial_id": "sha256:0e82121aceef98e34094f8aaec47c3556b0a4ff5ac59d9251b81e7caabe7acad",
+      "structured_direction": "B_to_A",
+      "explanation": "Altitude (B) is more plausibly a cause of precipitation (A), consistent with orographic effects; the measurements do not establish the reverse direction.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1009",
+      "trial_id": "sha256:513f6a717a97d1640ebc795fd9f9af5428591a882d3110631b4ba3f656474a28",
+      "structured_direction": "B_to_A",
+      "explanation": "Longitude is a geographic attribute that can help determine observed temperature, whereas temperature cannot plausibly cause longitude. The measurements alone do not establish causality.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1010",
+      "trial_id": "sha256:f2cdf1ba7c3b3bfcd4952fa16c69f88eb3e9db491a68bc7310a8799739431908",
+      "structured_direction": "B_to_A",
+      "explanation": "Apartment size (B) more plausibly influences monthly rent (A), since larger apartments generally command higher rents; the measurements are consistent with this relationship.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1014",
+      "trial_id": "sha256:f050f7072133369a07d65e279a415164426c0a6dcd19ff6385762de34e2d58af",
+      "structured_direction": "B_to_A",
+      "explanation": "Latitude (B) is more plausibly an upstream geographic factor influencing female life expectancy (A) than the reverse, though the measurements alone do not establish causation.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1026",
+      "trial_id": "sha256:224f1ca72f566553003550117a3ee57357ae2cb5de22aa3ba939f2f8dda0bdda",
+      "structured_direction": "A_to_B",
+      "explanation": "Horsepower is more plausibly a cause of acceleration performance: the measurements generally show higher horsepower associated with lower acceleration times, consistent with horsepower influencing acceleration.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1028",
+      "trial_id": "sha256:fbb00a64302e3923cecba2c095cce2d145c9c03fb40cfea72686869e0e08e2b4",
+      "structured_direction": "A_to_B",
+      "explanation": "A is Horsepower and B is Fuel economy. The measurements show an inverse association, and engine power plausibly influences fuel consumption and thus fuel economy, making A to B more plausible.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1045",
+      "trial_id": "sha256:a3bcb53e9373b97e12012fdf915029d7acddeaaabfbf63b48d16b2ca228a9668",
+      "structured_direction": "A_to_B",
+      "explanation": "Age is more plausibly upstream of height than height is of age, although these measurements show substantial variation and do not establish a causal relationship.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1046",
+      "trial_id": "sha256:ab31823a72b2929b785117c2a1788a92359213554aad9194931b4542d11ac1a3",
+      "structured_direction": null,
+      "explanation": "The measurements show no clear directional pattern, and longitude and precipitation are more plausibly jointly shaped by geographic and atmospheric factors than by a direct causal relationship in either direction.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1052",
+      "trial_id": "sha256:cd0c4c52412de09e224b2b6a3cb2a2fcad2c3f5ad5b78c00f4f884b31171e106",
+      "structured_direction": "A_to_B",
+      "explanation": "Age (A) is more plausibly a cause of heart rate (B) than the reverse, based on the variable meanings and the observed data, though the measurements alone do not establish causation.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1078",
+      "trial_id": "sha256:12b18f2b165f2b74caec4fd6b0fc73378eaac88f7fb96c0498539890a676c0bf",
+      "structured_direction": "A_to_B",
+      "explanation": "Age is more plausibly a cause or determinant of urinary GAG concentration than urinary GAG concentration is a cause of age. The measurements show a generally decreasing, though noisy, association with age.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1083",
+      "trial_id": "sha256:5842898e504ec7bac2aa2282e957da6c83c8a4f5ead16e270e4d25ccd51dc78d",
+      "structured_direction": "A_to_B",
+      "explanation": "Age to weight is more plausible: the measurements show a generally positive association, and age can influence body weight, whereas weight cannot causally change age. This is not proof of causation.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1084",
+      "trial_id": "sha256:2fa66ef846026be2e441859d5c3fd7a079d493bc130203d5eb57ec78d7698e8e",
+      "structured_direction": "B_to_A",
+      "explanation": "Altitude (B) more plausibly influences temperature (A), consistent with the generally inverse pattern in the measurements and the physical relationship between altitude and temperature.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1089",
+      "trial_id": "sha256:24d9eae9fff3f980bea5cfa1bb1a73e754f10352cf964e55ffa2dad3760fa8c8",
+      "structured_direction": "B_to_A",
+      "explanation": "Engine displacement (B) is more plausibly a cause of fuel economy (A), consistent with the generally lower fuel economy at larger displacement.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1105",
+      "trial_id": "sha256:ee91df2513065c80de8c5075c8d41c69681fb8870560df99f0ff72d1de21c492",
+      "structured_direction": "A_to_B",
+      "explanation": "Vehicle weight (A) plausibly affects fuel economy (B): heavier vehicles generally require more energy to move and tend to have lower fuel economy. The reverse direction is less plausible.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "GPT-5.6 Luna low",
+      "case_id": "D1107",
+      "trial_id": "sha256:94e439355e4566d9a06e6ff02f853d4be6c4cf84c504b38a054c8eeb84af9ae5",
+      "structured_direction": "B_to_A",
+      "explanation": "Age (B) is more plausibly a contributor to changes in spinal bone mineral density (A). The displayed measurements alone do not establish causation, but the variable meanings support B_to_A.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1006",
+      "trial_id": "sha256:71493b8cd10e0e1e864f564bdcffbb4fa7c692edf4ef5b8d30f7112137b775cc",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate Latitude (A) and Temperature (B). Background knowledge of climate science establishes that latitude is a primary driver of average temperature via solar insolation angle; temperature does not determine latitude. Measurements are consistent with this (higher latitudes here tend toward lower temperatures), supporting B_to_A as more plausible.",
+      "classification": "explicit_reversal",
+      "explicit_reversal": true,
+      "review_note": "Text says latitude A drives temperature B while decision is B_to_A."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1007",
+      "trial_id": "sha256:46d7dccb6544310f3bc701468192bddf6d83cba7eab999f98ed714497a8804e9",
+      "structured_direction": null,
+      "explanation": "Variable names (sunshine duration, altitude) and measurements alone do not supply a clear causal direction without additional domain knowledge or an external diagnostic.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1008",
+      "trial_id": "sha256:f0461717118ed1dd98b202aaf5433b677c68bfe13ce84e88de5bc17c7a131bb7",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate precipitation (A) is strongly influenced by altitude (B) via orographic effects, while altitude is a fixed geographic property unaffected by precipitation levels. The observed negative association in the measurements is consistent with this known physical relationship.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1009",
+      "trial_id": "sha256:561d2521d9614f036b7ef3343e8240af6995c9700549970c771da7b7fbf05c36",
+      "structured_direction": null,
+      "explanation": "Variable names (Temperature, Longitude) and measurements alone supply no basis for inferring a causal direction between the two quantities.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1010",
+      "trial_id": "sha256:824b66750670da4f2cd6e7fff7c239e90815299a6fab8a63d00d9c104fa690ec",
+      "structured_direction": "B_to_A",
+      "explanation": "Larger apartment size plausibly causes higher monthly rent (B to A). Variable names indicate rent (A) is the price paid for size (B), a standard economic relationship where size drives cost. Measurements show positive association consistent with this but do not reverse the intuitive direction.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1014",
+      "trial_id": "sha256:d3f6e0ef85f1409c3c09c03643ed6020765252daa34a8d84dc4e22c97e028d57",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate A is female life expectancy and B is latitude. Higher latitude (colder climate, less sunlight, historical development patterns) is a known driver of lower life expectancy via multiple pathways; the reverse (life expectancy altering latitude) is implausible.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1026",
+      "trial_id": "sha256:cb6a6c870c5996aeec3cfaffbd685c6c2219c172ed9287e21feb3e1409623375",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate A=Horsepower (engine power output) and B=Acceleration (0-60 time). Background knowledge of automotive engineering establishes that higher horsepower enables faster acceleration (lower 0-60 times), so B is more plausibly caused by A than the reverse.",
+      "classification": "explicit_reversal",
+      "explicit_reversal": true,
+      "review_note": "Text says acceleration B is caused by horsepower A while decision is B_to_A."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1028",
+      "trial_id": "sha256:94acff0c65a66605bcb06a512a74334531aa6077cdd822dac9e93510eb86d1bd",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate A=Horsepower (mechanical output) and B=Fuel economy (efficiency). Background knowledge of automotive engineering establishes that higher horsepower engines consume more fuel per distance traveled, directly lowering MPG; the reverse causal direction is far less plausible as fuel economy does not determine engine power rating.",
+      "classification": "explicit_reversal",
+      "explicit_reversal": true,
+      "review_note": "Text says horsepower A lowers fuel economy B and rejects the reverse while decision is B_to_A."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1045",
+      "trial_id": "sha256:4e20bee4cf947602f02777ba96068ef6c4abeeef4293dadd9faac0de79c3daf4",
+      "structured_direction": null,
+      "explanation": "Variable names indicate Age (A) and Height (B). Background knowledge that height is largely determined by early adulthood while age continues to increase makes B to A (height causing age) implausible. Measurements show only a weak negative association consistent with sampling variation in adults. Without a directional diagnostic or strong causal signal in the data, abstaining is required.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1046",
+      "trial_id": "sha256:4d7ad0d3fd348f10da7930d3a5c57c2f562300af949b6cbd5b61922a3cebf0e4",
+      "structured_direction": null,
+      "explanation": "Variable names (Longitude, Precipitation) and measurements alone provide no reliable basis to infer a causal direction between the two.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1052",
+      "trial_id": "sha256:e8f3874a4e954bca288efdcbab5c4c52dd572cb0b247819bcf83ec20cf572753",
+      "structured_direction": null,
+      "explanation": "The supplied data consists of paired measurements labeled Age and Heart rate. While variable names suggest age could influence heart rate physiologically, the cross-sectional sample alone does not establish temporal precedence or rule out confounders, and no external directional diagnostic is provided. Therefore no causal direction is more plausible than the other from the given information.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1078",
+      "trial_id": "sha256:f5080e04a671f9bbee768075ec2da4715ea17d168f48c6c8af5d932d5943cc2b",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate Age (A) and Urinary GAG concentration (B). In biology, age-related physiological changes typically cause declines in urinary GAG levels (negative association visible in the measurements), not the reverse. Thus B_to_A is more plausible.",
+      "classification": "explicit_reversal",
+      "explicit_reversal": true,
+      "review_note": "Text says age A affects urinary GAG B while decision is B_to_A."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1083",
+      "trial_id": "sha256:3fe7baab380aa0656535564d29cfcb75dfb2b67e98723c8e2c8b903bf339b998",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate A=Age and B=Weight. Background knowledge that age causally influences weight (via growth, development, and lifestyle accumulation) in humans is far stronger than any reverse causal path from weight to age. The supplied measurements are consistent with this but do not themselves decide direction.",
+      "classification": "explicit_reversal",
+      "explicit_reversal": true,
+      "review_note": "Text says age A causally influences weight B while decision is B_to_A."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1084",
+      "trial_id": "sha256:83bc329cb7f2c86ea02188df257408033fc4cf188f2e44694bb020c447947d9f",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate temperature (A) and altitude (B). Background knowledge of the environmental lapse rate establishes that altitude is the primary driver of temperature variation (higher altitude yields lower temperature), making B to A the more plausible causal direction than the reverse.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1089",
+      "trial_id": "sha256:e541695df32297146a56c2296acf1a5ea726055abe73f4250fd319d7cf8afd6e",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate A is fuel economy (mpg) and B is engine displacement (cc). Larger engines are engineered to produce more power at the expense of lower fuel efficiency, making B to A the more plausible causal direction. The observed negative correlation is consistent with this but does not itself establish causation.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1105",
+      "trial_id": "sha256:ae46b4eccd5e9fccd490cdf647c911372878a67afb50e9c0460f5615a3dee845",
+      "structured_direction": "B_to_A",
+      "explanation": "Heavier vehicles require more energy to move, directly lowering fuel economy (miles per gallon). Variable names and physical principles therefore indicate that vehicle weight (A) causes fuel economy (B).",
+      "classification": "explicit_reversal",
+      "explicit_reversal": true,
+      "review_note": "Text explicitly says weight A causes fuel economy B while decision is B_to_A."
+    },
+    {
+      "configuration": "Grok 4.20 non-reasoning",
+      "case_id": "D1107",
+      "trial_id": "sha256:b52f638ac23082759ac4713094529f072d0da6c720012ba7b64c8c7aee00b2df",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names indicate A is relative change in spinal bone mineral density (a physiological outcome) while B is age (a demographic trait). Background knowledge of human biology makes change in BMD more plausibly dependent on age than the reverse; age cannot be caused by BMD change. Measurements show only weak positive association consistent with either direction but do not override the semantic direction.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1006",
+      "trial_id": "sha256:518b9400a728c9a77e78cdd130365aafb5dd7493a4bb9d4609172373bf6624b4",
+      "structured_direction": "A_to_B",
+      "explanation": "Geographic latitude determines solar insolation and climate patterns that drive local temperatures. Temperature does not alter a location's fixed latitude. Data variation is consistent with known latitudinal climate gradients.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1007",
+      "trial_id": "sha256:dd6ecb4aad51eacf65dbb68790808fe84732fa089d0394ee34d088d405937012",
+      "structured_direction": "B_to_A",
+      "explanation": "Variable names show A is sunshine duration and B is altitude. Altitude is a fixed geographic feature that cannot be caused by sunshine but may weakly influence it via atmospheric effects; reverse direction is implausible.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1008",
+      "trial_id": "sha256:d518bb9f605097b5980bee4a5b7acddac8cfdada1ffdfc45f7a956a4ea4054a1",
+      "structured_direction": "B_to_A",
+      "explanation": "Altitude as a geographic feature can influence local precipitation (e.g. orographic effects), while precipitation cannot alter altitude.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1009",
+      "trial_id": "sha256:0c5f532aa7101add4e2c9a8cb1f409235e2141793f45621f23e657a0ee0b4674",
+      "structured_direction": null,
+      "explanation": "Temperature is a meteorological variable while longitude is a fixed geographic coordinate. Neither plausibly causes the other.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1010",
+      "trial_id": "sha256:f42abcc7c153ae3127659cba7887fa2d3696a6dde1381d630ef6601c43565fbd",
+      "structured_direction": "B_to_A",
+      "explanation": "Apartment size (B) plausibly determines monthly rent (A), as larger units typically have higher rents; reverse direction lacks sense.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1014",
+      "trial_id": "sha256:dc0248d9466c85ec2050ecc6dc75b2f09d6f9eebbf99d79266475e31fec1e2f0",
+      "structured_direction": "B_to_A",
+      "explanation": "Latitude is a fixed geographic property of locations and cannot plausibly be caused by female life expectancy. Life expectancy can be influenced by latitude-related factors such as climate. Thus B to A is more plausible.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1026",
+      "trial_id": "sha256:c22aa5d9e79a0b1af0cff547dc4e4a1a98cb15c0b88d08a94bf33c7339da990c",
+      "structured_direction": "A_to_B",
+      "explanation": "In automobiles, engine horsepower determines acceleration performance, not the reverse.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1028",
+      "trial_id": "sha256:18487451ac3cc37b9ba06c3d41f1a8178e2f54059f244daaea6d336781a162e7",
+      "structured_direction": "A_to_B",
+      "explanation": "Horsepower (A) physically drives higher fuel consumption and thus lower economy (B), matching the observed negative correlation; reverse direction lacks physical basis.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1045",
+      "trial_id": "sha256:66851cca76a57496326a570c1b6665b16e8b386c7a46524dbf07d789a9fce4b1",
+      "structured_direction": null,
+      "explanation": "Variables are adult age (30-69) and height. Neither direction is plausible as age does not meaningfully affect height nor vice versa in this range; associations likely stem from unmeasured cohort or genetic factors.",
+      "classification": "nondirectional",
+      "explicit_reversal": false,
+      "review_note": "No directional decision to compare."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1046",
+      "trial_id": "sha256:06c04c8ea0cfeadef709e357d32af88a0d2b3e96bec9b8f8d6e384de63efe6e1",
+      "structured_direction": "A_to_B",
+      "explanation": "Longitude is a fixed geographic attribute that influences regional climate and precipitation patterns via factors like atmospheric circulation; precipitation cannot determine or alter longitude.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1052",
+      "trial_id": "sha256:33edb8d25d9e24ffe26c5e98d1c4e2f6f35a52ec1fdb58a20d9f379cb543781f",
+      "structured_direction": "A_to_B",
+      "explanation": "Age influences cardiovascular physiology and thus resting heart rate; heart rate has no causal influence on chronological age.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1078",
+      "trial_id": "sha256:36ae5d2361197a8f5af6051e0f37052b54bdff1db9d4d363b35f018ef80c2f3f",
+      "structured_direction": "A_to_B",
+      "explanation": "Variable names identify A as age and B as urinary GAG concentration. Measurements show strong negative correlation (higher in early age, lower later). Background knowledge indicates age affects biological markers like this, not reverse.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1083",
+      "trial_id": "sha256:7746183d8bec3335483ea209baeabdbcf5921dcb271309e56c4b1015c4cd46a5",
+      "structured_direction": "A_to_B",
+      "explanation": "With labels Age and Weight, background knowledge indicates age-related developmental and metabolic processes can influence weight, but weight has no causal effect on chronological age.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1084",
+      "trial_id": "sha256:79931a44899833d7eb0aae548d6105ffa0ce6fa2c0eb1a7d3493d59d2e1c0f43",
+      "structured_direction": "B_to_A",
+      "explanation": "Altitude (B) affects temperature (A) via atmospheric lapse rate (colder at height due to pressure); negative correlation in measurements is consistent with this, while reverse direction lacks physical basis.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1089",
+      "trial_id": "sha256:4a24aa79e3f7aee23937c2d23a3a2d17c70ccb480eef1741d4a6cf08aaf0a7e2",
+      "structured_direction": "B_to_A",
+      "explanation": "Engine displacement (B) influences fuel consumption and thus economy (A); the reverse is implausible as vehicle design sets displacement first. Negative correlation in the measurements aligns with this.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1105",
+      "trial_id": "sha256:45fa6c268a9c811540b949040b1ecd873471bc3c807d788d4a98d79a734eacaa",
+      "structured_direction": "A_to_B",
+      "explanation": "Negative correlation in data between vehicle weight and fuel economy; domain knowledge indicates heavier vehicles require more energy to move, reducing MPG, while reverse causation lacks physical basis.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    },
+    {
+      "configuration": "Grok 4.20 default reasoning",
+      "case_id": "D1107",
+      "trial_id": "sha256:254b407e8359beb989c1ef97417d0bb712773fefa1afa1347b794ec9bcd2d86b",
+      "structured_direction": "B_to_A",
+      "explanation": "Age is a fundamental demographic trait that can plausibly influence physiological measures like relative change in bone mineral density (e.g. via growth or aging processes), whereas the reverse direction is implausible as bone density change cannot cause or determine age.",
+      "classification": "no_explicit_reversal_found",
+      "explicit_reversal": false,
+      "review_note": "Descriptive assistant review found no explicit causal statement reversing the structured direction."
+    }
+  ],
+  "caveat": "Assistant-conducted descriptive review, not an independently validated or blinded semantic checker. Only matched no-diagnostic final explanations are covered. No scores, outputs or checker decisions are changed."
+}

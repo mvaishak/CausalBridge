@@ -11,7 +11,10 @@ are.** Each teammate uses their own personal key, which only lives on their lapt
 2. Store it outside the repo. Pick one:
    - Shell profile (`~/.zshrc`): `export OPENAI_API_KEY=...` and/or `export XAI_API_KEY=...`
    - Or a repo-local `.env` file (gitignored): `cp .env.example .env`, fill it in, and add
-     `--env-file .env` to `uv run` commands.
+     `--env-file .env` to `uv run` commands. The CLI and `doctor` don't read `.env` on their own.
+   - If a key is also exported in your shell, check which one a run uses: don't assume
+     `--env-file .env` replaces an already exported key. The Dec 8 hosted studies used an
+     explicit loader for this; see [hosted API studies](research/hosted-api-studies-2026-12-08.md).
 3. Create your personal model config (gitignored):
    ```bash
    cp configs/api-openai.example.json configs/api-openai.json
@@ -100,3 +103,9 @@ CI never receives keys and never makes live calls.
 
 **Repo owner (Vaishak):** enable GitHub secret scanning and push protection (Settings →
 Code security). Add a custom pattern for `xai-` keys.
+
+## 6. Completed hosted studies
+
+Endpoint details, per-teammate reuse notes, offline replay commands and cost accounting for
+the December 8 hosted cue and evidence studies (GPT-5.6 Luna, Grok 4.20 with and without
+reasoning) are in [hosted API studies](research/hosted-api-studies-2026-12-08.md).

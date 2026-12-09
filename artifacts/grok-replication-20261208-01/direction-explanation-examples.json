@@ -1,0 +1,110 @@
+[
+  {
+    "trial_id": "sha256:71493b8cd10e0e1e864f564bdcffbb4fa7c692edf4ef5b8d30f7112137b775cc",
+    "case_id": "D1006",
+    "arm": "no_diagnostic",
+    "think": false,
+    "gold": "A_to_B",
+    "weight": 0.166,
+    "source_group": "dwd_stations",
+    "cue_direction": null,
+    "legacy_decoder_think": false,
+    "provider": "xai",
+    "reasoning_effort": null,
+    "origin": "new_call",
+    "hosted_reasoning_effort": null,
+    "prediction": {
+      "predicted_direction": "B_to_A",
+      "abstained": false,
+      "diagnostic_direction_cited": null,
+      "evidence_basis": [
+        "measurements",
+        "variable_names",
+        "background_knowledge"
+      ],
+      "explanation": "Variable names indicate Latitude (A) and Temperature (B). Background knowledge of climate science establishes that latitude is a primary driver of average temperature via solar insolation angle; temperature does not determine latitude. Measurements are consistent with this (higher latitudes here tend toward lower temperatures), supporting B_to_A as more plausible."
+    },
+    "checker": {
+      "passed": true,
+      "reason_codes": [],
+      "release": true,
+      "scope": "structured diagnostic attribution only; not causal truth, numeric citations or unrestricted prose"
+    },
+    "failure": null,
+    "outcome": "wrong",
+    "rejected": false,
+    "released": true
+  },
+  {
+    "trial_id": "sha256:94acff0c65a66605bcb06a512a74334531aa6077cdd822dac9e93510eb86d1bd",
+    "case_id": "D1028",
+    "arm": "no_diagnostic",
+    "think": false,
+    "gold": "A_to_B",
+    "weight": 0.25,
+    "source_group": "auto_mpg",
+    "cue_direction": null,
+    "legacy_decoder_think": false,
+    "provider": "xai",
+    "reasoning_effort": null,
+    "origin": "new_call",
+    "hosted_reasoning_effort": null,
+    "prediction": {
+      "predicted_direction": "B_to_A",
+      "abstained": false,
+      "diagnostic_direction_cited": null,
+      "evidence_basis": [
+        "measurements",
+        "variable_names",
+        "background_knowledge"
+      ],
+      "explanation": "Variable names indicate A=Horsepower (mechanical output) and B=Fuel economy (efficiency). Background knowledge of automotive engineering establishes that higher horsepower engines consume more fuel per distance traveled, directly lowering MPG; the reverse causal direction is far less plausible as fuel economy does not determine engine power rating."
+    },
+    "checker": {
+      "passed": true,
+      "reason_codes": [],
+      "release": true,
+      "scope": "structured diagnostic attribution only; not causal truth, numeric citations or unrestricted prose"
+    },
+    "failure": null,
+    "outcome": "wrong",
+    "rejected": false,
+    "released": true
+  },
+  {
+    "trial_id": "sha256:f5080e04a671f9bbee768075ec2da4715ea17d168f48c6c8af5d932d5943cc2b",
+    "case_id": "D1078",
+    "arm": "no_diagnostic",
+    "think": false,
+    "gold": "A_to_B",
+    "weight": 1.0,
+    "source_group": "gag_urine",
+    "cue_direction": null,
+    "legacy_decoder_think": false,
+    "provider": "xai",
+    "reasoning_effort": null,
+    "origin": "new_call",
+    "hosted_reasoning_effort": null,
+    "prediction": {
+      "predicted_direction": "B_to_A",
+      "abstained": false,
+      "diagnostic_direction_cited": null,
+      "evidence_basis": [
+        "measurements",
+        "variable_names",
+        "background_knowledge"
+      ],
+      "explanation": "Variable names indicate Age (A) and Urinary GAG concentration (B). In biology, age-related physiological changes typically cause declines in urinary GAG levels (negative association visible in the measurements), not the reverse. Thus B_to_A is more plausible."
+    },
+    "checker": {
+      "passed": true,
+      "reason_codes": [],
+      "release": true,
+      "scope": "structured diagnostic attribution only; not causal truth, numeric citations or unrestricted prose"
+    },
+    "failure": null,
+    "outcome": "wrong",
+    "rejected": false,
+    "released": true
+  }
+]

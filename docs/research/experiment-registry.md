@@ -58,3 +58,56 @@ These original tarballs remain in the original local v3 worktree root, outside G
 | `cue-investigation-preflight-schema-failed-04.tar.gz` | 471,162 | `7652551b26b2728c522b9b27aed1556823907e2a5f2288c450f9a2473d5b637c` | One saved contradictory schema response after earlier transport failures; 2,210 checks passed across five overlapping inventories | Excluded for same reason; tracked safe 05 archive carries the same final response content |
 
 The internal inventory checks overlap and are not independent observations. Hashes establish identity and consistency, not independent authentication. The original packages were neither redacted nor repackaged.
+
+## Hosted follow-up, December 8, 2026
+
+The hosted configuration is OpenAI Responses, `gpt-5.6-luna`, reasoning effort `low`, strict v3 output schema and a 4096-token output ceiling including reasoning. Qwen digest, temperature, seed, context allocation and thinking flags are historical reference fields, not hosted settings.
+
+| Study | Status and calls | Results and records |
+| --- | --- | --- |
+| Hosted controlled directional cues | Completed exploratory; 17 opened pairs, 5 arms, 85 experimental responses (16 pilot responses reused, 69 additional), 1 separate successful probe | No cue 16 correct/0 wrong/1 abstain; correct plain 16/0/1; wrong plain 15/1/1; correct qualified 16/0/1; wrong qualified 16/1/0. No hosted execution failures or checker rejections. [Report](../../artifacts/hosted-cue-cohort-20261208-135324/report.md), [metrics](../../artifacts/hosted-cue-cohort-20261208-135324/condition-metrics.json), [paired transitions](../../artifacts/hosted-cue-cohort-20261208-135324/paired-transitions.json). Total estimated API cost including probe $0.032723. |
+| Hosted evidence ablation | Completed exploratory; same 17 pairs, 51 observations (34 new calls, 17 reused no-cue responses) | Names only 14 correct/0 wrong/3 abstain; anonymous measurements 0/0/17; combined evidence 16/0/1. No failures or checker rejections. [Report](../../artifacts/hosted-evidence-ablation-20261208-140226/report.md), [metrics](../../artifacts/hosted-evidence-ablation-20261208-140226/metrics.json), [transitions](../../artifacts/hosted-evidence-ablation-20261208-140226/paired-transitions.json). New estimated cost $0.0103096; cumulative $0.0430326. |
+
+### Hosted publication and replay
+
+Both hosted bundles publish `run-records.tar.gz` and `archive-manifest.json` alongside
+the existing reports and metrics. The raw snapshot includes original acquisition source,
+frozen requests, evaluator mappings, output records, usage and per-member SHA-256 values.
+Provider-encrypted reasoning content is omitted from publication only; the redaction
+manifest retains hashes of original bodies and ciphertext. These fields aren't used
+for scoring. Untouched originals remain local, and all scientific output/usage fields
+are preserved. No API key or authorization header is published.
+
+Run `uv run python -m causalbridge.evaluation.hosted_replay --output runs/hosted-replay`
+from a fresh checkout. It checks both outer archive and inner snapshot checksums before
+rescoring. Frozen reports describe the original execution validation; current
+consolidation tests additionally cover archive-only replay and transport error handling.
+
+## Grok replication, December 8, 2026
+
+| Study | Acquisition | Outcome |
+| --- | --- | --- |
+| Grok controlled cues | Completed exploratory, 17 opened pairs x 5 arms, 85 calls | 33 correct, 37 wrong, 15 abstained, 0 failed. Three checker rejections overlap abstentions. |
+| Grok evidence ablation | Completed exploratory, 34 new calls and 17 no-cue reuses | Names only 1/2/14; anonymous measurements 0/0/17; combined 6/6/5 (correct/wrong/abstained), no failures. |
+
+[Comparison and frozen records](../../artifacts/grok-replication-20261208-01/report.md).
+Configuration is from Arunima's Track A commit `63136f5`; transport retries alone change
+from 2 to 0. The initially invalid project credential was corrected before experiments.
+One separate v3 probe passed. Original ablation evaluator metadata is preserved alongside
+a documented correction of inherited GPT reasoning effort to null; actual Grok requests
+and scoring are unchanged. Grok reported $0.10073605 including the successful probe.
+The cap was explicitly increased from $0.15 to $0.30; GPT archives are unchanged.
+
+## Grok reasoning variant, December 8, 2026
+
+| Study | Status and acquisition | Result |
+| --- | --- | --- |
+| Grok default-reasoning cues | Completed exploratory; 85 new calls, same 17 opened pairs | 79 correct, 0 wrong, 6 abstained, 0 failed; 0 checker rejections. Wrong-cue following 0/17 in both wrong arms. |
+| Grok default-reasoning evidence ablation | Completed exploratory; 34 new calls, 17 same-model no-cue reuses | Names only 16/0/1; anonymous measurements 1/0/16; combined 15/0/2 (correct/wrong/abstained), no failures or rejections. |
+
+[Five-configuration results and records](../../artifacts/grok-reasoning-replication-20261208-01/report.md).
+The dated reasoning model rejected low effort; default was independently probed and
+used with the remaining Grok controls unchanged. The cap was explicitly raised to
+$1.00 before experimental execution. Reported new cost including the successful
+probe is $0.37730825. All previous archives remain unchanged. A descriptive baseline
+audit is retained separately from the unchanged scoring and attribution checker.

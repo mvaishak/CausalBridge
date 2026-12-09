@@ -1,0 +1,7 @@
+{
+  "archive": "run-records.tar.gz",
+  "sha256": "e3766206a37f33c753675dca2bf7065e314d779e8f24aabad38130dce8a504dd",
+  "bytes": 297246,
+  "scope": "Grok 85 controlled-cue calls plus 34 ablation calls, 17 verified combined-input reuses, successful and failed access/probe records.",
+  "snapshot_files": 586
+}
