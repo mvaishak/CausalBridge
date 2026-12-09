@@ -23,12 +23,14 @@
 # Set SECOND_READER to also record a second, separate reading of each question
 # (--second-reading record): "same" uses the run's own model, or name another model
 # (luna, luna-strict, grok). Scored with and without enforcing it, no extra calls.
+# Recommended: SECOND_READER=luna-strict. A model re-reading its own question tends to
+# repeat its misreading; a weaker reader blocks correct answers (step 4 results).
 # Existing outputs are never overwritten.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [[ $# -lt 4 ]]; then
-  sed -n '2,29p' "$0"
+  sed -n '2,31p' "$0"
   exit 2
 fi
 model=$1 input=$2 gold=$3 out=$4
