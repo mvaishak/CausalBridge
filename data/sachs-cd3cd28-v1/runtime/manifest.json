@@ -1,0 +1,233 @@
+{
+  "version": "controlled-suite-runtime-v1",
+  "suite": "sachs-cd3cd28-v1",
+  "case_id_base": 3000,
+  "mapping_seed": 261,
+  "minimum_rows": 100,
+  "cases": [
+    {
+      "name": "sachs-PKA-Jnk",
+      "file": "sachs-PKA-Jnk.txt",
+      "sha256": "eb5bb0899fce85794f62e943a5b32a91fdd61773866dce14fd08779e76b4e59c",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "JNK phosphorylated at T183/Y185",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PKC-Jnk",
+      "file": "sachs-PKC-Jnk.txt",
+      "sha256": "549f42c99146f2507d72853bc0a969e136f1d3884af320e54c5d9d7c51640cd3",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "JNK phosphorylated at T183/Y185",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PKA-P38",
+      "file": "sachs-PKA-P38.txt",
+      "sha256": "2c083dada84b9dfa70c6f4ac90f394b95c2f7d05006fa0190e5897baf23da4ff",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "p38 MAPK phosphorylated at T180/Y182",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PKC-P38",
+      "file": "sachs-PKC-P38.txt",
+      "sha256": "2e35edbc7c1194bcd7cbac828a53b5ea904c9c019257f03eec366fb6e75f923e",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "p38 MAPK phosphorylated at T180/Y182",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PKA-Akt",
+      "file": "sachs-PKA-Akt.txt",
+      "sha256": "ec0b561ac7139048739a8c8fd73f4731e27e34d284d43436d8cccfa93f6a4d65",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "Akt phosphorylated at S473",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PKA-Erk",
+      "file": "sachs-PKA-Erk.txt",
+      "sha256": "821b6610d807dc945b382d3166e868f0d4a8a1155eb6b707981998504ec97002",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "Erk1/2 (p44/42 MAPK) phosphorylated at T202/Y204",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-Mek-Erk",
+      "file": "sachs-Mek-Erk.txt",
+      "sha256": "3d3a50c85e9e70521b3fb86fe65b107802d07f83d166b9a7d911a4a71459a733",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "Erk1/2 (p44/42 MAPK) phosphorylated at T202/Y204",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "Mek1/2 phosphorylated at S217/S221",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PKA-Mek",
+      "file": "sachs-PKA-Mek.txt",
+      "sha256": "4f80c40cb32216307750663efef35071d12bbf5fb2fb9cc1ac6e3edb047fb34f",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "Mek1/2 phosphorylated at S217/S221",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PKC-Mek",
+      "file": "sachs-PKC-Mek.txt",
+      "sha256": "c761ead6b5872405e3875b856e256589ebd75da6a2e6741fe8e30b7b0ddaaf76",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "Mek1/2 phosphorylated at S217/S221",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-Raf-Mek",
+      "file": "sachs-Raf-Mek.txt",
+      "sha256": "80403e7d0a7224b0bb10b03d79d3a2224d5cb0f9c24d3fbed5a6dc5e05b2a3d3",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "Raf phosphorylated at S259",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "Mek1/2 phosphorylated at S217/S221",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PKA-Raf",
+      "file": "sachs-PKA-Raf.txt",
+      "sha256": "b14e703cc64ae883356403d54b59de92df7330c2403526df6cfd3c213f4ee77e",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "Raf phosphorylated at S259",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PKC-Raf",
+      "file": "sachs-PKC-Raf.txt",
+      "sha256": "10fe3e196bceb098e6d00f5068b2de169b0a9775fff38fde015924e84b0d7986",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "Raf phosphorylated at S259",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-Plcg-PIP2",
+      "file": "sachs-Plcg-PIP2.txt",
+      "sha256": "db2fb047c2343926501e79a27f5c2e8a56140f36c62689ddb034e05449929513",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "PLC-gamma phosphorylated at Y783",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "PIP2 (phosphatidylinositol 4,5-bisphosphate)",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    },
+    {
+      "name": "sachs-PIP3-PIP2",
+      "file": "sachs-PIP3-PIP2.txt",
+      "sha256": "7fa995a36e16cff242d1c660d472a003c6a2d4100e5be5e552e94568a8bf6e60",
+      "row_count": 853,
+      "variables": [
+        {
+          "name": "PIP2 (phosphatidylinositol 4,5-bisphosphate)",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        },
+        {
+          "name": "PIP3 (phosphatidylinositol 3,4,5-trisphosphate)",
+          "unit": "single-cell flow cytometry intensity (arbitrary units)"
+        }
+      ]
+    }
+  ]
+}

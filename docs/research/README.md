@@ -11,7 +11,7 @@ This is the entry point for final DSC-261 writing. The frozen [final report](../
 | Thinking ablation | [Report](../reviews/qwen3-thinking-ablation-8192-4096-01.md) | Completed exploratory |
 | Diagnostic following v1/v2/v3 | [Protocols](../experiments/diagnostic-investigation-v1.md), [v2](../experiments/diagnostic-investigation-v2.md), [v3](../experiments/diagnostic-investigation-v3.md); [v3 frozen live archive](../../artifacts/diagnostic-v3/cue-investigation-v3-7d4a408-complete-01.tar.gz) | V1/v2 failed gates; v3 completed exploratory |
 | ANM mechanism and failure investigation | [Synthesis](../reviews/anm-diagnosis-summary.md) | Completed exploratory |
-| Further observational benchmarks and controlled mechanisms | [Benchmarks](../experiments/observational-benchmarks.md), [mechanisms](../experiments/controlled-mechanisms-v1.md) | Prepared, not scored |
+| Controlled mechanisms, Sachs CD3/CD28 and Causal Chambers suites | [Suites](../experiments/controlled-mechanisms-v1.md), [benchmarks](../experiments/observational-benchmarks.md) | Prepared; frozen ANM checked, no model calls |
 | Synthetic counterfactual cue protocol | [Protocol](../experiments/diagnostic-counterfactual-study-v1.md) | Prepared, no verified live run |
 
 See [results](results-summary.md), [limitations](limitations.md), [branch and experimental provenance](branch-provenance.md), the [file-level integration manifest](../reviews/scientific-integration-manifest.md), and the [consolidation verification report](../reviews/research-consolidation-report.md). The original [lineage audit](../reviews/branch-lineage-and-provenance-audit.md) must be read with its [v3 correction](../reviews/branch-lineage-provenance-reconciliation.md); the former's unexecuted-v3 claim is superseded.

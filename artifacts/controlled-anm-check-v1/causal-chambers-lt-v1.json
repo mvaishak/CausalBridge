@@ -1,0 +1,273 @@
+{
+  "suite": "causal-chambers-lt-v1",
+  "frozen_config": "configs/final-track-b-integrated-38.json",
+  "threshold": 0.001,
+  "case_count": 14,
+  "outcome_counts": {
+    "abstain": 11,
+    "correct": 3
+  },
+  "flagged": [],
+  "cases": [
+    {
+      "case_id": "D4010",
+      "suite_case": "chambers-C01",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.00038215406028807575,
+      "score_ab": 0.002359694285760559,
+      "score_ba": 0.002741848346048635,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4009",
+      "suite_case": "chambers-C02",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0009756186379836454,
+      "score_ab": 0.0003960905982413334,
+      "score_ba": 0.0013717092362249788,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4001",
+      "suite_case": "chambers-C03",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.004315373987277092,
+      "score_ab": 0.001737129431411708,
+      "score_ba": 0.0060525034186888,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4003",
+      "suite_case": "chambers-C04",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.0005233744594045123,
+      "score_ab": 0.0018341619687815996,
+      "score_ba": 0.0013107875093770873,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4007",
+      "suite_case": "chambers-C05",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0008513257932656628,
+      "score_ab": 0.00228535365659877,
+      "score_ba": 0.003136679449864433,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4005",
+      "suite_case": "chambers-C06",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.001637882130926981,
+      "score_ab": 0.002792085788658291,
+      "score_ba": 0.00115420365773131,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4013",
+      "suite_case": "chambers-C07",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.00409486169565634,
+      "score_ab": 0.005857656892870268,
+      "score_ba": 0.0017627951972139283,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4011",
+      "suite_case": "chambers-C08",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0005814222357848276,
+      "score_ab": 0.0005891664423524292,
+      "score_ba": 0.0011705886781372568,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4004",
+      "suite_case": "chambers-C09",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.0007814738926634648,
+      "score_ab": 0.0014784464129272577,
+      "score_ba": 0.0006969725202637929,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4008",
+      "suite_case": "chambers-C10",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "correct",
+        "wrong"
+      ],
+      "flagged": false,
+      "margin": -0.0002572072141579292,
+      "score_ab": 0.0017408576424396127,
+      "score_ba": 0.0014836504282816835,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4012",
+      "suite_case": "chambers-C11",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "correct",
+        "wrong"
+      ],
+      "flagged": false,
+      "margin": -0.00026262660233546337,
+      "score_ab": 0.002457858339237541,
+      "score_ba": 0.0021952317369020777,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4002",
+      "suite_case": "chambers-C12",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0009927379300554134,
+      "score_ab": 0.005388303065969534,
+      "score_ba": 0.0063810409960249476,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4000",
+      "suite_case": "chambers-C13",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.000911345532181775,
+      "score_ab": 0.0022857517861045178,
+      "score_ba": 0.0013744062539227427,
+      "method_rows": 512
+    },
+    {
+      "case_id": "D4006",
+      "suite_case": "chambers-C14",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.00020395145687319315,
+      "score_ab": 0.00044746320652089733,
+      "score_ba": 0.00024351174964770418,
+      "method_rows": 512
+    }
+  ]
+}

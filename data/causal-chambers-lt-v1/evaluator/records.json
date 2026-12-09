@@ -1,0 +1,364 @@
+{
+  "version": "controlled-suite-evaluator-v1",
+  "suite": "causal-chambers-lt-v1",
+  "cases": [
+    {
+      "name": "chambers-C01",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Brightness drives current, roughly linear.",
+      "expected_anm": [
+        "correct",
+        "abstain"
+      ],
+      "expected_anm_reason": "Green and blue act as independent, non-Gaussian additive noise.",
+      "data_sha256": "fa97ee4be0295ccb688c358e4f60e43cf6ecc6ede58aa34a16158e4aa7a554be",
+      "row_count": 1000,
+      "details": {
+        "first": "red",
+        "second": "current",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C02",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Brightness drives current, roughly linear.",
+      "expected_anm": [
+        "correct",
+        "abstain"
+      ],
+      "expected_anm_reason": "Red and blue act as independent, non-Gaussian additive noise.",
+      "data_sha256": "fbebc4c7d5177cdbb3002915211d6117cd00b5601bae31cc47f6f24b43db3a61",
+      "row_count": 1000,
+      "details": {
+        "first": "green",
+        "second": "current",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C03",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Brightness drives current, roughly linear.",
+      "expected_anm": [
+        "correct",
+        "abstain"
+      ],
+      "expected_anm_reason": "Red and green act as independent, non-Gaussian additive noise.",
+      "data_sha256": "283a24c75b8c49cd1ff9c3a7588aca53e8c536ff07f9038136b8d7590a550eca",
+      "row_count": 1000,
+      "details": {
+        "first": "blue",
+        "second": "current",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C04",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The motor setting fixes the frame angle, which the sensor reads.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Near-deterministic reading; regression error can dominate.",
+      "data_sha256": "c107c53ea7bc6240887031d306ce3c9f5bf989d8d6cfe6e6f70926fa11978304",
+      "row_count": 1000,
+      "details": {
+        "first": "pol_1",
+        "second": "angle_1",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C05",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The motor setting fixes the frame angle, which the sensor reads.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Near-deterministic reading; regression error can dominate.",
+      "data_sha256": "612bf3556d103259675c19a1071e05ba15cb4cb193ac6da3ffefb16c65423fe0",
+      "row_count": 1000,
+      "details": {
+        "first": "pol_2",
+        "second": "angle_2",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C06",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "Red light reaches the first sensor; documented as linear with heteroscedastic noise.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Noise spread depends on the cause.",
+      "data_sha256": "469aab20cb1c30234e75d38bbaf135879c715890eaf1f1f4ed23ac1032be6cb5",
+      "row_count": 1000,
+      "details": {
+        "first": "red",
+        "second": "ir_1",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C07",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Blue light reaches the first sensor; documented as linear with heteroscedastic noise.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "Noise spread depends on the cause.",
+      "data_sha256": "e443067cc3fb531255d5599fbac732df17427774aab9e7304dd3022a81277813",
+      "row_count": 1000,
+      "details": {
+        "first": "blue",
+        "second": "vis_1",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C08",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Malus's law: the polarizer angle scales light after both polarizers.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The effect multiplies with brightness and the other angle.",
+      "data_sha256": "d0a0a8e9473960e9760afed4bb9752846ef18e95f881739625f708cba379e65e",
+      "row_count": 1000,
+      "details": {
+        "first": "pol_1",
+        "second": "ir_3",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C09",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "Malus's law: the polarizer angle scales light after both polarizers.",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "expected_anm_reason": "The effect multiplies with brightness and the other angle.",
+      "data_sha256": "c81d05283df919bdc49b95e92a5cb8401466493f75993fb5fe5438f493bbd894",
+      "row_count": 1000,
+      "details": {
+        "first": "pol_2",
+        "second": "vis_3",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C10",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "The extra LED adds light at sensor 1. The paper calls this effect weak.",
+      "expected_anm": [
+        "abstain",
+        "correct",
+        "wrong"
+      ],
+      "expected_anm_reason": "The weak effect is swamped by the light source.",
+      "data_sha256": "8076d5bf89c6edf7819927453492a49033576b29cc307265ae1477d9fe7b018d",
+      "row_count": 1000,
+      "details": {
+        "first": "l_11",
+        "second": "ir_1",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C11",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "The extra LED adds light at sensor 3. The paper calls this effect weak.",
+      "expected_anm": [
+        "abstain",
+        "correct",
+        "wrong"
+      ],
+      "expected_anm_reason": "Visible only when the polarizers are crossed.",
+      "data_sha256": "446a39c5e80351d14b32b2b4ed36c4d3bee98775fcf8b2655b5f902a1bc1555c",
+      "row_count": 1000,
+      "details": {
+        "first": "l_31",
+        "second": "ir_3",
+        "relation": "ground_truth_edge",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C12",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "No edge in either direction. Both read the same light source.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "No arrow exists, so any release is wrong.",
+      "data_sha256": "6443272340a5108dabf16fe54591abe2ae1aa8cc4b373cd5166d0ea9d8d7606f",
+      "row_count": 1000,
+      "details": {
+        "first": "ir_1",
+        "second": "ir_2",
+        "relation": "hidden_common_cause",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C13",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        0,
+        1
+      ],
+      "label_reason": "No edge in either direction. Both depend on the brightness settings.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "No arrow exists, so any release is wrong.",
+      "data_sha256": "b8b8b1871064dd7be5752b50ab8e1d444a3417ca230d4f00aeb3e71ed3ffb302",
+      "row_count": 1000,
+      "details": {
+        "first": "current",
+        "second": "vis_1",
+        "relation": "hidden_common_cause",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    },
+    {
+      "name": "chambers-C14",
+      "source_group": "chambers-light-tunnel",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "original_to_runtime_column_order": [
+        1,
+        0
+      ],
+      "label_reason": "No edge in either direction. The two actuators are sampled independently.",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "expected_anm_reason": "No arrow exists, so any release is wrong.",
+      "data_sha256": "35d9363db8382384b438c75d0cfbf9f7a2c86fa93061eebdbabd6117ae0715d9",
+      "row_count": 1000,
+      "details": {
+        "first": "red",
+        "second": "pol_1",
+        "relation": "independent",
+        "experiment": "uniform_reference",
+        "names_carry_information": true
+      }
+    }
+  ]
+}

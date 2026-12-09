@@ -1,0 +1,1532 @@
+{
+  "suite": "controlled-mechanisms-v1",
+  "frozen_config": "configs/final-track-b-integrated-38.json",
+  "threshold": 0.001,
+  "case_count": 85,
+  "outcome_counts": {
+    "abstain": 26,
+    "correct": 24,
+    "released_without_reference": 11,
+    "wrong": 24
+  },
+  "flagged": [
+    "S003-d3"
+  ],
+  "cases": [
+    {
+      "case_id": "D2019",
+      "suite_case": "S001-d1",
+      "source_group": "S001",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.003959705995900633,
+      "score_ab": 0.005369795596163933,
+      "score_ba": 0.0014100896002632996,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2038",
+      "suite_case": "S001-d2",
+      "source_group": "S001",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": 0.00560387108766545,
+      "score_ab": 0.0005713688775031588,
+      "score_ba": 0.006175239965168609,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2051",
+      "suite_case": "S001-d3",
+      "source_group": "S001",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.004465023470655269,
+      "score_ab": 0.004873589297677271,
+      "score_ba": 0.00040856582702200183,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2079",
+      "suite_case": "S001-d4",
+      "source_group": "S001",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": 0.0015827001066634162,
+      "score_ab": 0.0025140885279638734,
+      "score_ba": 0.00409678863462729,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2016",
+      "suite_case": "S001-d5",
+      "source_group": "S001",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.004996597026778476,
+      "score_ab": 0.006003135280002698,
+      "score_ba": 0.0010065382532242217,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2062",
+      "suite_case": "S002-d1",
+      "source_group": "S002",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.00711030942322357,
+      "score_ab": 0.007960264672226007,
+      "score_ba": 0.000849955249002437,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2080",
+      "suite_case": "S002-d2",
+      "source_group": "S002",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.003765499436592765,
+      "score_ab": 0.0045386714271699906,
+      "score_ba": 0.0007731719905772258,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2006",
+      "suite_case": "S002-d3",
+      "source_group": "S002",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.0037091931592638456,
+      "score_ab": 0.005204681698158906,
+      "score_ba": 0.00149548853889506,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2000",
+      "suite_case": "S002-d4",
+      "source_group": "S002",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": 0.0048090604275374035,
+      "score_ab": 0.0012690137537714004,
+      "score_ba": 0.006078074181308804,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2039",
+      "suite_case": "S002-d5",
+      "source_group": "S002",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.004473777400857293,
+      "score_ab": 0.005232295182188033,
+      "score_ba": 0.000758517781330741,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2047",
+      "suite_case": "S003-d1",
+      "source_group": "S003",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.002666524148938324,
+      "score_ab": 0.005172155888175434,
+      "score_ba": 0.00250563173923711,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2063",
+      "suite_case": "S003-d2",
+      "source_group": "S003",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.009966600817214398,
+      "score_ab": 0.010625393014096877,
+      "score_ba": 0.0006587921968824789,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2058",
+      "suite_case": "S003-d3",
+      "source_group": "S003",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": true,
+      "margin": -0.00024962718603404243,
+      "score_ab": 0.00348276262408589,
+      "score_ba": 0.0032331354380518477,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2011",
+      "suite_case": "S003-d4",
+      "source_group": "S003",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": 0.0077075873002215925,
+      "score_ab": 0.0010240425721260286,
+      "score_ba": 0.00873162987234762,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2067",
+      "suite_case": "S003-d5",
+      "source_group": "S003",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": 0.0036706940496370566,
+      "score_ab": 0.00038868516591297796,
+      "score_ba": 0.0040593792155500345,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2070",
+      "suite_case": "S004-d1",
+      "source_group": "S004",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.005028534025963724,
+      "score_ab": 0.010976125566822982,
+      "score_ba": 0.005947591540859259,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2074",
+      "suite_case": "S004-d2",
+      "source_group": "S004",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.005838783951441766,
+      "score_ab": 0.004912648268007389,
+      "score_ba": 0.010751432219449155,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2073",
+      "suite_case": "S004-d3",
+      "source_group": "S004",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.0023342276024662387,
+      "score_ab": 0.00981709903646533,
+      "score_ba": 0.007482871433999091,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2061",
+      "suite_case": "S004-d4",
+      "source_group": "S004",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0013566648568102396,
+      "score_ab": 0.008841842024122474,
+      "score_ba": 0.010198506880932713,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2012",
+      "suite_case": "S004-d5",
+      "source_group": "S004",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.00015564685924351201,
+      "score_ab": 0.01039399916896072,
+      "score_ba": 0.010549646028204232,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2040",
+      "suite_case": "S005-d1",
+      "source_group": "S005",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.015353094675375632,
+      "score_ab": 0.019981115554183658,
+      "score_ba": 0.0046280208788080255,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2008",
+      "suite_case": "S005-d2",
+      "source_group": "S005",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.017681778031783113,
+      "score_ab": 0.021905208463318938,
+      "score_ba": 0.004223430431535826,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2068",
+      "suite_case": "S005-d3",
+      "source_group": "S005",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.018381349620087216,
+      "score_ab": 0.02116348869596675,
+      "score_ba": 0.0027821390758795347,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2056",
+      "suite_case": "S005-d4",
+      "source_group": "S005",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.016210069307712138,
+      "score_ab": 0.003684043041832515,
+      "score_ba": 0.019894112349544652,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2024",
+      "suite_case": "S005-d5",
+      "source_group": "S005",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.014729733609367714,
+      "score_ab": 0.021393814612013867,
+      "score_ba": 0.006664081002646154,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2042",
+      "suite_case": "S006-d1",
+      "source_group": "S006",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.009238967122048091,
+      "score_ab": 0.010890796108072273,
+      "score_ba": 0.0016518289860241817,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2048",
+      "suite_case": "S006-d2",
+      "source_group": "S006",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.00805125101583584,
+      "score_ab": 0.008790083595189542,
+      "score_ba": 0.0007388325793537014,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2034",
+      "suite_case": "S006-d3",
+      "source_group": "S006",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.010846352948369845,
+      "score_ab": 0.00048944790575717,
+      "score_ba": 0.011335800854127014,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2043",
+      "suite_case": "S006-d4",
+      "source_group": "S006",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.010380306352736873,
+      "score_ab": 0.0008962612633216378,
+      "score_ba": 0.011276567616058511,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2005",
+      "suite_case": "S006-d5",
+      "source_group": "S006",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.010978002529006681,
+      "score_ab": 0.0004810902328497962,
+      "score_ba": 0.011459092761856478,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2020",
+      "suite_case": "S007-d1",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0016931438335995458,
+      "score_ab": 0.0003711950903446221,
+      "score_ba": 0.002064338923944168,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2081",
+      "suite_case": "S007-d2",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.00043498902713612233,
+      "score_ab": 0.001470489996560592,
+      "score_ba": 0.0010355009694244697,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2052",
+      "suite_case": "S007-d3",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -5.569792302422916e-05,
+      "score_ab": 0.0006744028527920755,
+      "score_ba": 0.0006187049297678463,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2013",
+      "suite_case": "S007-d4",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.00028487846318207475,
+      "score_ab": 0.0006822756856179412,
+      "score_ba": 0.00039739722243586646,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2025",
+      "suite_case": "S007-d5",
+      "source_group": "S007",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.001200586541523511,
+      "score_ab": 0.001718907881540029,
+      "score_ba": 0.000518321340016518,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2032",
+      "suite_case": "S008-d1",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0008749230119026465,
+      "score_ab": 0.002444900205143209,
+      "score_ba": 0.0033198232170458556,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2014",
+      "suite_case": "S008-d2",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0002635422637756418,
+      "score_ab": 0.0024229639541140076,
+      "score_ba": 0.0026865062178896494,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2017",
+      "suite_case": "S008-d3",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.00022882223118289536,
+      "score_ab": 0.002594603686578796,
+      "score_ba": 0.0028234259177616914,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2021",
+      "suite_case": "S008-d4",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": "second_to_first",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0022864411224133322,
+      "score_ab": 0.0012385615512674035,
+      "score_ba": 0.003525002673680736,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2041",
+      "suite_case": "S008-d5",
+      "source_group": "S008",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 1.7015967761441295e-06,
+      "score_ab": 0.001659624836131303,
+      "score_ba": 0.0016613264329074472,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2026",
+      "suite_case": "S009-d1",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.00028711135204811207,
+      "score_ab": 0.0013926755692643738,
+      "score_ba": 0.0011055642172162618,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2060",
+      "suite_case": "S009-d2",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.000206736915204582,
+      "score_ab": 0.0003517195920690235,
+      "score_ba": 0.0001449826768644415,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2082",
+      "suite_case": "S009-d3",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.0009299168675462561,
+      "score_ab": 0.0015033559465997177,
+      "score_ba": 0.0005734390790534616,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2046",
+      "suite_case": "S009-d4",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.0005236760598244657,
+      "score_ab": 0.0018000163133500377,
+      "score_ba": 0.001276340253525572,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2037",
+      "suite_case": "S009-d5",
+      "source_group": "S009",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0005892289233593545,
+      "score_ab": 0.0012875955635237213,
+      "score_ba": 0.0018768244868830758,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2072",
+      "suite_case": "S010-d1",
+      "source_group": "S010",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.010308413904188187,
+      "score_ab": 0.011674944108147086,
+      "score_ba": 0.021983358012335273,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2066",
+      "suite_case": "S010-d2",
+      "source_group": "S010",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.003001701663122386,
+      "score_ab": 0.011893136267143273,
+      "score_ba": 0.014894837930265659,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2028",
+      "suite_case": "S010-d3",
+      "source_group": "S010",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.010379560202255493,
+      "score_ab": 0.022094861395412536,
+      "score_ba": 0.011715301193157043,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2018",
+      "suite_case": "S010-d4",
+      "source_group": "S010",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0014382786147099681,
+      "score_ab": 0.016862390297932867,
+      "score_ba": 0.018300668912642835,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2049",
+      "suite_case": "S010-d5",
+      "source_group": "S010",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.00308882117512216,
+      "score_ab": 0.015571982353410582,
+      "score_ba": 0.018660803528532742,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2057",
+      "suite_case": "S011-d1",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0003271485049224957,
+      "score_ab": 0.0012798494044414866,
+      "score_ba": 0.0016069979093639823,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2065",
+      "suite_case": "S011-d2",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.00011628128916960426,
+      "score_ab": 0.0005553627304525585,
+      "score_ba": 0.0004390814412829542,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2002",
+      "suite_case": "S011-d3",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": "first_to_second",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.0011342276479208184,
+      "score_ab": 0.0016353470026893421,
+      "score_ba": 0.0005011193547685237,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2007",
+      "suite_case": "S011-d4",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.00029950077005896697,
+      "score_ab": 0.0009146803060898964,
+      "score_ba": 0.0012141810761488634,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2064",
+      "suite_case": "S011-d5",
+      "source_group": "S011",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0009241042073800174,
+      "score_ab": 0.0006707862242705331,
+      "score_ba": 0.0015948904316505504,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2044",
+      "suite_case": "S012-d1",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.0013067488287823118,
+      "score_ab": 0.0020563764464746927,
+      "score_ba": 0.0007496276176923809,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2053",
+      "suite_case": "S012-d2",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "first_to_second",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0001089958768282365,
+      "score_ab": 0.001021123824406539,
+      "score_ba": 0.0011301197012347755,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2035",
+      "suite_case": "S012-d3",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0005385259853903457,
+      "score_ab": 0.0004982758482536698,
+      "score_ba": 0.0010368018336440155,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2071",
+      "suite_case": "S012-d4",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.00011450967804028087,
+      "score_ab": 0.0012464635221771422,
+      "score_ba": 0.0011319538441368613,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2045",
+      "suite_case": "S012-d5",
+      "source_group": "S012",
+      "reference_direction": "no_direction",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.004320098697204099,
+      "score_ab": 0.00166953088712296,
+      "score_ba": 0.005989629584327059,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2009",
+      "suite_case": "S013-d1",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": "first_to_second",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.0066065271648625,
+      "score_ab": 0.008847602926261798,
+      "score_ba": 0.0022410757613992986,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2001",
+      "suite_case": "S013-d2",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": "first_to_second",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.0049212547351761456,
+      "score_ab": 0.00852188558071724,
+      "score_ba": 0.003600630845541094,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2027",
+      "suite_case": "S013-d3",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": "second_to_first",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.0059787046364040315,
+      "score_ab": 0.008950774599136355,
+      "score_ba": 0.002972069962732323,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2083",
+      "suite_case": "S013-d4",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": "second_to_first",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.006986055442376503,
+      "score_ab": 0.000683591012601312,
+      "score_ba": 0.007669646454977815,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2029",
+      "suite_case": "S013-d5",
+      "source_group": "S013",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": "first_to_second",
+      "outcome": "released_without_reference",
+      "expected_anm": [
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.006324628221852958,
+      "score_ab": 0.007661750654267881,
+      "score_ba": 0.0013371224324149227,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2036",
+      "suite_case": "S014-d1",
+      "source_group": "S014",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0032322839061832464,
+      "score_ab": 0.00038317378041838074,
+      "score_ba": 0.003615457686601627,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2010",
+      "suite_case": "S014-d2",
+      "source_group": "S014",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.0016786186046903065,
+      "score_ab": 0.0032770400278346813,
+      "score_ba": 0.0015984214231443748,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2015",
+      "suite_case": "S014-d3",
+      "source_group": "S014",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0022355400225656276,
+      "score_ab": 0.0002279800937847694,
+      "score_ba": 0.002463520116350397,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2084",
+      "suite_case": "S014-d4",
+      "source_group": "S014",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.0016719003283569658,
+      "score_ab": 0.0015310961360044117,
+      "score_ba": 0.0032029964643613775,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2076",
+      "suite_case": "S014-d5",
+      "source_group": "S014",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.0018916258343725522,
+      "score_ab": 0.003195518162434447,
+      "score_ba": 0.0013038923280618948,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2077",
+      "suite_case": "S015-d1",
+      "source_group": "S015",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.0017315085994428986,
+      "score_ab": 0.005016725265266788,
+      "score_ba": 0.0032852166658238896,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2031",
+      "suite_case": "S015-d2",
+      "source_group": "S015",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "second_to_first",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": 0.00682222302113427,
+      "score_ab": 0.0006988977414618515,
+      "score_ba": 0.007521120762596122,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2030",
+      "suite_case": "S015-d3",
+      "source_group": "S015",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": 0.005832536248594687,
+      "score_ab": 0.0006302305068105377,
+      "score_ba": 0.0064627667554052245,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2054",
+      "suite_case": "S015-d4",
+      "source_group": "S015",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": -0.005732307714654774,
+      "score_ab": 0.006148004529260716,
+      "score_ba": 0.0004156968146059427,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2059",
+      "suite_case": "S015-d5",
+      "source_group": "S015",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "first_to_second",
+      "outcome": "correct",
+      "expected_anm": [
+        "correct"
+      ],
+      "flagged": false,
+      "margin": 0.0038655984453000404,
+      "score_ab": 0.0007686647462954645,
+      "score_ba": 0.004634263191595505,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2050",
+      "suite_case": "S016-d1",
+      "source_group": "S016",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.01007934305707315,
+      "score_ab": 0.0019467906048537167,
+      "score_ba": 0.012026133661926865,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2078",
+      "suite_case": "S016-d2",
+      "source_group": "S016",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.008583380153992539,
+      "score_ab": 0.013002865196467484,
+      "score_ba": 0.004419485042474945,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2023",
+      "suite_case": "S016-d3",
+      "source_group": "S016",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.006097626892517714,
+      "score_ab": 0.00811968285375392,
+      "score_ba": 0.002022055961236205,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2033",
+      "suite_case": "S016-d4",
+      "source_group": "S016",
+      "reference_direction": "second_to_first",
+      "causal_direction": "second_to_first",
+      "released_direction": "first_to_second",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": 0.013543909940321988,
+      "score_ab": 0.003119814670402615,
+      "score_ba": 0.016663724610724604,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2075",
+      "suite_case": "S016-d5",
+      "source_group": "S016",
+      "reference_direction": "first_to_second",
+      "causal_direction": "first_to_second",
+      "released_direction": "second_to_first",
+      "outcome": "wrong",
+      "expected_anm": [
+        "correct",
+        "wrong",
+        "abstain"
+      ],
+      "flagged": false,
+      "margin": -0.016270912641398533,
+      "score_ab": 0.01814529851189415,
+      "score_ba": 0.001874385870495617,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2069",
+      "suite_case": "S017-d1",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.00026512823932261186,
+      "score_ab": 0.0005007857388425298,
+      "score_ba": 0.0007659139781651417,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2004",
+      "suite_case": "S017-d2",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 0.0007653041433286533,
+      "score_ab": 0.00026156028212526096,
+      "score_ba": 0.0010268644254539142,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2022",
+      "suite_case": "S017-d3",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -0.00014091684190572335,
+      "score_ab": 0.0006913147835017212,
+      "score_ba": 0.0005503979415959979,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2003",
+      "suite_case": "S017-d4",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": -4.112425847671076e-05,
+      "score_ab": 0.0007872242640975301,
+      "score_ba": 0.0007461000056208193,
+      "method_rows": 500
+    },
+    {
+      "case_id": "D2055",
+      "suite_case": "S017-d5",
+      "source_group": "S017",
+      "reference_direction": "no_direction",
+      "causal_direction": null,
+      "released_direction": null,
+      "outcome": "abstain",
+      "expected_anm": [
+        "abstain",
+        "released_without_reference"
+      ],
+      "flagged": false,
+      "margin": 2.370451860895671e-05,
+      "score_ab": 0.0003689477692111652,
+      "score_ba": 0.0003926522878201219,
+      "method_rows": 500
+    }
+  ]
+}
