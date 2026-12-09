@@ -14,6 +14,7 @@ from causalbridge.llm.api_client import (
     load_model_config,
 )
 from causalbridge.llm.client import ModelConfig, OllamaModel
+from causalbridge.llm.parser import PROMPT_VERSION, PROMPT_VERSIONS
 from causalbridge.pipeline import CausalBridge, RunTrace
 from causalbridge.schemas import Proposal, Query, RuntimeCase, ToolRequest, ToolResult, Verdict
 from causalbridge.tools.engine import CausalEngineBackend
@@ -41,6 +42,50 @@ def parser() -> argparse.ArgumentParser:
             )
             cmd.add_argument("--numeric-tolerance", type=float, default=1e-3)
             cmd.add_argument("--sign-tolerance", type=float, default=1e-9)
+            cmd.add_argument(
+                "--prompt-version",
+                choices=PROMPT_VERSIONS,
+                default=PROMPT_VERSION,
+                help="1.0 = original prompts; 2.0 = Track A fix",
+            )
+            cmd.add_argument(
+                "--abstain-stage",
+                choices=("plan", "after_check"),
+                default="plan",
+                help="plan = stop when the planner abstains (original); "
+                "after_check = run the evidence check and tool first",
+            )
+            cmd.add_argument(
+                "--tool-selection",
+                choices=("model", "canonical"),
+                default="model",
+                help="canonical = code picks the tool from the question type (ablation O2)",
+            )
+            cmd.add_argument(
+                "--question-check",
+                choices=("record", "enforce"),
+                default="record",
+                help="Fix 3: compare the parsed query with the question wording. record = "
+                "save the result only; enforce = abstain when they disagree",
+            )
+            cmd.add_argument(
+                "--second-reading",
+                choices=("off", "record", "enforce"),
+                default="off",
+                help="Read the question a second time in a separate call and compare. "
+                "record = save the result only; enforce = abstain when the readings disagree",
+            )
+            cmd.add_argument(
+                "--second-reading-config",
+                type=Path,
+                help="Model config for the second reading; default is the main model",
+            )
+            cmd.add_argument(
+                "--gold-queries",
+                type=Path,
+                help="JSONL with case_id and query; skips the parse call (ablation O1). "
+                "Only the query field is read.",
+            )
     cmd = commands.add_parser(
         "doctor", help="Check hosted-API setup: key present, model listed, cost per call"
     )
@@ -73,6 +118,22 @@ def export_schemas(folder: Path) -> None:
         (folder / f"{name}.schema.json").write_text(
             json.dumps(model.model_json_schema(), indent=2) + "\n", encoding="utf-8"
         )
+
+
+def read_gold_queries(path: Path) -> dict[str, Query]:
+    queries = {}
+    with path.open(encoding="utf-8") as source:
+        for line in source:
+            if not line.strip():
+                continue
+            raw = json.loads(line)
+            if not isinstance(raw, dict) or "case_id" not in raw or "query" not in raw:
+                raise ValueError("Each gold-query line needs case_id and query")
+            if raw["case_id"] in queries:
+                raise ValueError("Duplicate case_id in gold queries: " + raw["case_id"])
+            if raw["query"] is not None:
+                queries[raw["case_id"]] = Query.model_validate(raw["query"])
+    return queries
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -126,12 +187,36 @@ def main(argv: list[str] | None = None) -> int:
                     and not os.environ.get(config.api_key_env, "").strip()
                 ):
                     raise ValueError(f"Set the {config.api_key_env} environment variable")
+                reader = None
+                if args.second_reading_config:
+                    reader_config = load_model_config(
+                        args.second_reading_config.read_text(encoding="utf-8")
+                    )
+                    if (
+                        isinstance(reader_config, APIModelConfig)
+                        and not os.environ.get(reader_config.api_key_env, "").strip()
+                    ):
+                        raise ValueError(
+                            f"Set the {reader_config.api_key_env} environment variable"
+                        )
+                    reader = (
+                        APIModel(reader_config)
+                        if isinstance(reader_config, APIModelConfig)
+                        else OllamaModel(reader_config)
+                    )
                 bridge = CausalBridge(
                     APIModel(config) if isinstance(config, APIModelConfig) else OllamaModel(config),
                     CausalEngineBackend() if args.backend == "engine" else ReferenceBackend(),
                     numeric_tolerance=args.numeric_tolerance,
                     sign_tolerance=args.sign_tolerance,
+                    prompt_version=args.prompt_version,
+                    abstain_stage=args.abstain_stage,
+                    tool_selection=args.tool_selection,
+                    question_check=args.question_check,
+                    second_reading=args.second_reading,
+                    second_reader=reader,
                 )
+                gold = read_gold_queries(args.gold_queries) if args.gold_queries else None
                 with args.input.open(encoding="utf-8") as source:
                     for line_number, line in enumerate(source, start=1):
                         if not line.strip():
@@ -143,7 +228,9 @@ def main(argv: list[str] | None = None) -> int:
                                 if args.benchmark_rows
                                 else RuntimeCase.model_validate(raw)
                             )
-                            trace = bridge.run(case)
+                            if gold is not None and case.case_id not in gold:
+                                raise ValueError("No gold query for case " + case.case_id)
+                            trace = bridge.run(case, query=gold[case.case_id] if gold else None)
                             output.write(trace.model_dump_json() + "\n")
                             counts[trace.verdict.status] += 1
                         except (ValueError, TypeError) as exc:

@@ -13,6 +13,7 @@ from causalbridge.llm.api_client import (
     load_model_config,
     model_from_config_file,
     redact,
+    strict_schema,
 )
 from causalbridge.llm.client import GenerationFailure, ModelConfig, OllamaModel
 
@@ -275,6 +276,28 @@ def test_example_configs_have_no_keys_and_are_ready_to_use():
         assert "api_key" not in raw
         config = APIModelConfig.model_validate(raw)  # team defaults: valid as shipped
         assert config.input_usd_per_mtok is not None and config.price_source
+
+
+def test_strict_mode_sends_every_field_as_required():
+    from causalbridge.schemas import Query
+
+    schema = Query.model_json_schema()
+    _, seen, _ = run(httpx.Response(200, json=completion()), config(strict_schema=True))
+    sent = json.loads(seen[0].content)["response_format"]["json_schema"]
+    assert sent["strict"] is True
+    assert sent["schema"] == strict_schema(SCHEMA)
+    rewritten = strict_schema(schema)
+    assert rewritten["required"] == list(schema["properties"])
+    assert rewritten["additionalProperties"] is False
+    assert "default" not in json.dumps(rewritten)
+    assert set(rewritten["properties"]) == set(schema["properties"])
+
+
+def test_strict_rewrite_keeps_a_field_named_default():
+    schema = {"type": "object", "properties": {"default": {"type": "integer", "default": 1}}}
+    rewritten = strict_schema(schema)
+    assert rewritten["properties"] == {"default": {"type": "integer"}}
+    assert rewritten["required"] == ["default"]
 
 
 def test_xai_separate_reasoning_tokens_are_counted_in_spend_and_generation():
