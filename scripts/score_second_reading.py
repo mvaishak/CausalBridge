@@ -14,13 +14,14 @@ from score_track_a import read, same  # noqa: E402
 from causalbridge.pipeline import compare_readings  # noqa: E402
 from causalbridge.schemas import Query  # noqa: E402
 
-R = Path.home() / "CausalBridge"
+R = Path(__file__).resolve().parents[1]
+RUNS = R / "artifacts/track-a-hosted/track-a"
 orc = {r["case_id"]: r for r in read(R / "data/oracle/track_a_holdout_oracle.jsonl")}
 REPS = ["rep1", "rep2", "rep3"]
 readings = {}
 for reader in ["grok", "luna-strict"]:
     for rep in REPS:
-        p = R / f"runs/track-a/second-reading/{reader}/{rep}.jsonl"
+        p = RUNS / f"second-reading/{reader}/{rep}.jsonl.gz"
         if p.exists():
             readings[reader, rep] = {r["case_id"]: r for r in read(p)}
 
@@ -67,7 +68,7 @@ for model in sys.argv[1:] or ["grok", "luna-strict", "luna"]:
         for reader in [None, "grok", "luna-strict"]:
             cs = []
             for rep in REPS:
-                p = R / f"runs/track-a/{model}/{rep}/{rung}.jsonl"
+                p = RUNS / f"{model}/{rep}/{rung}.jsonl.gz"
                 if not p.exists():
                     continue
                 if reader is not None and (reader, rep) not in readings:

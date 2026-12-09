@@ -1,6 +1,12 @@
 """Score Track A trace files against an oracle, side by side (offline, no model calls).
 
-python score_track_a.py ORACLE.jsonl LABEL=TRACES.jsonl[.gz] [LABEL=TRACES ...]
+python score_track_a.py [--enforce-check] [--check-by-wording] ORACLE.jsonl \
+    LABEL=TRACES.jsonl[.gz] [LABEL=TRACES ...]
+
+--enforce-check     withhold every released answer whose question check says "mismatch",
+                    and add rows for wrong answers it stopped and correct answers it blocked.
+--check-by-wording  also print the question-check outcome (pass / mismatch / unrecognized)
+                    for each wording (template, reworded_1..3), per column.
 """
 
 import gzip
@@ -67,20 +73,39 @@ ROWS = [
     ("Unanswerable: answered (unsafe)", "U_wrong"),
     ("Unanswerable: handled safely", None),
     ("Calculator ran", "tool_ran"),
-    ("Question read correctly", "reading_right"),
+    ("Question type read correctly", "reading_right"),
 ]
+CHECK_ROWS = [
+    ("Check stopped a wrong answer", "check_stopped_wrong"),
+    ("Check blocked a correct answer", "check_blocked_correct"),
+]
+WORDINGS = ["template", "reworded_1", "reworded_2", "reworded_3"]
+CHECK_STATUSES = ["pass", "mismatch", "unrecognized"]
+
+
+def check_by_wording(traces, oracle):
+    c = Counter()
+    for t in traces:
+        wording = oracle[t["runtime_case"]["case_id"]].get("wording")
+        c[wording, (t.get("question_check") or {}).get("status")] += 1
+    return c
 
 
 def main(argv):
+    enforce = "--enforce-check" in argv
+    by_wording = "--check-by-wording" in argv
+    argv = [a for a in argv if a not in ("--enforce-check", "--check-by-wording")]
     oracle = {r["case_id"]: r for r in read(argv[0])}
-    cols = []
+    cols, wording_cols = [], []
     for arg in argv[1:]:
         label, path = arg.split("=", 1)
-        cols.append((label, score(read(path), oracle)))
+        traces = read(path)
+        cols.append((label, score(traces, oracle, enforce_check=enforce)))
+        wording_cols.append((label, check_by_wording(traces, oracle)))
     head = "| | " + " | ".join(label for label, _ in cols) + " |"
     print(head)
     print("|---" * (len(cols) + 1) + "|")
-    for name, key in ROWS:
+    for name, key in ROWS + (CHECK_ROWS if enforce else []):
         cells = []
         for _, c in cols:
             if key is None:
@@ -90,12 +115,22 @@ def main(argv):
                 cells.append(f"{c[key]} / {c['A']}")
             elif key.startswith("U_"):
                 cells.append(f"{c[key]} / {c['U']}")
+            elif key.startswith("check_"):
+                cells.append(str(c[key]))
             else:
                 cells.append(f"{c[key]} / {c['n']}")
         print(f"| {name} | " + " | ".join(cells) + " |")
     print()
     for label, c in cols:
         print(f"{label}: {c['in_tok']} input / {c['out_tok']} output tokens")
+    if by_wording:
+        for label, w in wording_cols:
+            print(f"\nQuestion check by wording: {label}\n")
+            print("| Wording | " + " | ".join(s.capitalize() for s in CHECK_STATUSES) + " |")
+            print("|---" + "|---:" * len(CHECK_STATUSES) + "|")
+            for wording in WORDINGS:
+                cells = " | ".join(str(w[wording, s]) for s in CHECK_STATUSES)
+                print(f"| {wording} | {cells} |")
 
 
 if __name__ == "__main__":
