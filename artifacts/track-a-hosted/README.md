@@ -33,3 +33,24 @@ Step 4 results (mean of 3 runs; 90 answerable, 60 unanswerable questions; check 
 | grok O2 | 75.3 | 60.0 | 11.0 | 3.7 | 0.0 | 127.0 |
 
 `luna-strict/rep1/R0` saved all 150 traces but the ladder script reported exit status 1 for it; the traces are complete and are scored as-is.
+
+## Second reading (step 4)
+
+`track-a/second-reading/{grok,luna-strict}/rep1-3.jsonl.gz`: a second, separate reading of each of the 150 questions by each model (code on branch `arunima/track-a-second-reading`, `scripts/collect_second_readings.py`, fixed v2 question prompt). `scripts/score_second_reading.py` withholds a released answer when the second reading differs from the run's own reading (repeat i checked with readings from repeat i). Mean of 3 runs:
+
+| Run | Second reader | Right (of 90) | Wrong | Wrong stopped | Correct blocked |
+|---|---|---|---|---|---|
+| grok R0 (old prompt) | none | 56.0 | 23.0 | – | – |
+| grok R0 | grok | 48.0 | 3.7 | 19.3 | 8.0 |
+| grok R0 | luna-strict | 55.0 | 0.0 | 23.0 | 1.0 |
+| grok R2 (new prompt) | none | 75.3 | 11.0 | – | – |
+| grok R2 | grok | 74.3 | 11.0 | 0.0 | 1.0 |
+| grok R2 | luna-strict | 75.3 | 1.0 | 10.0 | 0.0 |
+| luna-strict R0 | none | 53.7 | 10.7 | – | – |
+| luna-strict R0 | luna-strict | 52.3 | 0.7 | 10.0 | 1.3 |
+| luna-strict R0 | grok | 43.3 | 1.7 | 9.0 | 10.3 |
+| luna-strict R2 | none | 87.0 | 1.0 | – | – |
+| luna-strict R2 | luna-strict | 87.0 | 1.0 | 0.0 | 0.0 |
+| luna-strict R2 | grok | 76.0 | 1.0 | 0.0 | 11.0 |
+
+All 60 unanswerable questions stay correctly refused in every row. The script prints the full table (also `luna`, O2).
