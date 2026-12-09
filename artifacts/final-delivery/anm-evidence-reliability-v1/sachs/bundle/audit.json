@@ -1,0 +1,2186 @@
+{
+  "D3007": {
+    "ab_mapping_id": "sha256:3f87c4f78e70763ab8eb6f0d4d1ba42583f1ef3fe9874ad7b98250c5724f9e8f",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "JNK phosphorylated at T183/Y185",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "d47d493146ce4c8a578a447ab2ed300439ce4355c4a1357df64e2824c7ee564f",
+    "request": {
+      "case_id": "D3007",
+      "ab_mapping_id": "sha256:3f87c4f78e70763ab8eb6f0d4d1ba42583f1ef3fe9874ad7b98250c5724f9e8f",
+      "sample_digest": "sha256:2359ef4f33fe947b4af0ae0414b4c16a899a5604d3e883cd23cdba8237dd4ab7",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.002870536651381559,
+      "score_ba": 0.0028633283310344594,
+      "margin": -7.208320347099409e-06,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:2359ef4f33fe947b4af0ae0414b4c16a899a5604d3e883cd23cdba8237dd4ab7",
+        "ab_mapping_id": "sha256:3f87c4f78e70763ab8eb6f0d4d1ba42583f1ef3fe9874ad7b98250c5724f9e8f",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:2b01bf065a51f39e5eba50162ca30348850fc4aabc98ae67c9145c86edd4b259",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 7.208320347099409e-06,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          78,
+          87,
+          91
+        ],
+        "edges": [
+          -0.5274911331970188,
+          -0.13765300044488388
+        ],
+        "bin_residual_mean": [
+          -0.06077587389542227,
+          0.07712078214470304,
+          -0.030049755207504882
+        ],
+        "bin_residual_median": [
+          -0.48926050312696734,
+          -0.38395507609131174,
+          -0.2513010686332892
+        ],
+        "bin_residual_variance": [
+          1.4801385782153906,
+          3.043160772881009,
+          0.9321958368418467
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.7653383412464209,
+          0.9255683594772705,
+          0.647624851982376
+        ],
+        "spread_ratio": 1.429173628288215,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.1028194182817137,
+        "statistic_eta2": 0.010101347148130338,
+        "permutations": 1999,
+        "exceedances": 569,
+        "pvalue_nominal": 0.285
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          102,
+          73,
+          81
+        ],
+        "edges": [
+          -0.5145075278066593,
+          -0.020448180733592128
+        ],
+        "bin_residual_mean": [
+          0.11969481346771542,
+          -0.1418695570745761,
+          -0.013136248945113855
+        ],
+        "bin_residual_median": [
+          -0.28700923918683213,
+          -0.3999107660123735,
+          -0.2266361039753243
+        ],
+        "bin_residual_variance": [
+          0.8546238082588535,
+          0.7698914118313894,
+          0.6674968393339384
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.6341799241833348,
+          0.5389275128594035,
+          0.5228778154909665
+        ],
+        "spread_ratio": 1.2128644692792312,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.2973487359896469,
+        "statistic_eta2": 0.004892550809141835,
+        "permutations": 1999,
+        "exceedances": 1034,
+        "pvalue_nominal": 0.5175
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D3004": {
+    "ab_mapping_id": "sha256:040b377b97c4f512e2d9fa2c37088b948a8a2dec41a819dc8013c8664168ab29",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "JNK phosphorylated at T183/Y185",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "fb9b4024aab257a8e0179d894242b55bff3a4ed94a0b6e775468bf0d145c4f7f",
+    "request": {
+      "case_id": "D3004",
+      "ab_mapping_id": "sha256:040b377b97c4f512e2d9fa2c37088b948a8a2dec41a819dc8013c8664168ab29",
+      "sample_digest": "sha256:efa53a3659d817e1bed2577998bab0742e9177d44783b757f30d268aa7126ea1",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.004571982829920917,
+      "score_ba": 0.015467896698250317,
+      "margin": 0.0108959138683294,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:efa53a3659d817e1bed2577998bab0742e9177d44783b757f30d268aa7126ea1",
+        "ab_mapping_id": "sha256:040b377b97c4f512e2d9fa2c37088b948a8a2dec41a819dc8013c8664168ab29",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:39043cbcccdbfde988b748fb5e08b2b0c6f2a49a41b049fbaeca1b7d4e0f6636",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0108959138683294,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          87,
+          74,
+          95
+        ],
+        "edges": [
+          -0.5105488135513063,
+          -0.1745921516743064
+        ],
+        "bin_residual_mean": [
+          -0.1418020372560347,
+          0.19743883210413796,
+          -0.030083881200553077
+        ],
+        "bin_residual_median": [
+          -0.09307866431243364,
+          0.11497013038574136,
+          -0.35221081842935187
+        ],
+        "bin_residual_variance": [
+          0.45067360018014213,
+          0.6419564357152883,
+          1.3518299855499132
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.5081430835958247,
+          0.6021369848212038,
+          0.6905888849214636
+        ],
+        "spread_ratio": 1.3590441496016812,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.36811789128080297,
+        "statistic_eta2": 0.011613103260603086,
+        "permutations": 1999,
+        "exceedances": 468,
+        "pvalue_nominal": 0.2345
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          99,
+          77,
+          80
+        ],
+        "edges": [
+          -0.5013829235725574,
+          0.30297470782726743
+        ],
+        "bin_residual_mean": [
+          0.04277277987939689,
+          -0.1282021787916771,
+          0.06344013275663833
+        ],
+        "bin_residual_median": [
+          0.034976085215501884,
+          -0.1748938541397707,
+          -0.05519682729935739
+        ],
+        "bin_residual_variance": [
+          0.5627906287933088,
+          0.20567462391405975,
+          0.35515735479519855
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.6248197198974447,
+          0.23533295300984003,
+          0.2888926392891683
+        ],
+        "spread_ratio": 2.6550455935141346,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.3056973470730494,
+        "statistic_eta2": 0.13777269169399892,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      }
+    },
+    "action": "retain",
+    "reason": "selected_direction_spread_not_flagged",
+    "assessed_result": {
+      "status": "ok",
+      "direction": "A_to_B"
+    }
+  },
+  "D3013": {
+    "ab_mapping_id": "sha256:4113bf083fd6a99d643b048a92b7a57e9c3b1a835c19df9868a40593a06d03f4",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "p38 MAPK phosphorylated at T180/Y182",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "f6144756be8fda484ce66144d5e378040bc46fa802e0eb779befee399c4e36ac",
+    "request": {
+      "case_id": "D3013",
+      "ab_mapping_id": "sha256:4113bf083fd6a99d643b048a92b7a57e9c3b1a835c19df9868a40593a06d03f4",
+      "sample_digest": "sha256:50e11c5c7c518bbc55b91407a4e875ca1cd88f6fbf5c46582ec21d829a5a7f60",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.003211704518714039,
+      "score_ba": 0.0011836981141936573,
+      "margin": -0.0020280064045203813,
+      "threshold": 0.001,
+      "decision": "B_to_A",
+      "predicted_direction": "B_to_A",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:50e11c5c7c518bbc55b91407a4e875ca1cd88f6fbf5c46582ec21d829a5a7f60",
+        "ab_mapping_id": "sha256:4113bf083fd6a99d643b048a92b7a57e9c3b1a835c19df9868a40593a06d03f4",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:a38f89014695ba79be0898821b690e6d0254d9d8bd60652dc88aee5bd2c3cac0",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0020280064045203813,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          87,
+          72,
+          97
+        ],
+        "edges": [
+          -0.5047722718817379,
+          0.19666185270355152
+        ],
+        "bin_residual_mean": [
+          0.03008521279689244,
+          -0.17668664016586572,
+          0.09066223659287709
+        ],
+        "bin_residual_median": [
+          -0.3042481742384061,
+          -0.3511058824704175,
+          -0.2622336485816025
+        ],
+        "bin_residual_variance": [
+          1.088325115266908,
+          0.5676500970434434,
+          2.3123554485664584
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.6799745020966046,
+          0.4990616018602647,
+          0.8630837986819716
+        ],
+        "spread_ratio": 1.7294133539122325,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.22576142236042213,
+        "statistic_eta2": 0.02165299823716451,
+        "permutations": 1999,
+        "exceedances": 118,
+        "pvalue_nominal": 0.0595
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          89,
+          87,
+          80
+        ],
+        "edges": [
+          -0.5095505710459632,
+          -0.03189518459975155
+        ],
+        "bin_residual_mean": [
+          0.03016671859901917,
+          -0.0012548402570060392,
+          -0.26122223421161284
+        ],
+        "bin_residual_median": [
+          -0.21956090367826772,
+          -0.24676602938460748,
+          -0.28430739095044893
+        ],
+        "bin_residual_variance": [
+          1.355498072971695,
+          1.786632298635087,
+          8.172484354848258
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.8220977933249507,
+          0.799356930735182,
+          1.1951948534125112
+        ],
+        "spread_ratio": 1.4951954595718215,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.15347647102043815,
+        "statistic_eta2": 0.011514972551380218,
+        "permutations": 1999,
+        "exceedances": 483,
+        "pvalue_nominal": 0.242
+      }
+    },
+    "action": "retain",
+    "reason": "selected_direction_spread_not_flagged",
+    "assessed_result": {
+      "status": "ok",
+      "direction": "B_to_A"
+    }
+  },
+  "D3012": {
+    "ab_mapping_id": "sha256:809038db8948de271f2756dde6242766fffe6956799adef91000bbff4dd9dcbb",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "p38 MAPK phosphorylated at T180/Y182",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "3ecfd7aaf7853ccedd053d6d2ab1277cd4a3ae84cb2604aa8dda92e870d2f596",
+    "request": {
+      "case_id": "D3012",
+      "ab_mapping_id": "sha256:809038db8948de271f2756dde6242766fffe6956799adef91000bbff4dd9dcbb",
+      "sample_digest": "sha256:db7f87766a4f2d00bb3531ef427b03730228e1aa8c0f9266c2f9dd172ee8aad6",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0047728975754820265,
+      "score_ba": 0.002714131391999065,
+      "margin": -0.0020587661834829615,
+      "threshold": 0.001,
+      "decision": "B_to_A",
+      "predicted_direction": "B_to_A",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:db7f87766a4f2d00bb3531ef427b03730228e1aa8c0f9266c2f9dd172ee8aad6",
+        "ab_mapping_id": "sha256:809038db8948de271f2756dde6242766fffe6956799adef91000bbff4dd9dcbb",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:7c698de5ef3a8f6d5080c92a76e3adec7455d40f0075bb893661f3778653bb5c",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0020587661834829615,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          92,
+          90,
+          74
+        ],
+        "edges": [
+          -0.47342138125114586,
+          0.2547373874762616
+        ],
+        "bin_residual_mean": [
+          -0.10279518041743109,
+          0.13246913671743382,
+          0.005379876196510392
+        ],
+        "bin_residual_median": [
+          -0.16655742941294463,
+          0.19593353966943736,
+          0.1537402787665967
+        ],
+        "bin_residual_variance": [
+          0.10431881624848476,
+          0.21233386459011908,
+          1.4334010962147725
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.26211046109870695,
+          0.36640543663709324,
+          0.760939716195607
+        ],
+        "spread_ratio": 2.9031260828199,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.323314602021869,
+        "statistic_eta2": 0.1293856587651339,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          93,
+          72,
+          91
+        ],
+        "edges": [
+          -0.5035032486339034,
+          0.20690237239211293
+        ],
+        "bin_residual_mean": [
+          0.05116248719259109,
+          -0.12008695677103673,
+          0.04634009131033404
+        ],
+        "bin_residual_median": [
+          -0.11418667075713673,
+          -0.19071835323855185,
+          -0.029252555413816078
+        ],
+        "bin_residual_variance": [
+          0.5369117906979914,
+          0.1114614140952742,
+          0.3310731005423423
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.5144088073386731,
+          0.2655174917295711,
+          0.4292317298964069
+        ],
+        "spread_ratio": 1.937381993132856,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.29112135859592375,
+        "statistic_eta2": 0.05461064916488611,
+        "permutations": 1999,
+        "exceedances": 1,
+        "pvalue_nominal": 0.001
+      }
+    },
+    "action": "withhold",
+    "reason": "selected_direction_spread_flag",
+    "assessed_result": {
+      "status": "policy_abstention",
+      "direction": null
+    }
+  },
+  "D3001": {
+    "ab_mapping_id": "sha256:73422e6c0444a58efc8f6e989398510d16374de35d5177ff45faca7d96fe32aa",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "Akt phosphorylated at S473",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "1542bd207fa04c15b5a6e2b9b3654d6ff04046ba1062263e82fa62fad832ab2c",
+    "request": {
+      "case_id": "D3001",
+      "ab_mapping_id": "sha256:73422e6c0444a58efc8f6e989398510d16374de35d5177ff45faca7d96fe32aa",
+      "sample_digest": "sha256:43907748bde31d23d182ecaed49f702343bc4029115893a7b90bfd61e496a991",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.006612160063964817,
+      "score_ba": 0.0072207861578365935,
+      "margin": 0.0006086260938717768,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:43907748bde31d23d182ecaed49f702343bc4029115893a7b90bfd61e496a991",
+        "ab_mapping_id": "sha256:73422e6c0444a58efc8f6e989398510d16374de35d5177ff45faca7d96fe32aa",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:0485e368dbf6431f848281b7f7df7c320cd4b2c4e41914352ee5145ea296516a",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0006086260938717768,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          80,
+          83,
+          93
+        ],
+        "edges": [
+          -0.510467566108013,
+          -0.04306343751477378
+        ],
+        "bin_residual_mean": [
+          -0.044297475403397145,
+          0.005700797215009289,
+          0.040213253051462894
+        ],
+        "bin_residual_median": [
+          -0.07502335409195302,
+          -0.0743921146742462,
+          -0.1533394689161636
+        ],
+        "bin_residual_variance": [
+          0.10416638097000108,
+          0.10396431498763258,
+          0.9902734052845779
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.21800328622364998,
+          0.2100315062143911,
+          0.5761883639097841
+        ],
+        "spread_ratio": 2.7433425312944997,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.13001188271507322,
+        "statistic_eta2": 0.09550629239612521,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          86,
+          78,
+          92
+        ],
+        "edges": [
+          -0.3320542594030233,
+          -0.07028480606724793
+        ],
+        "bin_residual_mean": [
+          0.02281870077283283,
+          0.08698433349686865,
+          -0.06008070867998729
+        ],
+        "bin_residual_median": [
+          -0.012794145018011953,
+          -0.23320177075558637,
+          -0.36709875598597386
+        ],
+        "bin_residual_variance": [
+          0.29530849650896396,
+          1.1453811820204352,
+          1.8811117418850396
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.3831577111082348,
+          0.5863185152053827,
+          0.9241112317216474
+        ],
+        "spread_ratio": 2.4118299199793567,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.13928358911964517,
+        "statistic_eta2": 0.06778220506522815,
+        "permutations": 1999,
+        "exceedances": 1,
+        "pvalue_nominal": 0.001
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D3003": {
+    "ab_mapping_id": "sha256:1272886c35007e667a0efb62c7f75c5ea9422dfa4b695f9ed172ad8aeffe3598",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "Erk1/2 (p44/42 MAPK) phosphorylated at T202/Y204",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "43a3300f9750582d19ee98ec04f4f60121d5812d18f7bed00f2d539ad3a5c0db",
+    "request": {
+      "case_id": "D3003",
+      "ab_mapping_id": "sha256:1272886c35007e667a0efb62c7f75c5ea9422dfa4b695f9ed172ad8aeffe3598",
+      "sample_digest": "sha256:0bc42be6e4757fa04101f95c4085cb5e5145459c45621c8a151776a346e6a9e0",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.01254407227077983,
+      "score_ba": 0.009727599923219681,
+      "margin": -0.0028164723475601495,
+      "threshold": 0.001,
+      "decision": "B_to_A",
+      "predicted_direction": "B_to_A",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:0bc42be6e4757fa04101f95c4085cb5e5145459c45621c8a151776a346e6a9e0",
+        "ab_mapping_id": "sha256:1272886c35007e667a0efb62c7f75c5ea9422dfa4b695f9ed172ad8aeffe3598",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:20a96f2629a0921d0d00423295b07028b48991d0631038fa7026248c85a996ed",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0028164723475601495,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          83,
+          87,
+          86
+        ],
+        "edges": [
+          -0.5118809919491334,
+          -0.020840022056506
+        ],
+        "bin_residual_mean": [
+          0.01719829654129215,
+          -0.014362635777008203,
+          0.0010200220155131168
+        ],
+        "bin_residual_median": [
+          0.016419367504576732,
+          -0.07236751868733067,
+          -0.48486540444064574
+        ],
+        "bin_residual_variance": [
+          0.1664753122952463,
+          0.15532331784247128,
+          3.6497585878810046
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.30934493310870226,
+          0.30535862631183597,
+          0.9399754598560909
+        ],
+        "spread_ratio": 3.0782672531942046,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.02749629281413607,
+        "statistic_eta2": 0.07919508651591056,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          78,
+          78,
+          100
+        ],
+        "edges": [
+          -0.4098355720844413,
+          0.007419765999486103
+        ],
+        "bin_residual_mean": [
+          0.0658541812278157,
+          -0.006070748212587758,
+          -0.010394508302062639
+        ],
+        "bin_residual_median": [
+          0.005310009536840331,
+          -0.24398680581346943,
+          -0.3483922080031352
+        ],
+        "bin_residual_variance": [
+          0.43043990927099474,
+          0.5841363353921109,
+          1.4604042823714123
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.4823167084439525,
+          0.4310334634165813,
+          0.740684692320459
+        ],
+        "spread_ratio": 1.718392549964523,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.08169527996133014,
+        "statistic_eta2": 0.03209438914703019,
+        "permutations": 1999,
+        "exceedances": 34,
+        "pvalue_nominal": 0.0175
+      }
+    },
+    "action": "withhold",
+    "reason": "selected_direction_spread_flag",
+    "assessed_result": {
+      "status": "policy_abstention",
+      "direction": null
+    }
+  },
+  "D3010": {
+    "ab_mapping_id": "sha256:e8ff33d38e4cb97f238121fb3e9c60cf3fc6c1a3cf996c9eb123352ece174e44",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "Erk1/2 (p44/42 MAPK) phosphorylated at T202/Y204",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "Mek1/2 phosphorylated at S217/S221",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "56a4b9f054c8f6145326456e4e80d8b28f4c2b8d07a75b1e1ac12cee8d1ed34b",
+    "request": {
+      "case_id": "D3010",
+      "ab_mapping_id": "sha256:e8ff33d38e4cb97f238121fb3e9c60cf3fc6c1a3cf996c9eb123352ece174e44",
+      "sample_digest": "sha256:a465aec0a7af2807664002512b91dfc04b825c4e2f5d0f2065c0f0b1dd85d1d5",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0017218370376523666,
+      "score_ba": 0.025652314641591813,
+      "margin": 0.023930477603939446,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:a465aec0a7af2807664002512b91dfc04b825c4e2f5d0f2065c0f0b1dd85d1d5",
+        "ab_mapping_id": "sha256:e8ff33d38e4cb97f238121fb3e9c60cf3fc6c1a3cf996c9eb123352ece174e44",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:336c941975c7bae6ae32825aa0f4f99a398e368ef1e100461fc1e552a63fa843",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.023930477603939446,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          86,
+          83,
+          87
+        ],
+        "edges": [
+          -0.11058944728982018,
+          -0.050650398548663884
+        ],
+        "bin_residual_mean": [
+          0.03667689139714096,
+          -0.10647175031485123,
+          0.07865102683081948
+        ],
+        "bin_residual_median": [
+          -0.3143452587800519,
+          -0.500744964556509,
+          -0.3014412292139239
+        ],
+        "bin_residual_variance": [
+          1.8845636910988597,
+          4.10218939874687,
+          2.5969785962192797
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.6655188645245204,
+          0.653536072137882,
+          0.7456101235925728
+        ],
+        "spread_ratio": 1.1408859516407308,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.1102713107864749,
+        "statistic_eta2": 0.0006786603976868609,
+        "permutations": 1999,
+        "exceedances": 1856,
+        "pvalue_nominal": 0.9285
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          78,
+          89,
+          89
+        ],
+        "edges": [
+          -0.449102615460629,
+          0.018141090870823412
+        ],
+        "bin_residual_mean": [
+          -0.06748633042095752,
+          0.029438450638151276,
+          0.03564833456506809
+        ],
+        "bin_residual_median": [
+          -0.10280970471605322,
+          0.010798726091212893,
+          0.002977768448722995
+        ],
+        "bin_residual_variance": [
+          0.018988232047153,
+          0.026531708205839277,
+          0.026780756742372812
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.08165857325542121,
+          0.09385912215030606,
+          0.10098789363907625
+        ],
+        "spread_ratio": 1.2367090142904473,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.6376068114320695,
+        "statistic_eta2": 0.003765004844630357,
+        "permutations": 1999,
+        "exceedances": 1299,
+        "pvalue_nominal": 0.65
+      }
+    },
+    "action": "retain",
+    "reason": "selected_direction_spread_not_flagged",
+    "assessed_result": {
+      "status": "ok",
+      "direction": "A_to_B"
+    }
+  },
+  "D3005": {
+    "ab_mapping_id": "sha256:b4db9ce034e400cd3731235d20c10f63f885c79a216ce6cd20fbe2dd81e71e29",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Mek1/2 phosphorylated at S217/S221",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "fc2b301bbcb6950bd569e425e7cf7b21e1ddd480a231221ab5c7ebaac78d7449",
+    "request": {
+      "case_id": "D3005",
+      "ab_mapping_id": "sha256:b4db9ce034e400cd3731235d20c10f63f885c79a216ce6cd20fbe2dd81e71e29",
+      "sample_digest": "sha256:e88e9485b84aa0733a1afd2849a3709016f95f8cf9328df2708cff6931a2de22",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0016593954917603938,
+      "score_ba": 0.0028143556683265162,
+      "margin": 0.0011549601765661224,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:e88e9485b84aa0733a1afd2849a3709016f95f8cf9328df2708cff6931a2de22",
+        "ab_mapping_id": "sha256:b4db9ce034e400cd3731235d20c10f63f885c79a216ce6cd20fbe2dd81e71e29",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:4353eb26567e95932fc7a4c9cd5e4c81b1d5ead68c8e79d18888a1752f380499",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0011549601765661224,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          74,
+          102,
+          80
+        ],
+        "edges": [
+          -0.3401239191864872,
+          -0.03223646398634651
+        ],
+        "bin_residual_mean": [
+          0.094404138684571,
+          -0.0782696111322158,
+          -0.04614419013577914
+        ],
+        "bin_residual_median": [
+          -0.4341490920680531,
+          -0.35525310455449666,
+          -0.307830331051998
+        ],
+        "bin_residual_variance": [
+          2.408752619698913,
+          1.2508009058083156,
+          1.0197019426699985
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.8771518018175328,
+          0.6366811501237001,
+          0.6807424518228026
+        ],
+        "spread_ratio": 1.377694002165938,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.14097007087359584,
+        "statistic_eta2": 0.009362206827211495,
+        "permutations": 1999,
+        "exceedances": 601,
+        "pvalue_nominal": 0.301
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          92,
+          87,
+          77
+        ],
+        "edges": [
+          -0.49528466075160643,
+          -0.0027061109905476746
+        ],
+        "bin_residual_mean": [
+          0.04321838397207621,
+          0.028271332515389755,
+          -0.10749640602273383
+        ],
+        "bin_residual_median": [
+          -0.207604959737622,
+          -0.09769849836513286,
+          -0.1535975101586486
+        ],
+        "bin_residual_variance": [
+          1.1613537033125543,
+          0.3170207188326616,
+          0.17080853452155517
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.4595906640123953,
+          0.3309849201503309,
+          0.3011343108243035
+        ],
+        "spread_ratio": 1.5261982693182479,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.1988606144500927,
+        "statistic_eta2": 0.010419505482672621,
+        "permutations": 1999,
+        "exceedances": 527,
+        "pvalue_nominal": 0.264
+      }
+    },
+    "action": "retain",
+    "reason": "selected_direction_spread_not_flagged",
+    "assessed_result": {
+      "status": "ok",
+      "direction": "A_to_B"
+    }
+  },
+  "D3008": {
+    "ab_mapping_id": "sha256:0f3558c6a8256e51fcbf3ba44fd197c4d7206e91d25357fb5d7a6a01ee9aaa8e",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "Mek1/2 phosphorylated at S217/S221",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "a38db85c30af7da5172b2f62f43b756b999a6466cc0000b79663ca078b9ad849",
+    "request": {
+      "case_id": "D3008",
+      "ab_mapping_id": "sha256:0f3558c6a8256e51fcbf3ba44fd197c4d7206e91d25357fb5d7a6a01ee9aaa8e",
+      "sample_digest": "sha256:ff1feb7cc8ebc287a45766cf7316cd6af7a4f58f06cd11f7e06f463970a9da0a",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0012951094842441507,
+      "score_ba": 0.0005652003055664396,
+      "margin": -0.000729909178677711,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:ff1feb7cc8ebc287a45766cf7316cd6af7a4f58f06cd11f7e06f463970a9da0a",
+        "ab_mapping_id": "sha256:0f3558c6a8256e51fcbf3ba44fd197c4d7206e91d25357fb5d7a6a01ee9aaa8e",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:98cdb504380f1e63e67db1bfd22e748714fd48f48e3e4efa9bb1648a9de0663c",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.000729909178677711,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          93,
+          92,
+          71
+        ],
+        "edges": [
+          -0.4658753645671801,
+          0.2737923863645567
+        ],
+        "bin_residual_mean": [
+          0.03191481617227556,
+          -0.08974100755584562,
+          0.02085611813862164
+        ],
+        "bin_residual_median": [
+          -0.35146489225800953,
+          -0.48140973018993083,
+          -0.0032253026747334004
+        ],
+        "bin_residual_variance": [
+          2.3247214433545547,
+          2.5346181015951945,
+          1.8334763135348586
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.7156501162466011,
+          0.6534269895522357,
+          0.7082182851674569
+        ],
+        "spread_ratio": 1.0952258288825876,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.08126786299576153,
+        "statistic_eta2": 0.00043360208345073086,
+        "permutations": 1999,
+        "exceedances": 1921,
+        "pvalue_nominal": 0.961
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          111,
+          73,
+          72
+        ],
+        "edges": [
+          -0.353737187578511,
+          0.04440912573461697
+        ],
+        "bin_residual_mean": [
+          -0.006759565897024261,
+          -0.043174556741132554,
+          0.04845784259972184
+        ],
+        "bin_residual_median": [
+          -0.2247632339019842,
+          -0.1934361207542439,
+          0.01185614212643963
+        ],
+        "bin_residual_variance": [
+          0.7907612781615839,
+          0.6406091838789382,
+          0.4756228388575984
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.6861936751634349,
+          0.5797658311973698,
+          0.5719335459158047
+        ],
+        "spread_ratio": 1.1997786806938766,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.11338839426430125,
+        "statistic_eta2": 0.010326479162522498,
+        "permutations": 1999,
+        "exceedances": 511,
+        "pvalue_nominal": 0.256
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D3006": {
+    "ab_mapping_id": "sha256:2f13fce6c5b7a3e86e4c48768b3b0bc8d5261faa764b54108cf4273db2c3aa47",
+    "runtime_column_order_zero_based": [
+      1,
+      0
+    ],
+    "variables": {
+      "A": {
+        "name": "Mek1/2 phosphorylated at S217/S221",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "Raf phosphorylated at S259",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "2112730571ffaa3e11ae127e18ad5371e4ab2fe9abaf8132ae306d1186848df0",
+    "request": {
+      "case_id": "D3006",
+      "ab_mapping_id": "sha256:2f13fce6c5b7a3e86e4c48768b3b0bc8d5261faa764b54108cf4273db2c3aa47",
+      "sample_digest": "sha256:5290c0929f1af520445c8471fbd2bd9c0ac27338af1b282d39737991cf2afb3a",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0031623930663001246,
+      "score_ba": 0.011640967614072587,
+      "margin": 0.008478574547772462,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:5290c0929f1af520445c8471fbd2bd9c0ac27338af1b282d39737991cf2afb3a",
+        "ab_mapping_id": "sha256:2f13fce6c5b7a3e86e4c48768b3b0bc8d5261faa764b54108cf4273db2c3aa47",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:6b0edf5602d103e7c91ab7c5924a045478bbdc94ae461155f396dde232819996",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.008478574547772462,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          91,
+          84,
+          81
+        ],
+        "edges": [
+          -0.46969346312647303,
+          0.11046278578629208
+        ],
+        "bin_residual_mean": [
+          -0.0047736779744482795,
+          0.04673291277582555,
+          -0.045227823971775424
+        ],
+        "bin_residual_median": [
+          -0.10135458459971675,
+          -0.014919161653037492,
+          -0.1496241705743982
+        ],
+        "bin_residual_variance": [
+          0.3238641075267293,
+          0.5101004997323927,
+          1.8275847564570165
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.4307630999418489,
+          0.5536315366609226,
+          0.9542443598697792
+        ],
+        "spread_ratio": 2.2152416490609292,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.09964381845672353,
+        "statistic_eta2": 0.10871369430167574,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          84,
+          64,
+          108
+        ],
+        "edges": [
+          -0.47948259562326145,
+          0.16903646500530797
+        ],
+        "bin_residual_mean": [
+          0.10404005814755052,
+          0.11553063860568454,
+          -0.19218345641368442
+        ],
+        "bin_residual_median": [
+          0.1081340351998502,
+          0.01937188048747747,
+          -0.3372895474944764
+        ],
+        "bin_residual_variance": [
+          0.17898746774041177,
+          0.28345401001332327,
+          4.660729355318992
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.325164996717979,
+          0.3987481147333918,
+          1.1310196511892632
+        ],
+        "spread_ratio": 3.4782945969126415,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.21244556362396672,
+        "statistic_eta2": 0.09068580389494628,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      }
+    },
+    "action": "withhold",
+    "reason": "selected_direction_spread_flag",
+    "assessed_result": {
+      "status": "policy_abstention",
+      "direction": null
+    }
+  },
+  "D3011": {
+    "ab_mapping_id": "sha256:fcdaf7e25ef0a352fbe3f7651a465d400d098f091d3660e08b24914e18659bb7",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "Raf phosphorylated at S259",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "PKA substrates phosphorylated at an R-x-x-S/T motif",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "a564980fdb2ef804f998239c9b96f4493872c2ea7e5fd5295442161e019db4bf",
+    "request": {
+      "case_id": "D3011",
+      "ab_mapping_id": "sha256:fcdaf7e25ef0a352fbe3f7651a465d400d098f091d3660e08b24914e18659bb7",
+      "sample_digest": "sha256:4cdaac0af23dd48c72707066af744d0ed507c7eb13669e9f0b1bf4044d2034d9",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.001269995277629991,
+      "score_ba": 0.0018491257048676248,
+      "margin": 0.0005791304272376339,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:4cdaac0af23dd48c72707066af744d0ed507c7eb13669e9f0b1bf4044d2034d9",
+        "ab_mapping_id": "sha256:fcdaf7e25ef0a352fbe3f7651a465d400d098f091d3660e08b24914e18659bb7",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:dd76ffef6f4ea07098baef3a8f39f92a1486e719a51d06eda8f35c3758daefa9",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.0005791304272376339,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          79,
+          85,
+          92
+        ],
+        "edges": [
+          -0.5422934994874431,
+          0.13842333822707445
+        ],
+        "bin_residual_mean": [
+          0.027064299545611726,
+          0.023843596544931605,
+          -0.06295372602521977
+        ],
+        "bin_residual_median": [
+          -0.2585032653163673,
+          -0.2525346340875379,
+          -0.3535395046391169
+        ],
+        "bin_residual_variance": [
+          0.7705358863261278,
+          0.7922720524356146,
+          1.0691703519568605
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.5811260561862786,
+          0.6752161920233237,
+          0.6036142484446898
+        ],
+        "spread_ratio": 1.1619100276702872,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.09614587816725144,
+        "statistic_eta2": 0.0027596068221877896,
+        "permutations": 1999,
+        "exceedances": 1387,
+        "pvalue_nominal": 0.694
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          76,
+          83,
+          97
+        ],
+        "edges": [
+          -0.4812564265097852,
+          -0.0922502623535003
+        ],
+        "bin_residual_mean": [
+          -0.04852482103005319,
+          0.046954728109384905,
+          -0.0006390343970165513
+        ],
+        "bin_residual_median": [
+          -0.3641379445997811,
+          -0.06089858413278475,
+          -0.17460872401063215
+        ],
+        "bin_residual_variance": [
+          1.7359495964795235,
+          1.118365592172693,
+          0.7623091897762645
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.8458769331052924,
+          0.7573854358048595,
+          0.6631266370246487
+        ],
+        "spread_ratio": 1.2755888330781242,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.08887742105861927,
+        "statistic_eta2": 0.008779695717804202,
+        "permutations": 1999,
+        "exceedances": 670,
+        "pvalue_nominal": 0.3355
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D3002": {
+    "ab_mapping_id": "sha256:6ebc7a6ad65bb3b32687ec2cfa02b2617576c9955be5e5e16949ae1110d969be",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "Raf phosphorylated at S259",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "8c628b9728bb424abf868e10e6849bf04b267827129e95d5a673d403e3469966",
+    "request": {
+      "case_id": "D3002",
+      "ab_mapping_id": "sha256:6ebc7a6ad65bb3b32687ec2cfa02b2617576c9955be5e5e16949ae1110d969be",
+      "sample_digest": "sha256:cf80718b7d64e6fb67fbc953f652002f1c66aa25c46789716843570851191ba6",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.002142788841872033,
+      "score_ba": 0.002440767587179073,
+      "margin": 0.00029797874530704,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:cf80718b7d64e6fb67fbc953f652002f1c66aa25c46789716843570851191ba6",
+        "ab_mapping_id": "sha256:6ebc7a6ad65bb3b32687ec2cfa02b2617576c9955be5e5e16949ae1110d969be",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:bb87f654fd2fbedb0eeebe5a9cce4465bafeeff30e5828b768032b28839b043b",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.00029797874530704,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          88,
+          80,
+          88
+        ],
+        "edges": [
+          -0.49488364890741615,
+          0.24901857113014653
+        ],
+        "bin_residual_mean": [
+          0.12234350390291197,
+          -0.27351349022291915,
+          0.1442528266868728
+        ],
+        "bin_residual_median": [
+          -0.4363867505466322,
+          -0.3994423369537242,
+          -0.14442096374315858
+        ],
+        "bin_residual_variance": [
+          5.229840125064239,
+          0.6385169704200042,
+          1.9005801649504732
+        ],
+        "bin_median_absolute_deviation_mean": [
+          1.0955285971376938,
+          0.6295352054665381,
+          0.8813576213930294
+        ],
+        "spread_ratio": 1.7402181603581897,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.2563461493177268,
+        "statistic_eta2": 0.01783909569352791,
+        "permutations": 1999,
+        "exceedances": 192,
+        "pvalue_nominal": 0.0965
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          94,
+          83,
+          79
+        ],
+        "edges": [
+          -0.4534727976481737,
+          0.22790557593877014
+        ],
+        "bin_residual_mean": [
+          0.06510434975163532,
+          -0.14332195940404863,
+          0.09043658054853089
+        ],
+        "bin_residual_median": [
+          -0.006726708282402488,
+          -0.29719700716563957,
+          0.02240955437258682
+        ],
+        "bin_residual_variance": [
+          0.5665096461679128,
+          0.5722702412585613,
+          0.8513670320594781
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.5777930440444927,
+          0.6245292067625263,
+          0.6731178746807742
+        ],
+        "spread_ratio": 1.1649809246041063,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.2879070350992162,
+        "statistic_eta2": 0.005606317176653902,
+        "permutations": 1999,
+        "exceedances": 982,
+        "pvalue_nominal": 0.4915
+      }
+    },
+    "action": "retain",
+    "reason": "original_abstention",
+    "assessed_result": {
+      "status": "ok",
+      "direction": null
+    }
+  },
+  "D3000": {
+    "ab_mapping_id": "sha256:63e91a9177eb21c2564a4d85d09536d3b77cc66eb15779a077d3d46d73c7914d",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "PLC-gamma phosphorylated at Y783",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "PIP2 (phosphatidylinositol 4,5-bisphosphate)",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "3be881d339377f34bc8fb39b582a688ae88ca49777105a4812b3ed8e74c13248",
+    "request": {
+      "case_id": "D3000",
+      "ab_mapping_id": "sha256:63e91a9177eb21c2564a4d85d09536d3b77cc66eb15779a077d3d46d73c7914d",
+      "sample_digest": "sha256:30ce4c1fd3da9dec05d2c91fb3c1f0ebfd69b6b03fc2687ce784798446492838",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0054485736366441054,
+      "score_ba": 0.001536361513368287,
+      "margin": -0.003912212123275818,
+      "threshold": 0.001,
+      "decision": "B_to_A",
+      "predicted_direction": "B_to_A",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:30ce4c1fd3da9dec05d2c91fb3c1f0ebfd69b6b03fc2687ce784798446492838",
+        "ab_mapping_id": "sha256:63e91a9177eb21c2564a4d85d09536d3b77cc66eb15779a077d3d46d73c7914d",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:c2c3243dd69e1278815664e4bfc9ab96d477c0ab9081372211abb02786ab5781",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.003912212123275818,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          87,
+          74,
+          95
+        ],
+        "edges": [
+          -0.4117378175883535,
+          0.05151024139459474
+        ],
+        "bin_residual_mean": [
+          -0.04416084506485108,
+          0.14526853042288518,
+          0.03289830362393023
+        ],
+        "bin_residual_median": [
+          -0.2561901987436389,
+          -0.14310889524033926,
+          -0.4579688565531236
+        ],
+        "bin_residual_variance": [
+          0.9531336752444125,
+          0.47894213630214366,
+          2.37788008462934
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.7074911181080786,
+          0.48457676686989193,
+          0.7182795572957428
+        ],
+        "spread_ratio": 1.4822822850865232,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.16391611347511167,
+        "statistic_eta2": 0.0103417623434995,
+        "permutations": 1999,
+        "exceedances": 546,
+        "pvalue_nominal": 0.2735
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          76,
+          110,
+          70
+        ],
+        "edges": [
+          -0.6350203962289014,
+          0.08141374375184947
+        ],
+        "bin_residual_mean": [
+          -0.0009668497575991065,
+          -0.009722760282888262,
+          0.016822080850972414
+        ],
+        "bin_residual_median": [
+          -0.05984123196889822,
+          -0.15297446496744527,
+          -0.14602214270182942
+        ],
+        "bin_residual_variance": [
+          0.2887876039841451,
+          0.6324168992527304,
+          3.2811164329821354
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.437915481421434,
+          0.5973006027099721,
+          0.9595943408945709
+        ],
+        "spread_ratio": 2.1912774989818002,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.023853763315419812,
+        "statistic_eta2": 0.04886183795902325,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      }
+    },
+    "action": "withhold",
+    "reason": "selected_direction_spread_flag",
+    "assessed_result": {
+      "status": "policy_abstention",
+      "direction": null
+    }
+  },
+  "D3009": {
+    "ab_mapping_id": "sha256:3ab870515883b2690350d8c22b522bdbc3bfe7e04a02f2abaffea4b65c2d5517",
+    "runtime_column_order_zero_based": [
+      0,
+      1
+    ],
+    "variables": {
+      "A": {
+        "name": "PIP2 (phosphatidylinositol 4,5-bisphosphate)",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      },
+      "B": {
+        "name": "PIP3 (phosphatidylinositol 3,4,5-trisphosphate)",
+        "unit": "single-cell flow cytometry intensity (arbitrary units)"
+      }
+    },
+    "source_digest": "f959b2e2dafd78b1484a323b220118d23cc4cf838c770fc58addcfa136a768d5",
+    "request": {
+      "case_id": "D3009",
+      "ab_mapping_id": "sha256:3ab870515883b2690350d8c22b522bdbc3bfe7e04a02f2abaffea4b65c2d5517",
+      "sample_digest": "sha256:e4edd11ed6cb9f03fb8cd8993ba5e8932c626ee29b8a0ae0364d0e8088db7a48",
+      "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+      "selected_row_count": 512,
+      "training_row_count": 256,
+      "evaluation_row_count": 256,
+      "sampling_seed": 262,
+      "split_seed": 261,
+      "threshold": 0.001,
+      "method_version": "anm-krr-hsic-1.0",
+      "configuration_version": "anm-study-v1-sample_512"
+    },
+    "raw_result": {
+      "status": "ok",
+      "score_ab": 0.0016624007954454333,
+      "score_ba": 0.01246984814225743,
+      "margin": 0.010807447346811997,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:e4edd11ed6cb9f03fb8cd8993ba5e8932c626ee29b8a0ae0364d0e8088db7a48",
+        "ab_mapping_id": "sha256:3ab870515883b2690350d8c22b522bdbc3bfe7e04a02f2abaffea4b65c2d5517",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:d44ecd0a609433ed2378c9b36a1165174253d10d0f0cd2014614fc9d0850049d",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    },
+    "absolute_score_gap": 0.010807447346811997,
+    "directional_spread_checks": {
+      "A_to_B": {
+        "status": "ok",
+        "bin_counts": [
+          56,
+          86,
+          114
+        ],
+        "edges": [
+          -0.5203202706227039,
+          -0.029774152492784856
+        ],
+        "bin_residual_mean": [
+          -0.006861415027339406,
+          0.03472071580912239,
+          -0.005334277559283268
+        ],
+        "bin_residual_median": [
+          -0.25982981651516546,
+          -0.18847962489806597,
+          -0.22729444404726376
+        ],
+        "bin_residual_variance": [
+          0.7640272808513918,
+          1.1604822729031852,
+          1.4787049842102138
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.667705354079842,
+          0.7877717130578883,
+          0.7460478730147113
+        ],
+        "spread_ratio": 1.1798193742859955,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.03791901195185177,
+        "statistic_eta2": 0.0027282146353167424,
+        "permutations": 1999,
+        "exceedances": 1421,
+        "pvalue_nominal": 0.711
+      },
+      "B_to_A": {
+        "status": "ok",
+        "bin_counts": [
+          66,
+          79,
+          111
+        ],
+        "edges": [
+          -0.5326060429079736,
+          0.08619180966546536
+        ],
+        "bin_residual_mean": [
+          -0.17013311790674507,
+          0.05340794934634941,
+          0.10723659145609282
+        ],
+        "bin_residual_median": [
+          -0.32402482230089225,
+          -0.07376542841918142,
+          -0.18400904880818708
+        ],
+        "bin_residual_variance": [
+          0.16823713270461968,
+          0.43210239052855176,
+          1.773992538110919
+        ],
+        "bin_median_absolute_deviation_mean": [
+          0.3078307272477324,
+          0.501082202077788,
+          0.9061864096875527
+        ],
+        "spread_ratio": 2.943781531459277,
+        "zero_spread_bin": false,
+        "residual_mean_range_sd": 0.28463546642073123,
+        "statistic_eta2": 0.10981072392806382,
+        "permutations": 1999,
+        "exceedances": 0,
+        "pvalue_nominal": 0.0005
+      }
+    },
+    "action": "retain",
+    "reason": "selected_direction_spread_not_flagged",
+    "assessed_result": {
+      "status": "ok",
+      "direction": "A_to_B"
+    }
+  }
+}

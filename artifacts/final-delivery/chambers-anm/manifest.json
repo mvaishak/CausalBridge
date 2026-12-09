@@ -1,0 +1,43 @@
+{
+  "input_sha256": {
+    "configs/final-track-b-integrated-38.json": "e93182d268276096deb9e21590d69db3e4eb0e9fb48a9e8f8be61cac76ffd588",
+    "configs/anm-real-noise-v1.json": "2d77c17fa0b8cab08ef45377154b5fce4c421493f4561c2cc86b18325d49897e",
+    "artifacts/controlled-anm-check-v1/causal-chambers-lt-v1.json": "1f98bccba9af415d81c5ab387b83e94bf589174d2dd6e360b6a61cd34954e774",
+    "artifacts/anm-decision-audit-20261121/records.json": "6ca132d5eab99391e220b7972144bc75e86d65d5ee325ebb52050fc45ac9d8a7",
+    "artifacts/anm-decision-audit-20261121/completion.json": "0fe2745a2161af90134530e1a382788bbf4ff47e3b76c125c9e86c41e36cdfaa",
+    "data/causal-chambers-lt-v1/runtime/manifest.json": "22250dec1b96a24b5b8bb09859d76c196783aa90b6c4caeab5d35fb997b493b8",
+    "data/causal-chambers-lt-v1/evaluator/records.json": "df8bee93838377fd7fdcb72b304ec50b0dc6a775253811c24d1763ee67f5671e",
+    "docs/experiments/sachs-anm-reliability.md": "d255dc1e154106640784beffd6b5ed70e9f3eb4de33b9fc785937dbf9f82400b",
+    "src/causalbridge/evaluation/sachs_anm_reliability.py": "ac0d62ad5d97410c9bf33fdca99b5faea0e9cbbfa6a15f533365e36846e91dd9"
+  },
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "spread_config": {
+    "version": "anm-real-noise-v1",
+    "pilot_archive_sha256": "b73b24c45268ac1bc61ae250a2a81aa97ecb6190b923aeafd92d033c340b3f8a",
+    "primary_split": 261,
+    "validation_splits": [
+      261,
+      1261,
+      2261
+    ],
+    "training_quantiles": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "minimum_bin_count": 8,
+    "permutations": 1999,
+    "permutation_batch": 128,
+    "permutation_seed": 2026112301,
+    "tie_tolerance": 1e-12,
+    "alpha": 0.05,
+    "block_length": 8,
+    "detrending_folds": 5,
+    "detrending_degree": 2,
+    "detrending_seed": 2026112302,
+    "quadratic_control_amplitude": 0.5,
+    "multiplicity": "Holm across all planned directions separately within panel/split/mode/permutation scheme; unavailable p-values occupy their planned slot",
+    "scope": "Exploratory residual-spread diagnostics, not a proof of structural heteroscedasticity or causal root cause."
+  },
+  "case_count": 14
+}

@@ -1,0 +1,1832 @@
+{
+  "D3007": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3007",
+    "package": "E4",
+    "ab_mapping_id": "sha256:3f87c4f78e70763ab8eb6f0d4d1ba42583f1ef3fe9874ad7b98250c5724f9e8f",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "JNK phosphorylated at T183/Y185",
+      "PKA substrates phosphorylated at an R-x-x-S/T motif"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        20.4,
+        305.0
+      ],
+      [
+        77.0,
+        379.0
+      ],
+      [
+        14.2,
+        1018.0
+      ],
+      [
+        57.3,
+        610.0
+      ],
+      [
+        33.7,
+        1286.0
+      ],
+      [
+        14.1,
+        359.0
+      ],
+      [
+        9.22,
+        509.0
+      ],
+      [
+        19.6,
+        248.0
+      ],
+      [
+        9.65,
+        325.0
+      ],
+      [
+        20.4,
+        649.0
+      ],
+      [
+        4.83,
+        352.0
+      ],
+      [
+        34.3,
+        1155.0
+      ],
+      [
+        71.0,
+        292.0
+      ],
+      [
+        20.0,
+        1486.0
+      ],
+      [
+        57.8,
+        806.0
+      ],
+      [
+        62.6,
+        414.0
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        32.88125,
+        637.0625
+      ],
+      "std": [
+        23.378187182446375,
+        383.57047409015985
+      ],
+      "minimum": [
+        4.83,
+        248.0
+      ],
+      "maximum": [
+        77.0,
+        1486.0
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.002870536651381559,
+      "score_ba": 0.0028633283310344594,
+      "margin": -7.208320347099409e-06,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:2359ef4f33fe947b4af0ae0414b4c16a899a5604d3e883cd23cdba8237dd4ab7",
+        "ab_mapping_id": "sha256:3f87c4f78e70763ab8eb6f0d4d1ba42583f1ef3fe9874ad7b98250c5724f9e8f",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:2b01bf065a51f39e5eba50162ca30348850fc4aabc98ae67c9145c86edd4b259",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  },
+  "D3004": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3004",
+    "package": "E4",
+    "ab_mapping_id": "sha256:040b377b97c4f512e2d9fa2c37088b948a8a2dec41a819dc8013c8664168ab29",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "JNK phosphorylated at T183/Y185",
+      "PKC phosphorylated at the site homologous to S660 of PKC-betaII"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        7.91,
+        9.73
+      ],
+      [
+        40.0,
+        31.9
+      ],
+      [
+        57.3,
+        2.07
+      ],
+      [
+        23.1,
+        17.3
+      ],
+      [
+        9.65,
+        14.1
+      ],
+      [
+        10.7,
+        8.28
+      ],
+      [
+        12.5,
+        27.9
+      ],
+      [
+        165.0,
+        8.2
+      ],
+      [
+        71.7,
+        3.52
+      ],
+      [
+        23.5,
+        3.85
+      ],
+      [
+        31.6,
+        23.3
+      ],
+      [
+        14.2,
+        10.0
+      ],
+      [
+        34.6,
+        24.4
+      ],
+      [
+        25.3,
+        19.1
+      ],
+      [
+        89.0,
+        7.43
+      ],
+      [
+        16.8,
+        20.9
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        39.55375,
+        14.49875
+      ],
+      "std": [
+        39.50488448834523,
+        8.971287445929931
+      ],
+      "minimum": [
+        7.91,
+        2.07
+      ],
+      "maximum": [
+        165.0,
+        31.9
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.004571982829920917,
+      "score_ba": 0.015467896698250317,
+      "margin": 0.0108959138683294,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:efa53a3659d817e1bed2577998bab0742e9177d44783b757f30d268aa7126ea1",
+        "ab_mapping_id": "sha256:040b377b97c4f512e2d9fa2c37088b948a8a2dec41a819dc8013c8664168ab29",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:39043cbcccdbfde988b748fb5e08b2b0c6f2a49a41b049fbaeca1b7d4e0f6636",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  },
+  "D3013": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3013",
+    "package": "E4",
+    "ab_mapping_id": "sha256:4113bf083fd6a99d643b048a92b7a57e9c3b1a835c19df9868a40593a06d03f4",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "p38 MAPK phosphorylated at T180/Y182",
+      "PKA substrates phosphorylated at an R-x-x-S/T motif"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        27.1,
+        382.0
+      ],
+      [
+        24.4,
+        437.0
+      ],
+      [
+        28.6,
+        281.0
+      ],
+      [
+        32.8,
+        453.0
+      ],
+      [
+        31.9,
+        1018.0
+      ],
+      [
+        38.9,
+        337.0
+      ],
+      [
+        18.3,
+        514.0
+      ],
+      [
+        34.3,
+        557.0
+      ],
+      [
+        33.1,
+        414.0
+      ],
+      [
+        29.7,
+        359.0
+      ],
+      [
+        28.1,
+        1407.0
+      ],
+      [
+        47.0,
+        355.0
+      ],
+      [
+        27.4,
+        257.0
+      ],
+      [
+        23.3,
+        679.0
+      ],
+      [
+        34.6,
+        441.0
+      ],
+      [
+        10.6,
+        542.0
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        29.38125,
+        527.0625
+      ],
+      "std": [
+        8.03556304421165,
+        287.44227001912924
+      ],
+      "minimum": [
+        10.6,
+        257.0
+      ],
+      "maximum": [
+        47.0,
+        1407.0
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.003211704518714039,
+      "score_ba": 0.0011836981141936573,
+      "margin": -0.0020280064045203813,
+      "threshold": 0.001,
+      "decision": "B_to_A",
+      "predicted_direction": "B_to_A",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:50e11c5c7c518bbc55b91407a4e875ca1cd88f6fbf5c46582ec21d829a5a7f60",
+        "ab_mapping_id": "sha256:4113bf083fd6a99d643b048a92b7a57e9c3b1a835c19df9868a40593a06d03f4",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:a38f89014695ba79be0898821b690e6d0254d9d8bd60652dc88aee5bd2c3cac0",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  },
+  "D3012": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3012",
+    "package": "E3",
+    "ab_mapping_id": "sha256:809038db8948de271f2756dde6242766fffe6956799adef91000bbff4dd9dcbb",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "p38 MAPK phosphorylated at T180/Y182",
+      "PKC phosphorylated at the site homologous to S660 of PKC-betaII"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        27.4,
+        14.2
+      ],
+      [
+        68.5,
+        1.0
+      ],
+      [
+        25.0,
+        9.06
+      ],
+      [
+        25.3,
+        12.6
+      ],
+      [
+        43.7,
+        28.1
+      ],
+      [
+        21.1,
+        5.0
+      ],
+      [
+        10.4,
+        4.14
+      ],
+      [
+        50.0,
+        26.9
+      ],
+      [
+        22.1,
+        12.3
+      ],
+      [
+        23.1,
+        12.3
+      ],
+      [
+        38.5,
+        23.5
+      ],
+      [
+        57.3,
+        27.6
+      ],
+      [
+        29.4,
+        6.21
+      ],
+      [
+        19.3,
+        1.53
+      ],
+      [
+        15.3,
+        3.08
+      ],
+      [
+        89.0,
+        43.7
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        35.3375,
+        14.45125
+      ],
+      "std": [
+        20.722628784736745,
+        11.816557702541804
+      ],
+      "minimum": [
+        10.4,
+        1.0
+      ],
+      "maximum": [
+        89.0,
+        43.7
+      ],
+      "correlation": null
+    },
+    "method_result": null
+  },
+  "D3001": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3001",
+    "package": "E4",
+    "ab_mapping_id": "sha256:73422e6c0444a58efc8f6e989398510d16374de35d5177ff45faca7d96fe32aa",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "PKA substrates phosphorylated at an R-x-x-S/T motif",
+      "Akt phosphorylated at S473"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        898.0,
+        59.9
+      ],
+      [
+        505.0,
+        27.6
+      ],
+      [
+        906.0,
+        46.1
+      ],
+      [
+        346.0,
+        41.0
+      ],
+      [
+        302.0,
+        50.0
+      ],
+      [
+        239.0,
+        13.9
+      ],
+      [
+        457.0,
+        29.4
+      ],
+      [
+        352.0,
+        9.22
+      ],
+      [
+        737.0,
+        129.0
+      ],
+      [
+        257.0,
+        5.42
+      ],
+      [
+        316.0,
+        31.1
+      ],
+      [
+        426.0,
+        16.8
+      ],
+      [
+        851.0,
+        30.2
+      ],
+      [
+        1446.0,
+        15.5
+      ],
+      [
+        279.0,
+        25.3
+      ],
+      [
+        359.0,
+        75.0
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        542.25,
+        37.84
+      ],
+      "std": [
+        325.0852772735179,
+        29.818110268761163
+      ],
+      "minimum": [
+        239.0,
+        5.42
+      ],
+      "maximum": [
+        1446.0,
+        129.0
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.006612160063964817,
+      "score_ba": 0.0072207861578365935,
+      "margin": 0.0006086260938717768,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:43907748bde31d23d182ecaed49f702343bc4029115893a7b90bfd61e496a991",
+        "ab_mapping_id": "sha256:73422e6c0444a58efc8f6e989398510d16374de35d5177ff45faca7d96fe32aa",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:0485e368dbf6431f848281b7f7df7c320cd4b2c4e41914352ee5145ea296516a",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  },
+  "D3003": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3003",
+    "package": "E3",
+    "ab_mapping_id": "sha256:1272886c35007e667a0efb62c7f75c5ea9422dfa4b695f9ed172ad8aeffe3598",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "PKA substrates phosphorylated at an R-x-x-S/T motif",
+      "Erk1/2 (p44/42 MAPK) phosphorylated at T202/Y204"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        449.0,
+        21.9
+      ],
+      [
+        710.0,
+        31.1
+      ],
+      [
+        777.0,
+        38.5
+      ],
+      [
+        389.0,
+        17.2
+      ],
+      [
+        407.0,
+        19.5
+      ],
+      [
+        305.0,
+        21.1
+      ],
+      [
+        610.0,
+        20.0
+      ],
+      [
+        248.0,
+        1.0
+      ],
+      [
+        331.0,
+        29.2
+      ],
+      [
+        407.0,
+        27.6
+      ],
+      [
+        337.0,
+        9.73
+      ],
+      [
+        1446.0,
+        6.15
+      ],
+      [
+        491.0,
+        5.67
+      ],
+      [
+        414.0,
+        11.5
+      ],
+      [
+        1114.0,
+        42.9
+      ],
+      [
+        239.0,
+        5.28
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        542.125,
+        19.270625
+      ],
+      "std": [
+        320.2465602859772,
+        11.96150307692871
+      ],
+      "minimum": [
+        239.0,
+        1.0
+      ],
+      "maximum": [
+        1446.0,
+        42.9
+      ],
+      "correlation": null
+    },
+    "method_result": null
+  },
+  "D3010": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3010",
+    "package": "E4",
+    "ab_mapping_id": "sha256:e8ff33d38e4cb97f238121fb3e9c60cf3fc6c1a3cf996c9eb123352ece174e44",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "Erk1/2 (p44/42 MAPK) phosphorylated at T202/Y204",
+      "Mek1/2 phosphorylated at S217/S221"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        17.9,
+        29.2
+      ],
+      [
+        3.62,
+        25.3
+      ],
+      [
+        44.9,
+        12.4
+      ],
+      [
+        12.3,
+        40.0
+      ],
+      [
+        22.5,
+        50.9
+      ],
+      [
+        3.59,
+        22.9
+      ],
+      [
+        40.3,
+        86.6
+      ],
+      [
+        29.4,
+        7.3
+      ],
+      [
+        20.5,
+        21.7
+      ],
+      [
+        37.9,
+        35.9
+      ],
+      [
+        19.1,
+        37.2
+      ],
+      [
+        12.7,
+        12.7
+      ],
+      [
+        24.8,
+        23.1
+      ],
+      [
+        38.5,
+        53.3
+      ],
+      [
+        10.1,
+        15.1
+      ],
+      [
+        9.47,
+        25.9
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        21.72375,
+        31.21875
+      ],
+      "std": [
+        12.819424653138688,
+        19.201146409459515
+      ],
+      "minimum": [
+        3.59,
+        7.3
+      ],
+      "maximum": [
+        44.9,
+        86.6
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.0017218370376523666,
+      "score_ba": 0.025652314641591813,
+      "margin": 0.023930477603939446,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:a465aec0a7af2807664002512b91dfc04b825c4e2f5d0f2065c0f0b1dd85d1d5",
+        "ab_mapping_id": "sha256:e8ff33d38e4cb97f238121fb3e9c60cf3fc6c1a3cf996c9eb123352ece174e44",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:336c941975c7bae6ae32825aa0f4f99a398e368ef1e100461fc1e552a63fa843",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  },
+  "D3005": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3005",
+    "package": "E4",
+    "ab_mapping_id": "sha256:b4db9ce034e400cd3731235d20c10f63f885c79a216ce6cd20fbe2dd81e71e29",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "Mek1/2 phosphorylated at S217/S221",
+      "PKA substrates phosphorylated at an R-x-x-S/T motif"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        17.8,
+        562.0
+      ],
+      [
+        16.4,
+        239.0
+      ],
+      [
+        15.4,
+        457.0
+      ],
+      [
+        18.6,
+        449.0
+      ],
+      [
+        12.6,
+        835.0
+      ],
+      [
+        19.3,
+        294.0
+      ],
+      [
+        122.0,
+        407.0
+      ],
+      [
+        22.5,
+        655.0
+      ],
+      [
+        8.98,
+        368.0
+      ],
+      [
+        44.5,
+        445.0
+      ],
+      [
+        23.3,
+        63.8
+      ],
+      [
+        33.4,
+        679.0
+      ],
+      [
+        41.0,
+        331.0
+      ],
+      [
+        26.9,
+        316.0
+      ],
+      [
+        33.4,
+        294.0
+      ],
+      [
+        23.7,
+        289.0
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        29.98625,
+        417.7375
+      ],
+      "std": [
+        25.62325283677894,
+        185.00177997454512
+      ],
+      "minimum": [
+        8.98,
+        63.8
+      ],
+      "maximum": [
+        122.0,
+        835.0
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.0016593954917603938,
+      "score_ba": 0.0028143556683265162,
+      "margin": 0.0011549601765661224,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:e88e9485b84aa0733a1afd2849a3709016f95f8cf9328df2708cff6931a2de22",
+        "ab_mapping_id": "sha256:b4db9ce034e400cd3731235d20c10f63f885c79a216ce6cd20fbe2dd81e71e29",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:4353eb26567e95932fc7a4c9cd5e4c81b1d5ead68c8e79d18888a1752f380499",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  },
+  "D3008": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3008",
+    "package": "E4",
+    "ab_mapping_id": "sha256:0f3558c6a8256e51fcbf3ba44fd197c4d7206e91d25357fb5d7a6a01ee9aaa8e",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+      "Mek1/2 phosphorylated at S217/S221"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        17.0,
+        13.2
+      ],
+      [
+        31.9,
+        22.9
+      ],
+      [
+        14.2,
+        16.5
+      ],
+      [
+        19.6,
+        47.0
+      ],
+      [
+        6.55,
+        34.9
+      ],
+      [
+        19.6,
+        155.0
+      ],
+      [
+        12.1,
+        9.47
+      ],
+      [
+        9.91,
+        24.8
+      ],
+      [
+        12.7,
+        85.8
+      ],
+      [
+        9.47,
+        18.9
+      ],
+      [
+        11.2,
+        61.5
+      ],
+      [
+        15.5,
+        18.4
+      ],
+      [
+        11.2,
+        27.9
+      ],
+      [
+        26.7,
+        28.4
+      ],
+      [
+        17.9,
+        44.5
+      ],
+      [
+        24.8,
+        38.2
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        16.270625,
+        40.460625
+      ],
+      "std": [
+        6.702610003526611,
+        35.17701317422181
+      ],
+      "minimum": [
+        6.55,
+        9.47
+      ],
+      "maximum": [
+        31.9,
+        155.0
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.0012951094842441507,
+      "score_ba": 0.0005652003055664396,
+      "margin": -0.000729909178677711,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:ff1feb7cc8ebc287a45766cf7316cd6af7a4f58f06cd11f7e06f463970a9da0a",
+        "ab_mapping_id": "sha256:0f3558c6a8256e51fcbf3ba44fd197c4d7206e91d25357fb5d7a6a01ee9aaa8e",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:98cdb504380f1e63e67db1bfd22e748714fd48f48e3e4efa9bb1648a9de0663c",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  },
+  "D3006": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3006",
+    "package": "E3",
+    "ab_mapping_id": "sha256:2f13fce6c5b7a3e86e4c48768b3b0bc8d5261faa764b54108cf4273db2c3aa47",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "Mek1/2 phosphorylated at S217/S221",
+      "Raf phosphorylated at S259"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        16.4,
+        16.4
+      ],
+      [
+        17.8,
+        69.2
+      ],
+      [
+        25.3,
+        59.4
+      ],
+      [
+        23.9,
+        39.6
+      ],
+      [
+        17.0,
+        63.8
+      ],
+      [
+        15.8,
+        39.2
+      ],
+      [
+        14.5,
+        37.2
+      ],
+      [
+        35.9,
+        56.7
+      ],
+      [
+        28.9,
+        65.5
+      ],
+      [
+        18.9,
+        29.7
+      ],
+      [
+        34.9,
+        52.3
+      ],
+      [
+        33.7,
+        48.3
+      ],
+      [
+        50.0,
+        102.0
+      ],
+      [
+        110.0,
+        139.0
+      ],
+      [
+        18.8,
+        45.3
+      ],
+      [
+        15.7,
+        50.0
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        29.84375,
+        57.1
+      ],
+      "std": [
+        22.817837560502966,
+        28.185745510807408
+      ],
+      "minimum": [
+        14.5,
+        16.4
+      ],
+      "maximum": [
+        110.0,
+        139.0
+      ],
+      "correlation": null
+    },
+    "method_result": null
+  },
+  "D3011": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3011",
+    "package": "E4",
+    "ab_mapping_id": "sha256:fcdaf7e25ef0a352fbe3f7651a465d400d098f091d3660e08b24914e18659bb7",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "Raf phosphorylated at S259",
+      "PKA substrates phosphorylated at an R-x-x-S/T motif"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        153.0,
+        470.0
+      ],
+      [
+        112.0,
+        552.0
+      ],
+      [
+        47.4,
+        737.0
+      ],
+      [
+        65.5,
+        491.0
+      ],
+      [
+        63.2,
+        1046.0
+      ],
+      [
+        58.8,
+        1946.0
+      ],
+      [
+        53.3,
+        334.0
+      ],
+      [
+        97.3,
+        505.0
+      ],
+      [
+        40.3,
+        382.0
+      ],
+      [
+        25.9,
+        483.0
+      ],
+      [
+        32.2,
+        372.0
+      ],
+      [
+        63.2,
+        1472.0
+      ],
+      [
+        6.26,
+        1446.0
+      ],
+      [
+        76.4,
+        478.0
+      ],
+      [
+        104.0,
+        474.0
+      ],
+      [
+        54.2,
+        319.0
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        65.81,
+        719.1875
+      ],
+      "std": [
+        35.27600104887174,
+        475.13119487542593
+      ],
+      "minimum": [
+        6.26,
+        319.0
+      ],
+      "maximum": [
+        153.0,
+        1946.0
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.001269995277629991,
+      "score_ba": 0.0018491257048676248,
+      "margin": 0.0005791304272376339,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:4cdaac0af23dd48c72707066af744d0ed507c7eb13669e9f0b1bf4044d2034d9",
+        "ab_mapping_id": "sha256:fcdaf7e25ef0a352fbe3f7651a465d400d098f091d3660e08b24914e18659bb7",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:dd76ffef6f4ea07098baef3a8f39f92a1486e719a51d06eda8f35c3758daefa9",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  },
+  "D3002": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3002",
+    "package": "E4",
+    "ab_mapping_id": "sha256:6ebc7a6ad65bb3b32687ec2cfa02b2617576c9955be5e5e16949ae1110d969be",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "PKC phosphorylated at the site homologous to S660 of PKC-betaII",
+      "Raf phosphorylated at S259"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        15.0,
+        44.9
+      ],
+      [
+        31.9,
+        74.3
+      ],
+      [
+        13.6,
+        21.5
+      ],
+      [
+        22.7,
+        69.8
+      ],
+      [
+        4.74,
+        85.1
+      ],
+      [
+        10.8,
+        87.4
+      ],
+      [
+        9.91,
+        25.9
+      ],
+      [
+        5.57,
+        55.2
+      ],
+      [
+        10.6,
+        31.9
+      ],
+      [
+        2.48,
+        99.1
+      ],
+      [
+        106.0,
+        58.3
+      ],
+      [
+        21.9,
+        84.3
+      ],
+      [
+        11.5,
+        61.5
+      ],
+      [
+        27.4,
+        37.5
+      ],
+      [
+        10.7,
+        53.3
+      ],
+      [
+        11.0,
+        4.87
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        19.7375,
+        55.929375
+      ],
+      "std": [
+        23.62561970086711,
+        26.000958027722266
+      ],
+      "minimum": [
+        2.48,
+        4.87
+      ],
+      "maximum": [
+        106.0,
+        99.1
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.002142788841872033,
+      "score_ba": 0.002440767587179073,
+      "margin": 0.00029797874530704,
+      "threshold": 0.001,
+      "decision": "abstain",
+      "predicted_direction": null,
+      "reason_code": "ambiguous_margin",
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:cf80718b7d64e6fb67fbc953f652002f1c66aa25c46789716843570851191ba6",
+        "ab_mapping_id": "sha256:6ebc7a6ad65bb3b32687ec2cfa02b2617576c9955be5e5e16949ae1110d969be",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:bb87f654fd2fbedb0eeebe5a9cce4465bafeeff30e5828b768032b28839b043b",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  },
+  "D3000": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3000",
+    "package": "E3",
+    "ab_mapping_id": "sha256:63e91a9177eb21c2564a4d85d09536d3b77cc66eb15779a077d3d46d73c7914d",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "PLC-gamma phosphorylated at Y783",
+      "PIP2 (phosphatidylinositol 4,5-bisphosphate)"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        14.5,
+        17.6
+      ],
+      [
+        8.35,
+        9.39
+      ],
+      [
+        15.3,
+        12.6
+      ],
+      [
+        16.3,
+        47.8
+      ],
+      [
+        13.5,
+        178.0
+      ],
+      [
+        30.5,
+        17.3
+      ],
+      [
+        24.1,
+        82.8
+      ],
+      [
+        23.7,
+        32.2
+      ],
+      [
+        15.7,
+        32.5
+      ],
+      [
+        19.6,
+        153.0
+      ],
+      [
+        8.9,
+        85.8
+      ],
+      [
+        11.0,
+        141.0
+      ],
+      [
+        3.75,
+        113.0
+      ],
+      [
+        24.8,
+        35.5
+      ],
+      [
+        15.0,
+        441.0
+      ],
+      [
+        30.8,
+        198.0
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        17.2375,
+        99.843125
+      ],
+      "std": [
+        7.559152151531282,
+        106.84136849312804
+      ],
+      "minimum": [
+        3.75,
+        9.39
+      ],
+      "maximum": [
+        30.8,
+        441.0
+      ],
+      "correlation": null
+    },
+    "method_result": null
+  },
+  "D3009": {
+    "schema_version": "0.1",
+    "task": "causal_direction",
+    "case_id": "D3009",
+    "package": "E4",
+    "ab_mapping_id": "sha256:3ab870515883b2690350d8c22b522bdbc3bfe7e04a02f2abaffea4b65c2d5517",
+    "mapping_seed": 261,
+    "variable_labels": [
+      "PIP2 (phosphatidylinositol 4,5-bisphosphate)",
+      "PIP3 (phosphatidylinositol 3,4,5-trisphosphate)"
+    ],
+    "units": [
+      "single-cell flow cytometry intensity (arbitrary units)",
+      "single-cell flow cytometry intensity (arbitrary units)"
+    ],
+    "display_rows": [
+      [
+        10.6,
+        13.9
+      ],
+      [
+        11.4,
+        23.1
+      ],
+      [
+        15.5,
+        31.6
+      ],
+      [
+        20.7,
+        15.5
+      ],
+      [
+        73.7,
+        36.2
+      ],
+      [
+        17.0,
+        17.5
+      ],
+      [
+        145.0,
+        16.5
+      ],
+      [
+        379.0,
+        75.0
+      ],
+      [
+        163.0,
+        8.74
+      ],
+      [
+        77.0,
+        55.7
+      ],
+      [
+        48.3,
+        42.6
+      ],
+      [
+        93.9,
+        26.4
+      ],
+      [
+        37.9,
+        16.3
+      ],
+      [
+        79.9,
+        33.4
+      ],
+      [
+        14.2,
+        25.9
+      ],
+      [
+        106.0,
+        30.5
+      ]
+    ],
+    "display_sampling_seed": 263,
+    "summary": {
+      "source": "display_rows",
+      "n_display": 16,
+      "mean": [
+        80.81875,
+        29.302500000000002
+      ],
+      "std": [
+        90.03373825093291,
+        16.61003743975311
+      ],
+      "minimum": [
+        10.6,
+        8.74
+      ],
+      "maximum": [
+        379.0,
+        75.0
+      ],
+      "correlation": null
+    },
+    "method_result": {
+      "status": "ok",
+      "score_ab": 0.0016624007954454333,
+      "score_ba": 0.01246984814225743,
+      "margin": 0.010807447346811997,
+      "threshold": 0.001,
+      "decision": "A_to_B",
+      "predicted_direction": "A_to_B",
+      "reason_code": null,
+      "error_category": null,
+      "provenance": {
+        "sample_digest": "sha256:e4edd11ed6cb9f03fb8cd8993ba5e8932c626ee29b8a0ae0364d0e8088db7a48",
+        "ab_mapping_id": "sha256:3ab870515883b2690350d8c22b522bdbc3bfe7e04a02f2abaffea4b65c2d5517",
+        "selected_row_count": 512,
+        "training_row_count": 256,
+        "evaluation_row_count": 256,
+        "sampling_seed": 262,
+        "split_seed": 261,
+        "config_digest": "sha256:8d5703d693ed4bacdc3e31b9150ad9540ab8c132ece88a77021ca2a0f8fc5716",
+        "method_version": "anm-krr-hsic-1.0",
+        "configuration_version": "anm-study-v1-sample_512",
+        "reproducibility_ref": "sha256:d44ecd0a609433ed2378c9b36a1165174253d10d0f0cd2014614fc9d0850049d",
+        "validation_findings": [
+          "finite_numeric_pairs_validated",
+          "original_request_saved_before_method"
+        ],
+        "input_quality_warnings": [
+          "caller_sampling_not_independently_verified"
+        ]
+      },
+      "limitations": [
+        "Directional preference under additive-noise assumptions; not causal proof or probability.",
+        "Hidden confounding, feedback and independent sampling are not verified.",
+        "Fixed holdout and pilot settings; select/freeze threshold on development data only.",
+        "Caller supplies selected rows and sampling_seed; original selection is not certified."
+      ]
+    }
+  }
+}

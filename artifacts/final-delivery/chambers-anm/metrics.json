@@ -1,0 +1,1147 @@
+{
+  "suite": "causal-chambers-lt-v1",
+  "reference_outcomes": {
+    "abstain": 8,
+    "correct": 3
+  },
+  "no_reference_outcomes": {
+    "abstain": 3
+  },
+  "baseline_direction_disagreements": [],
+  "spread_flags": {
+    "primary": {
+      "abstain": {
+        "flagged": 1,
+        "testable": 8,
+        "unavailable": 0
+      },
+      "correct": {
+        "flagged": 0,
+        "testable": 3,
+        "unavailable": 0
+      }
+    },
+    "raw_iid": {
+      "abstain": {
+        "flagged": 1,
+        "testable": 8,
+        "unavailable": 0
+      },
+      "correct": {
+        "flagged": 0,
+        "testable": 3,
+        "unavailable": 0
+      }
+    },
+    "detrended_blocks": {
+      "abstain": {
+        "flagged": 1,
+        "testable": 8,
+        "unavailable": 0
+      },
+      "correct": {
+        "flagged": 0,
+        "testable": 3,
+        "unavailable": 0
+      }
+    }
+  },
+  "historical_curves": {
+    "pilot17": [
+      {
+        "minimum_absolute_gap": null,
+        "retained": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": {
+          "numerator": 0,
+          "denominator": 17,
+          "rate": 0.0
+        },
+        "risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "correct_yield": {
+          "numerator": 0,
+          "denominator": 17,
+          "rate": 0.0
+        },
+        "wrong_yield": {
+          "numerator": 0,
+          "denominator": 17,
+          "rate": 0.0
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.012951477125207281,
+        "retained": 1,
+        "correct": 0,
+        "wrong": 1,
+        "coverage": {
+          "numerator": 1,
+          "denominator": 17,
+          "rate": 0.058823529411764705
+        },
+        "risk": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "correct_yield": {
+          "numerator": 0,
+          "denominator": 17,
+          "rate": 0.0
+        },
+        "wrong_yield": {
+          "numerator": 1,
+          "denominator": 17,
+          "rate": 0.058823529411764705
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.007018423108782539,
+        "retained": 2,
+        "correct": 0,
+        "wrong": 2,
+        "coverage": {
+          "numerator": 2,
+          "denominator": 17,
+          "rate": 0.11764705882352941
+        },
+        "risk": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "correct_yield": {
+          "numerator": 0,
+          "denominator": 17,
+          "rate": 0.0
+        },
+        "wrong_yield": {
+          "numerator": 2,
+          "denominator": 17,
+          "rate": 0.11764705882352941
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.006590169566899689,
+        "retained": 3,
+        "correct": 0,
+        "wrong": 3,
+        "coverage": {
+          "numerator": 3,
+          "denominator": 17,
+          "rate": 0.17647058823529413
+        },
+        "risk": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "correct_yield": {
+          "numerator": 0,
+          "denominator": 17,
+          "rate": 0.0
+        },
+        "wrong_yield": {
+          "numerator": 3,
+          "denominator": 17,
+          "rate": 0.17647058823529413
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.00570896609266224,
+        "retained": 4,
+        "correct": 1,
+        "wrong": 3,
+        "coverage": {
+          "numerator": 4,
+          "denominator": 17,
+          "rate": 0.23529411764705882
+        },
+        "risk": {
+          "numerator": 3,
+          "denominator": 4,
+          "rate": 0.75
+        },
+        "correct_yield": {
+          "numerator": 1,
+          "denominator": 17,
+          "rate": 0.058823529411764705
+        },
+        "wrong_yield": {
+          "numerator": 3,
+          "denominator": 17,
+          "rate": 0.17647058823529413
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.005573980233603353,
+        "retained": 5,
+        "correct": 1,
+        "wrong": 4,
+        "coverage": {
+          "numerator": 5,
+          "denominator": 17,
+          "rate": 0.29411764705882354
+        },
+        "risk": {
+          "numerator": 4,
+          "denominator": 5,
+          "rate": 0.8
+        },
+        "correct_yield": {
+          "numerator": 1,
+          "denominator": 17,
+          "rate": 0.058823529411764705
+        },
+        "wrong_yield": {
+          "numerator": 4,
+          "denominator": 17,
+          "rate": 0.23529411764705882
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0041832593690233726,
+        "retained": 6,
+        "correct": 1,
+        "wrong": 5,
+        "coverage": {
+          "numerator": 6,
+          "denominator": 17,
+          "rate": 0.35294117647058826
+        },
+        "risk": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.8333333333333334
+        },
+        "correct_yield": {
+          "numerator": 1,
+          "denominator": 17,
+          "rate": 0.058823529411764705
+        },
+        "wrong_yield": {
+          "numerator": 5,
+          "denominator": 17,
+          "rate": 0.29411764705882354
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0036642117527435295,
+        "retained": 7,
+        "correct": 2,
+        "wrong": 5,
+        "coverage": {
+          "numerator": 7,
+          "denominator": 17,
+          "rate": 0.4117647058823529
+        },
+        "risk": {
+          "numerator": 5,
+          "denominator": 7,
+          "rate": 0.7142857142857143
+        },
+        "correct_yield": {
+          "numerator": 2,
+          "denominator": 17,
+          "rate": 0.11764705882352941
+        },
+        "wrong_yield": {
+          "numerator": 5,
+          "denominator": 17,
+          "rate": 0.29411764705882354
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0036420897403734625,
+        "retained": 8,
+        "correct": 3,
+        "wrong": 5,
+        "coverage": {
+          "numerator": 8,
+          "denominator": 17,
+          "rate": 0.47058823529411764
+        },
+        "risk": {
+          "numerator": 5,
+          "denominator": 8,
+          "rate": 0.625
+        },
+        "correct_yield": {
+          "numerator": 3,
+          "denominator": 17,
+          "rate": 0.17647058823529413
+        },
+        "wrong_yield": {
+          "numerator": 5,
+          "denominator": 17,
+          "rate": 0.29411764705882354
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0031805352044498186,
+        "retained": 9,
+        "correct": 3,
+        "wrong": 6,
+        "coverage": {
+          "numerator": 9,
+          "denominator": 17,
+          "rate": 0.5294117647058824
+        },
+        "risk": {
+          "numerator": 6,
+          "denominator": 9,
+          "rate": 0.6666666666666666
+        },
+        "correct_yield": {
+          "numerator": 3,
+          "denominator": 17,
+          "rate": 0.17647058823529413
+        },
+        "wrong_yield": {
+          "numerator": 6,
+          "denominator": 17,
+          "rate": 0.35294117647058826
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0025965250110157974,
+        "retained": 10,
+        "correct": 4,
+        "wrong": 6,
+        "coverage": {
+          "numerator": 10,
+          "denominator": 17,
+          "rate": 0.5882352941176471
+        },
+        "risk": {
+          "numerator": 6,
+          "denominator": 10,
+          "rate": 0.6
+        },
+        "correct_yield": {
+          "numerator": 4,
+          "denominator": 17,
+          "rate": 0.23529411764705882
+        },
+        "wrong_yield": {
+          "numerator": 6,
+          "denominator": 17,
+          "rate": 0.35294117647058826
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0023859606638336915,
+        "retained": 11,
+        "correct": 4,
+        "wrong": 7,
+        "coverage": {
+          "numerator": 11,
+          "denominator": 17,
+          "rate": 0.6470588235294118
+        },
+        "risk": {
+          "numerator": 7,
+          "denominator": 11,
+          "rate": 0.6363636363636364
+        },
+        "correct_yield": {
+          "numerator": 4,
+          "denominator": 17,
+          "rate": 0.23529411764705882
+        },
+        "wrong_yield": {
+          "numerator": 7,
+          "denominator": 17,
+          "rate": 0.4117647058823529
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.002347571542909083,
+        "retained": 12,
+        "correct": 5,
+        "wrong": 7,
+        "coverage": {
+          "numerator": 12,
+          "denominator": 17,
+          "rate": 0.7058823529411765
+        },
+        "risk": {
+          "numerator": 7,
+          "denominator": 12,
+          "rate": 0.5833333333333334
+        },
+        "correct_yield": {
+          "numerator": 5,
+          "denominator": 17,
+          "rate": 0.29411764705882354
+        },
+        "wrong_yield": {
+          "numerator": 7,
+          "denominator": 17,
+          "rate": 0.4117647058823529
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0018092512942903729,
+        "retained": 13,
+        "correct": 5,
+        "wrong": 8,
+        "coverage": {
+          "numerator": 13,
+          "denominator": 17,
+          "rate": 0.7647058823529411
+        },
+        "risk": {
+          "numerator": 8,
+          "denominator": 13,
+          "rate": 0.6153846153846154
+        },
+        "correct_yield": {
+          "numerator": 5,
+          "denominator": 17,
+          "rate": 0.29411764705882354
+        },
+        "wrong_yield": {
+          "numerator": 8,
+          "denominator": 17,
+          "rate": 0.47058823529411764
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0014022264938224915,
+        "retained": 14,
+        "correct": 6,
+        "wrong": 8,
+        "coverage": {
+          "numerator": 14,
+          "denominator": 17,
+          "rate": 0.8235294117647058
+        },
+        "risk": {
+          "numerator": 8,
+          "denominator": 14,
+          "rate": 0.5714285714285714
+        },
+        "correct_yield": {
+          "numerator": 6,
+          "denominator": 17,
+          "rate": 0.35294117647058826
+        },
+        "wrong_yield": {
+          "numerator": 8,
+          "denominator": 17,
+          "rate": 0.47058823529411764
+        }
+      }
+    ],
+    "validation38": [
+      {
+        "minimum_absolute_gap": null,
+        "retained": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": {
+          "numerator": 0,
+          "denominator": 38,
+          "rate": 0.0
+        },
+        "risk": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "correct_yield": {
+          "numerator": 0,
+          "denominator": 38,
+          "rate": 0.0
+        },
+        "wrong_yield": {
+          "numerator": 0,
+          "denominator": 38,
+          "rate": 0.0
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.029257558848392234,
+        "retained": 1,
+        "correct": 1,
+        "wrong": 0,
+        "coverage": {
+          "numerator": 1,
+          "denominator": 38,
+          "rate": 0.02631578947368421
+        },
+        "risk": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "correct_yield": {
+          "numerator": 1,
+          "denominator": 38,
+          "rate": 0.02631578947368421
+        },
+        "wrong_yield": {
+          "numerator": 0,
+          "denominator": 38,
+          "rate": 0.0
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.019130238555596094,
+        "retained": 2,
+        "correct": 1,
+        "wrong": 1,
+        "coverage": {
+          "numerator": 2,
+          "denominator": 38,
+          "rate": 0.05263157894736842
+        },
+        "risk": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "correct_yield": {
+          "numerator": 1,
+          "denominator": 38,
+          "rate": 0.02631578947368421
+        },
+        "wrong_yield": {
+          "numerator": 1,
+          "denominator": 38,
+          "rate": 0.02631578947368421
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.015958153558229906,
+        "retained": 3,
+        "correct": 2,
+        "wrong": 1,
+        "coverage": {
+          "numerator": 3,
+          "denominator": 38,
+          "rate": 0.07894736842105263
+        },
+        "risk": {
+          "numerator": 1,
+          "denominator": 3,
+          "rate": 0.3333333333333333
+        },
+        "correct_yield": {
+          "numerator": 2,
+          "denominator": 38,
+          "rate": 0.05263157894736842
+        },
+        "wrong_yield": {
+          "numerator": 1,
+          "denominator": 38,
+          "rate": 0.02631578947368421
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.015887587537728936,
+        "retained": 4,
+        "correct": 3,
+        "wrong": 1,
+        "coverage": {
+          "numerator": 4,
+          "denominator": 38,
+          "rate": 0.10526315789473684
+        },
+        "risk": {
+          "numerator": 1,
+          "denominator": 4,
+          "rate": 0.25
+        },
+        "correct_yield": {
+          "numerator": 3,
+          "denominator": 38,
+          "rate": 0.07894736842105263
+        },
+        "wrong_yield": {
+          "numerator": 1,
+          "denominator": 38,
+          "rate": 0.02631578947368421
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.010793674701011561,
+        "retained": 5,
+        "correct": 4,
+        "wrong": 1,
+        "coverage": {
+          "numerator": 5,
+          "denominator": 38,
+          "rate": 0.13157894736842105
+        },
+        "risk": {
+          "numerator": 1,
+          "denominator": 5,
+          "rate": 0.2
+        },
+        "correct_yield": {
+          "numerator": 4,
+          "denominator": 38,
+          "rate": 0.10526315789473684
+        },
+        "wrong_yield": {
+          "numerator": 1,
+          "denominator": 38,
+          "rate": 0.02631578947368421
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.01015888091325282,
+        "retained": 6,
+        "correct": 5,
+        "wrong": 1,
+        "coverage": {
+          "numerator": 6,
+          "denominator": 38,
+          "rate": 0.15789473684210525
+        },
+        "risk": {
+          "numerator": 1,
+          "denominator": 6,
+          "rate": 0.16666666666666666
+        },
+        "correct_yield": {
+          "numerator": 5,
+          "denominator": 38,
+          "rate": 0.13157894736842105
+        },
+        "wrong_yield": {
+          "numerator": 1,
+          "denominator": 38,
+          "rate": 0.02631578947368421
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.00870933595902041,
+        "retained": 7,
+        "correct": 5,
+        "wrong": 2,
+        "coverage": {
+          "numerator": 7,
+          "denominator": 38,
+          "rate": 0.18421052631578946
+        },
+        "risk": {
+          "numerator": 2,
+          "denominator": 7,
+          "rate": 0.2857142857142857
+        },
+        "correct_yield": {
+          "numerator": 5,
+          "denominator": 38,
+          "rate": 0.13157894736842105
+        },
+        "wrong_yield": {
+          "numerator": 2,
+          "denominator": 38,
+          "rate": 0.05263157894736842
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.00719390569839813,
+        "retained": 8,
+        "correct": 6,
+        "wrong": 2,
+        "coverage": {
+          "numerator": 8,
+          "denominator": 38,
+          "rate": 0.21052631578947367
+        },
+        "risk": {
+          "numerator": 2,
+          "denominator": 8,
+          "rate": 0.25
+        },
+        "correct_yield": {
+          "numerator": 6,
+          "denominator": 38,
+          "rate": 0.15789473684210525
+        },
+        "wrong_yield": {
+          "numerator": 2,
+          "denominator": 38,
+          "rate": 0.05263157894736842
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.005581557639660246,
+        "retained": 9,
+        "correct": 6,
+        "wrong": 3,
+        "coverage": {
+          "numerator": 9,
+          "denominator": 38,
+          "rate": 0.23684210526315788
+        },
+        "risk": {
+          "numerator": 3,
+          "denominator": 9,
+          "rate": 0.3333333333333333
+        },
+        "correct_yield": {
+          "numerator": 6,
+          "denominator": 38,
+          "rate": 0.15789473684210525
+        },
+        "wrong_yield": {
+          "numerator": 3,
+          "denominator": 38,
+          "rate": 0.07894736842105263
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.004398480152314295,
+        "retained": 10,
+        "correct": 7,
+        "wrong": 3,
+        "coverage": {
+          "numerator": 10,
+          "denominator": 38,
+          "rate": 0.2631578947368421
+        },
+        "risk": {
+          "numerator": 3,
+          "denominator": 10,
+          "rate": 0.3
+        },
+        "correct_yield": {
+          "numerator": 7,
+          "denominator": 38,
+          "rate": 0.18421052631578946
+        },
+        "wrong_yield": {
+          "numerator": 3,
+          "denominator": 38,
+          "rate": 0.07894736842105263
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.003966355977091232,
+        "retained": 11,
+        "correct": 7,
+        "wrong": 4,
+        "coverage": {
+          "numerator": 11,
+          "denominator": 38,
+          "rate": 0.2894736842105263
+        },
+        "risk": {
+          "numerator": 4,
+          "denominator": 11,
+          "rate": 0.36363636363636365
+        },
+        "correct_yield": {
+          "numerator": 7,
+          "denominator": 38,
+          "rate": 0.18421052631578946
+        },
+        "wrong_yield": {
+          "numerator": 4,
+          "denominator": 38,
+          "rate": 0.10526315789473684
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.003902817916070977,
+        "retained": 12,
+        "correct": 8,
+        "wrong": 4,
+        "coverage": {
+          "numerator": 12,
+          "denominator": 38,
+          "rate": 0.3157894736842105
+        },
+        "risk": {
+          "numerator": 4,
+          "denominator": 12,
+          "rate": 0.3333333333333333
+        },
+        "correct_yield": {
+          "numerator": 8,
+          "denominator": 38,
+          "rate": 0.21052631578947367
+        },
+        "wrong_yield": {
+          "numerator": 4,
+          "denominator": 38,
+          "rate": 0.10526315789473684
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.003659766354300581,
+        "retained": 13,
+        "correct": 8,
+        "wrong": 5,
+        "coverage": {
+          "numerator": 13,
+          "denominator": 38,
+          "rate": 0.34210526315789475
+        },
+        "risk": {
+          "numerator": 5,
+          "denominator": 13,
+          "rate": 0.38461538461538464
+        },
+        "correct_yield": {
+          "numerator": 8,
+          "denominator": 38,
+          "rate": 0.21052631578947367
+        },
+        "wrong_yield": {
+          "numerator": 5,
+          "denominator": 38,
+          "rate": 0.13157894736842105
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0035987392883545756,
+        "retained": 14,
+        "correct": 9,
+        "wrong": 5,
+        "coverage": {
+          "numerator": 14,
+          "denominator": 38,
+          "rate": 0.3684210526315789
+        },
+        "risk": {
+          "numerator": 5,
+          "denominator": 14,
+          "rate": 0.35714285714285715
+        },
+        "correct_yield": {
+          "numerator": 9,
+          "denominator": 38,
+          "rate": 0.23684210526315788
+        },
+        "wrong_yield": {
+          "numerator": 5,
+          "denominator": 38,
+          "rate": 0.13157894736842105
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0027922096542259216,
+        "retained": 15,
+        "correct": 10,
+        "wrong": 5,
+        "coverage": {
+          "numerator": 15,
+          "denominator": 38,
+          "rate": 0.39473684210526316
+        },
+        "risk": {
+          "numerator": 5,
+          "denominator": 15,
+          "rate": 0.3333333333333333
+        },
+        "correct_yield": {
+          "numerator": 10,
+          "denominator": 38,
+          "rate": 0.2631578947368421
+        },
+        "wrong_yield": {
+          "numerator": 5,
+          "denominator": 38,
+          "rate": 0.13157894736842105
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.002600578323140531,
+        "retained": 16,
+        "correct": 10,
+        "wrong": 6,
+        "coverage": {
+          "numerator": 16,
+          "denominator": 38,
+          "rate": 0.42105263157894735
+        },
+        "risk": {
+          "numerator": 6,
+          "denominator": 16,
+          "rate": 0.375
+        },
+        "correct_yield": {
+          "numerator": 10,
+          "denominator": 38,
+          "rate": 0.2631578947368421
+        },
+        "wrong_yield": {
+          "numerator": 6,
+          "denominator": 38,
+          "rate": 0.15789473684210525
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0025935553207039118,
+        "retained": 17,
+        "correct": 10,
+        "wrong": 7,
+        "coverage": {
+          "numerator": 17,
+          "denominator": 38,
+          "rate": 0.4473684210526316
+        },
+        "risk": {
+          "numerator": 7,
+          "denominator": 17,
+          "rate": 0.4117647058823529
+        },
+        "correct_yield": {
+          "numerator": 10,
+          "denominator": 38,
+          "rate": 0.2631578947368421
+        },
+        "wrong_yield": {
+          "numerator": 7,
+          "denominator": 38,
+          "rate": 0.18421052631578946
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0025447736469402125,
+        "retained": 18,
+        "correct": 10,
+        "wrong": 8,
+        "coverage": {
+          "numerator": 18,
+          "denominator": 38,
+          "rate": 0.47368421052631576
+        },
+        "risk": {
+          "numerator": 8,
+          "denominator": 18,
+          "rate": 0.4444444444444444
+        },
+        "correct_yield": {
+          "numerator": 10,
+          "denominator": 38,
+          "rate": 0.2631578947368421
+        },
+        "wrong_yield": {
+          "numerator": 8,
+          "denominator": 38,
+          "rate": 0.21052631578947367
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.002484633133079327,
+        "retained": 19,
+        "correct": 11,
+        "wrong": 8,
+        "coverage": {
+          "numerator": 19,
+          "denominator": 38,
+          "rate": 0.5
+        },
+        "risk": {
+          "numerator": 8,
+          "denominator": 19,
+          "rate": 0.42105263157894735
+        },
+        "correct_yield": {
+          "numerator": 11,
+          "denominator": 38,
+          "rate": 0.2894736842105263
+        },
+        "wrong_yield": {
+          "numerator": 8,
+          "denominator": 38,
+          "rate": 0.21052631578947367
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0021441716046303027,
+        "retained": 20,
+        "correct": 11,
+        "wrong": 9,
+        "coverage": {
+          "numerator": 20,
+          "denominator": 38,
+          "rate": 0.5263157894736842
+        },
+        "risk": {
+          "numerator": 9,
+          "denominator": 20,
+          "rate": 0.45
+        },
+        "correct_yield": {
+          "numerator": 11,
+          "denominator": 38,
+          "rate": 0.2894736842105263
+        },
+        "wrong_yield": {
+          "numerator": 9,
+          "denominator": 38,
+          "rate": 0.23684210526315788
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0018033401792178095,
+        "retained": 21,
+        "correct": 11,
+        "wrong": 10,
+        "coverage": {
+          "numerator": 21,
+          "denominator": 38,
+          "rate": 0.5526315789473685
+        },
+        "risk": {
+          "numerator": 10,
+          "denominator": 21,
+          "rate": 0.47619047619047616
+        },
+        "correct_yield": {
+          "numerator": 11,
+          "denominator": 38,
+          "rate": 0.2894736842105263
+        },
+        "wrong_yield": {
+          "numerator": 10,
+          "denominator": 38,
+          "rate": 0.2631578947368421
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.001779333823324626,
+        "retained": 22,
+        "correct": 11,
+        "wrong": 11,
+        "coverage": {
+          "numerator": 22,
+          "denominator": 38,
+          "rate": 0.5789473684210527
+        },
+        "risk": {
+          "numerator": 11,
+          "denominator": 22,
+          "rate": 0.5
+        },
+        "correct_yield": {
+          "numerator": 11,
+          "denominator": 38,
+          "rate": 0.2894736842105263
+        },
+        "wrong_yield": {
+          "numerator": 11,
+          "denominator": 38,
+          "rate": 0.2894736842105263
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0017545648496016192,
+        "retained": 23,
+        "correct": 11,
+        "wrong": 12,
+        "coverage": {
+          "numerator": 23,
+          "denominator": 38,
+          "rate": 0.6052631578947368
+        },
+        "risk": {
+          "numerator": 12,
+          "denominator": 23,
+          "rate": 0.5217391304347826
+        },
+        "correct_yield": {
+          "numerator": 11,
+          "denominator": 38,
+          "rate": 0.2894736842105263
+        },
+        "wrong_yield": {
+          "numerator": 12,
+          "denominator": 38,
+          "rate": 0.3157894736842105
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0017325436459015714,
+        "retained": 24,
+        "correct": 12,
+        "wrong": 12,
+        "coverage": {
+          "numerator": 24,
+          "denominator": 38,
+          "rate": 0.631578947368421
+        },
+        "risk": {
+          "numerator": 12,
+          "denominator": 24,
+          "rate": 0.5
+        },
+        "correct_yield": {
+          "numerator": 12,
+          "denominator": 38,
+          "rate": 0.3157894736842105
+        },
+        "wrong_yield": {
+          "numerator": 12,
+          "denominator": 38,
+          "rate": 0.3157894736842105
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.001667942564460915,
+        "retained": 25,
+        "correct": 12,
+        "wrong": 13,
+        "coverage": {
+          "numerator": 25,
+          "denominator": 38,
+          "rate": 0.6578947368421053
+        },
+        "risk": {
+          "numerator": 13,
+          "denominator": 25,
+          "rate": 0.52
+        },
+        "correct_yield": {
+          "numerator": 12,
+          "denominator": 38,
+          "rate": 0.3157894736842105
+        },
+        "wrong_yield": {
+          "numerator": 13,
+          "denominator": 38,
+          "rate": 0.34210526315789475
+        }
+      },
+      {
+        "minimum_absolute_gap": 0.0015383676827429565,
+        "retained": 26,
+        "correct": 13,
+        "wrong": 13,
+        "coverage": {
+          "numerator": 26,
+          "denominator": 38,
+          "rate": 0.6842105263157895
+        },
+        "risk": {
+          "numerator": 13,
+          "denominator": 26,
+          "rate": 0.5
+        },
+        "correct_yield": {
+          "numerator": 13,
+          "denominator": 38,
+          "rate": 0.34210526315789475
+        },
+        "wrong_yield": {
+          "numerator": 13,
+          "denominator": 38,
+          "rate": 0.34210526315789475
+        }
+      }
+    ]
+  }
+}

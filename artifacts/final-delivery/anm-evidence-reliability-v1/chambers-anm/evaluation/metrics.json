@@ -1,0 +1,74 @@
+{
+  "suite": "causal-chambers-lt-v1",
+  "total_cases": 14,
+  "candidate_bundle_sha256": "0c7119f40835bf2fdcbbda4caca6b0594e6523110d75f036fbb3ac27d2e22d3c",
+  "evaluator_sha256": "df8bee93838377fd7fdcb72b304ec50b0dc6a775253811c24d1763ee67f5671e",
+  "arms": {
+    "unchanged": {
+      "counts": {
+        "anm_abstention": 8,
+        "correct": 3
+      },
+      "correct_yield": {
+        "numerator": 3,
+        "denominator": 11,
+        "rate": 0.2727272727272727
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 11,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 11,
+        "rate": 0.2727272727272727
+      },
+      "no_reference_counts": {
+        "anm_abstention": 3
+      }
+    },
+    "assessed": {
+      "counts": {
+        "anm_abstention": 8,
+        "correct": 2,
+        "policy_abstention": 1
+      },
+      "correct_yield": {
+        "numerator": 2,
+        "denominator": 11,
+        "rate": 0.18181818181818182
+      },
+      "wrong_yield": {
+        "numerator": 0,
+        "denominator": 11,
+        "rate": 0.0
+      },
+      "coverage": {
+        "numerator": 2,
+        "denominator": 11,
+        "rate": 0.18181818181818182
+      },
+      "no_reference_counts": {
+        "anm_abstention": 3
+      }
+    }
+  },
+  "reference_transitions": [
+    {
+      "unchanged": "anm_abstention",
+      "assessed": "anm_abstention",
+      "count": 8
+    },
+    {
+      "unchanged": "correct",
+      "assessed": "correct",
+      "count": 2
+    },
+    {
+      "unchanged": "correct",
+      "assessed": "policy_abstention",
+      "count": 1
+    }
+  ]
+}

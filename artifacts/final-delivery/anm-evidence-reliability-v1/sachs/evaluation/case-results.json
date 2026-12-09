@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "D3007",
+    "case": "sachs-PKA-Jnk",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "B_to_A",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D3004",
+    "case": "sachs-PKC-Jnk",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D3013",
+    "case": "sachs-PKA-P38",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "correct"
+  },
+  {
+    "case_id": "D3012",
+    "case": "sachs-PKC-P38",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "B_to_A",
+    "unchanged": "correct",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D3001",
+    "case": "sachs-PKA-Akt",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "A_to_B",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D3003",
+    "case": "sachs-PKA-Erk",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D3010",
+    "case": "sachs-Mek-Erk",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D3005",
+    "case": "sachs-PKA-Mek",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  },
+  {
+    "case_id": "D3008",
+    "case": "sachs-PKC-Mek",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "A_to_B",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D3006",
+    "case": "sachs-Raf-Mek",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D3011",
+    "case": "sachs-PKA-Raf",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "B_to_A",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D3002",
+    "case": "sachs-PKC-Raf",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "A_to_B",
+    "unchanged": "anm_abstention",
+    "assessed": "anm_abstention"
+  },
+  {
+    "case_id": "D3000",
+    "case": "sachs-Plcg-PIP2",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "A_to_B",
+    "unchanged": "wrong",
+    "assessed": "policy_abstention"
+  },
+  {
+    "case_id": "D3009",
+    "case": "sachs-PIP3-PIP2",
+    "source_group": "sachs-cd3cd28",
+    "reference_ab": "B_to_A",
+    "unchanged": "wrong",
+    "assessed": "wrong"
+  }
+]
