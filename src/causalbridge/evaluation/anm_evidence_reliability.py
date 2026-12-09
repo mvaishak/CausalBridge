@@ -11,7 +11,7 @@ import numpy as np
 from causalbridge.discovery.controlled import load_evaluator, load_runtime
 from causalbridge.discovery.evidence import select_pair
 from causalbridge.discovery.schemas import ANMResult
-from causalbridge.evaluation.anm_failure_audit import ratio, read, sha, write
+from causalbridge.evaluation.anm_failure_audit import ratio, read, sha, verify_attempt, write
 from causalbridge.evaluation.anm_real_noise import CONFIG, diagnose_vectors, reconstruct
 from causalbridge.evaluation.controlled_anm_check import FROZEN, frozen_settings
 from causalbridge.evaluation.integration import build_native_packages
@@ -52,10 +52,67 @@ def policy_action(result, checks, cutoff):
     return "retain", "selected_direction_spread_not_flagged"
 
 
+def _hsic_with_bandwidths(cause, residual, bandwidths):
+    """The frozen biased HSIC, using recorded kernel bandwidths."""
+    kernels = []
+    for vector, bandwidth in zip((cause, residual), bandwidths, strict=True):
+        kernel = np.exp(-0.5 * (np.abs(vector[:, None] - vector[None, :]) / bandwidth) ** 2)
+        kernels.append(kernel - kernel.mean(axis=0) - kernel.mean(axis=1)[:, None] + kernel.mean())
+    return float(np.sum(kernels[0] * kernels[1]) / len(cause) ** 2)
+
+
+def reconstruct_saved(directory):
+    """Reconstruct saved ANM fits, tolerating cross-machine HSIC bandwidth ties.
+
+    The frozen HSIC bandwidth is the median of positive pairwise distances. When
+    a sample has exact duplicate rows, as in quantized sensor data, their residual
+    differences can be exactly zero on one machine and about 1e-16 on another.
+    That moves the median, so the refitted score can differ from the saved one
+    even though the residuals agree. If the frozen check fails for this reason,
+    verify the residuals against the saved record and require the saved scores
+    to match exactly when recomputed with the saved bandwidths.
+    """
+    try:
+        return reconstruct(directory)
+    except ValueError as exc:
+        if str(exc) != "Frozen ANM score reconstruction mismatch":
+            raise
+    tolerance = {"numeric_relative_tolerance": 1e-9, "numeric_absolute_tolerance": 1e-12}
+    saved, result, repro = verify_attempt(directory, tolerance)
+    values = np.asarray(saved.sample.rows)
+    training = values[list(saved.training_indices)]
+    evaluation = values[list(saved.evaluation_indices)]
+    means, scales = training.mean(axis=0), training.std(axis=0)
+    train, test = (training - means) / scales, (evaluation - means) / scales
+    ordered = np.argsort(saved.evaluation_indices)
+    gamma, alpha = saved.config.kernel_gamma, saved.config.ridge_alpha
+    vectors = {}
+    for name, x, y in (("A_to_B", 0, 1), ("B_to_A", 1, 0)):
+        kernel = np.exp(-gamma * (train[:, x, None] - train[:, x]) ** 2)
+        coef = np.linalg.solve(kernel + alpha * np.eye(len(train)), train[:, y])
+        prediction = np.exp(-gamma * (test[:, x, None] - train[:, x]) ** 2) @ coef
+        residual = test[:, y] - prediction
+        recorded = repro["preprocessing"]["directions"][name]
+        for actual, expected in (
+            (residual.mean(), recorded["evaluation_residual_mean"]),
+            (residual.std(), recorded["evaluation_residual_population_std"]),
+        ):
+            if not math.isclose(actual, expected, rel_tol=1e-9, abs_tol=1e-12):
+                raise ValueError("Frozen ANM residual reconstruction mismatch")
+        normalized = (residual - residual.mean()) / residual.std()
+        bandwidths = (recorded["hsic_cause_bandwidth"], recorded["hsic_residual_bandwidth"])
+        score = _hsic_with_bandwidths(test[:, x], normalized, bandwidths)
+        original = result.score_ab if name == "A_to_B" else result.score_ba
+        if not math.isclose(score, original, rel_tol=1e-9, abs_tol=1e-12):
+            raise ValueError("Frozen ANM score reconstruction mismatch")
+        vectors[name] = (train[:, x], test[ordered, x], residual[ordered], score)
+    return vectors, result
+
+
 def directional_checks(directory, suite, case_id, result, policy, config):
     if result.status != "ok":
         return {}
-    vectors, _ = reconstruct(directory)
+    vectors, _ = reconstruct_saved(directory)
     checks = {}
     for direction, (training, heldout, residual, _) in vectors.items():
         diagnostic = diagnose_vectors(

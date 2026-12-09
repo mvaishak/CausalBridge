@@ -108,3 +108,22 @@ def test_runtime_only_preparation_and_native_runner_handoff(tmp_path):
     (bundle / "assessed.json").write_text("{}")
     with pytest.raises(ValueError, match="digest mismatch"):
         load_arm(suite, bundle, "assessed")
+
+
+def test_saved_attempt_reconstruction_uses_recorded_bandwidths(monkeypatch):
+    """Force the cross-machine fallback on every saved Chambers attempt."""
+    from causalbridge.discovery.anm import load_anm_artifacts
+    from causalbridge.evaluation import anm_evidence_reliability as policy
+
+    def mismatch(directory):
+        raise ValueError("Frozen ANM score reconstruction mismatch")
+
+    monkeypatch.setattr(policy, "reconstruct", mismatch)
+    attempts = sorted(Path("artifacts/final-delivery/chambers-anm/anm").iterdir())
+    assert len(attempts) == 14
+    for directory in attempts:
+        result = load_anm_artifacts(directory).result
+        vectors, returned = policy.reconstruct_saved(directory)
+        assert returned == result
+        assert vectors["A_to_B"][3] == pytest.approx(result.score_ab, rel=1e-9, abs=1e-12)
+        assert vectors["B_to_A"][3] == pytest.approx(result.score_ba, rel=1e-9, abs=1e-12)

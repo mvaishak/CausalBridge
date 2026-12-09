@@ -112,13 +112,18 @@ uv run python -m causalbridge.evaluation.anm_evidence_reliability score \
   --suite "$SUITE" --bundle "$BUNDLE" --output runs/sachs-policy-replay-results
 ```
 
-For Chambers, use `data/causal-chambers-lt-v1`, omit `--attempts`, and use fresh
-output paths. On another machine, reusing the saved Chambers attempts can stop
-with `Frozen ANM score reconstruction mismatch`. The refitted HSIC scores can
-differ from the saved ones by up to about 1%, and the existing reconstruction
-check allows a relative difference of only 1e-9. A fresh run on Apple Silicon
-reproduced every Chambers ANM decision, spread p-value and policy action. For
-synthetic or another new suite, also omit `--attempts`. Preparation then saves
+For Chambers, use `data/causal-chambers-lt-v1`, the attempts in
+`artifacts/final-delivery/chambers-anm/anm`, and fresh output paths. Chambers
+sensor values are quantized, so many sampled rows are exact duplicates. Their
+residual differences can be exactly zero on one machine and about 1e-16 on
+another, which moves the median-positive-distance HSIC bandwidth. The refitted
+score can then differ from the saved one by up to about 1%. When this happens,
+`prepare` checks the refitted residuals against the saved record and recomputes
+the scores with the saved bandwidths, which must match exactly. The frozen ANM
+and the original reconstruction check are unchanged. Re-preparing from the
+saved attempts on Apple Silicon reproduced both evidence arms and case results.
+A fresh run without `--attempts` gave the same Chambers decisions, p-values and
+policy actions. For synthetic or another new suite, omit `--attempts`. Preparation then saves
 the originals in `BUNDLE/anm`. The saved outputs were generated with the Python
 and NumPy versions listed in their manifests. On another machine, the evidence
 arms, decisions, p-values and case results match, but floating-point values in
