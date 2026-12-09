@@ -20,7 +20,7 @@ See [results](results-summary.md), [limitations](limitations.md), [branch and ex
 The [registry](experiment-registry.md) and [results summary](results-summary.md) include
 the completed controlled-cue and semantic/numeric ablation studies. Frozen records follow
 the existing `run-records.tar.gz` plus SHA-256 manifest convention.
-[API and teammate instructions](../api-models.md#completed-hosted-research-and-teammate-reuse)
+[Hosted API study notes](hosted-api-studies-2026-12-08.md)
 explain the endpoint distinction and key precedence. No API calls are needed for replay:
 
 ```bash
