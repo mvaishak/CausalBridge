@@ -1,0 +1,11 @@
+{
+  "checker-ref-audit.json": "28e7375e77de7b36b188b2caec57cf300baca58c09aa63e498fe9918af81daee",
+  "consolidated-metrics.csv": "5fda689d4344f0a78d4e9d3a132d8cd9797e8ff0a49552e8ef88a674173271e2",
+  "consolidated-metrics.json": "c7265f2e4917d002a3c03fcf356a41d774c0cb48a83e852376b52ef62190f42c",
+  "document-hashes.json": "b49b1dd8f6432f1a8dd3fe445969944d2c39797e08832d1ce4f98d76817286e6",
+  "input-hashes.json": "eaaa2547e00d5947edbbe21bb980262a87cc382e38b981951ab45ab396c70fe2",
+  "publication-scan.json": "3658896074aaf7b368e7a578f62115c3a18a4134ad90d51753674a7b786a281e",
+  "readiness-evidence.json": "f98a9cb72e2c8820788f3cec51e665fff84f4122d91daf414c13cd406e02f737",
+  "results-table.md": "d81f5d4e591d49492d18e83e5e1d051b27f78c9552969d63b1ac5d6913039a38",
+  "validation.json": "eedaec67f0ceba9ecddd534f2fb4fa63d7c3971c755f4db51b2d3dc96c768e6f"
+}

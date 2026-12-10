@@ -1,0 +1,3 @@
+# Preserve the exact bytes of the archived scientific CSV exports.
+artifacts/controlled-gpt-baselines-20261209-01/case-results.csv -text whitespace=cr-at-eol
+artifacts/track-b-final-consolidation-20261209-01/consolidated-metrics.csv -text whitespace=cr-at-eol

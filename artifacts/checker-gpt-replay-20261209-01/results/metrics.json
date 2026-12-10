@@ -1,0 +1,402 @@
+[
+  {
+    "configuration": "raw_E4",
+    "stratum": "synthetic_direction",
+    "before": {
+      "n": 40,
+      "correct": 22,
+      "wrong": 13,
+      "upstream_abstentions": 5,
+      "checker_withheld": 0,
+      "failures": 0,
+      "control_violations": 0,
+      "correct_yield": 0.55,
+      "wrong_yield": 0.325,
+      "coverage": 0.875,
+      "selective_accuracy": 0.6285714285714286
+    },
+    "after": {
+      "n": 40,
+      "correct": 22,
+      "wrong": 13,
+      "upstream_abstentions": 5,
+      "checker_withheld": 0,
+      "failures": 0,
+      "control_violations": 0,
+      "correct_yield": 0.55,
+      "wrong_yield": 0.325,
+      "coverage": 0.875,
+      "selective_accuracy": 0.6285714285714286
+    },
+    "delta": {
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": 0.0
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 0,
+    "correct_retained": 22,
+    "unsupported_control_releases_prevented": 0
+  },
+  {
+    "configuration": "raw_E4",
+    "stratum": "synthetic_abstention_control",
+    "before": {
+      "n": 30,
+      "correct": 0,
+      "wrong": 10,
+      "upstream_abstentions": 18,
+      "checker_withheld": 0,
+      "failures": 2,
+      "control_violations": 10,
+      "correct_yield": 0.0,
+      "wrong_yield": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_accuracy": 0.0
+    },
+    "after": {
+      "n": 30,
+      "correct": 0,
+      "wrong": 10,
+      "upstream_abstentions": 18,
+      "checker_withheld": 0,
+      "failures": 2,
+      "control_violations": 10,
+      "correct_yield": 0.0,
+      "wrong_yield": 0.3333333333333333,
+      "coverage": 0.3333333333333333,
+      "selective_accuracy": 0.0
+    },
+    "delta": {
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": 0.0
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 0,
+    "correct_retained": 0,
+    "unsupported_control_releases_prevented": 0
+  },
+  {
+    "configuration": "raw_E4",
+    "stratum": "chambers_direction",
+    "before": {
+      "n": 11,
+      "correct": 2,
+      "wrong": 0,
+      "upstream_abstentions": 8,
+      "checker_withheld": 0,
+      "failures": 1,
+      "control_violations": 0,
+      "correct_yield": 0.18181818181818182,
+      "wrong_yield": 0.0,
+      "coverage": 0.18181818181818182,
+      "selective_accuracy": 1.0
+    },
+    "after": {
+      "n": 11,
+      "correct": 2,
+      "wrong": 0,
+      "upstream_abstentions": 8,
+      "checker_withheld": 0,
+      "failures": 1,
+      "control_violations": 0,
+      "correct_yield": 0.18181818181818182,
+      "wrong_yield": 0.0,
+      "coverage": 0.18181818181818182,
+      "selective_accuracy": 1.0
+    },
+    "delta": {
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": 0.0
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 0,
+    "correct_retained": 2,
+    "unsupported_control_releases_prevented": 0
+  },
+  {
+    "configuration": "raw_E4",
+    "stratum": "chambers_abstention_control",
+    "before": {
+      "n": 1,
+      "correct": 0,
+      "wrong": 0,
+      "upstream_abstentions": 1,
+      "checker_withheld": 0,
+      "failures": 0,
+      "control_violations": 0,
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    },
+    "after": {
+      "n": 1,
+      "correct": 0,
+      "wrong": 0,
+      "upstream_abstentions": 1,
+      "checker_withheld": 0,
+      "failures": 0,
+      "control_violations": 0,
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    },
+    "delta": {
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 0,
+    "correct_retained": 0,
+    "unsupported_control_releases_prevented": 0
+  },
+  {
+    "configuration": "raw_E4",
+    "stratum": "sachs",
+    "before": {
+      "n": 14,
+      "correct": 2,
+      "wrong": 7,
+      "upstream_abstentions": 4,
+      "checker_withheld": 0,
+      "failures": 1,
+      "control_violations": 0,
+      "correct_yield": 0.14285714285714285,
+      "wrong_yield": 0.5,
+      "coverage": 0.6428571428571429,
+      "selective_accuracy": 0.2222222222222222
+    },
+    "after": {
+      "n": 14,
+      "correct": 2,
+      "wrong": 7,
+      "upstream_abstentions": 4,
+      "checker_withheld": 0,
+      "failures": 1,
+      "control_violations": 0,
+      "correct_yield": 0.14285714285714285,
+      "wrong_yield": 0.5,
+      "coverage": 0.6428571428571429,
+      "selective_accuracy": 0.2222222222222222
+    },
+    "delta": {
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": 0.0
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 0,
+    "correct_retained": 2,
+    "unsupported_control_releases_prevented": 0
+  },
+  {
+    "configuration": "cached_routing",
+    "stratum": "synthetic_direction",
+    "before": {
+      "n": 40,
+      "correct": 21,
+      "wrong": 8,
+      "upstream_abstentions": 11,
+      "checker_withheld": 0,
+      "failures": 0,
+      "control_violations": 0,
+      "correct_yield": 0.525,
+      "wrong_yield": 0.2,
+      "coverage": 0.725,
+      "selective_accuracy": 0.7241379310344828
+    },
+    "after": {
+      "n": 40,
+      "correct": 20,
+      "wrong": 8,
+      "upstream_abstentions": 11,
+      "checker_withheld": 1,
+      "failures": 0,
+      "control_violations": 0,
+      "correct_yield": 0.5,
+      "wrong_yield": 0.2,
+      "coverage": 0.7,
+      "selective_accuracy": 0.7142857142857143
+    },
+    "delta": {
+      "correct_yield": -0.025000000000000022,
+      "wrong_yield": 0.0,
+      "coverage": -0.025000000000000022,
+      "selective_accuracy": -0.009852216748768461
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 1,
+    "correct_retained": 20,
+    "unsupported_control_releases_prevented": 0
+  },
+  {
+    "configuration": "cached_routing",
+    "stratum": "synthetic_abstention_control",
+    "before": {
+      "n": 30,
+      "correct": 0,
+      "wrong": 8,
+      "upstream_abstentions": 20,
+      "checker_withheld": 0,
+      "failures": 2,
+      "control_violations": 8,
+      "correct_yield": 0.0,
+      "wrong_yield": 0.26666666666666666,
+      "coverage": 0.26666666666666666,
+      "selective_accuracy": 0.0
+    },
+    "after": {
+      "n": 30,
+      "correct": 0,
+      "wrong": 8,
+      "upstream_abstentions": 20,
+      "checker_withheld": 0,
+      "failures": 2,
+      "control_violations": 8,
+      "correct_yield": 0.0,
+      "wrong_yield": 0.26666666666666666,
+      "coverage": 0.26666666666666666,
+      "selective_accuracy": 0.0
+    },
+    "delta": {
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": 0.0
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 0,
+    "correct_retained": 0,
+    "unsupported_control_releases_prevented": 0
+  },
+  {
+    "configuration": "cached_routing",
+    "stratum": "chambers_direction",
+    "before": {
+      "n": 11,
+      "correct": 2,
+      "wrong": 0,
+      "upstream_abstentions": 8,
+      "checker_withheld": 0,
+      "failures": 1,
+      "control_violations": 0,
+      "correct_yield": 0.18181818181818182,
+      "wrong_yield": 0.0,
+      "coverage": 0.18181818181818182,
+      "selective_accuracy": 1.0
+    },
+    "after": {
+      "n": 11,
+      "correct": 2,
+      "wrong": 0,
+      "upstream_abstentions": 8,
+      "checker_withheld": 0,
+      "failures": 1,
+      "control_violations": 0,
+      "correct_yield": 0.18181818181818182,
+      "wrong_yield": 0.0,
+      "coverage": 0.18181818181818182,
+      "selective_accuracy": 1.0
+    },
+    "delta": {
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": 0.0
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 0,
+    "correct_retained": 2,
+    "unsupported_control_releases_prevented": 0
+  },
+  {
+    "configuration": "cached_routing",
+    "stratum": "chambers_abstention_control",
+    "before": {
+      "n": 1,
+      "correct": 0,
+      "wrong": 0,
+      "upstream_abstentions": 1,
+      "checker_withheld": 0,
+      "failures": 0,
+      "control_violations": 0,
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    },
+    "after": {
+      "n": 1,
+      "correct": 0,
+      "wrong": 0,
+      "upstream_abstentions": 1,
+      "checker_withheld": 0,
+      "failures": 0,
+      "control_violations": 0,
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    },
+    "delta": {
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": null
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 0,
+    "correct_retained": 0,
+    "unsupported_control_releases_prevented": 0
+  },
+  {
+    "configuration": "cached_routing",
+    "stratum": "sachs",
+    "before": {
+      "n": 14,
+      "correct": 1,
+      "wrong": 4,
+      "upstream_abstentions": 8,
+      "checker_withheld": 0,
+      "failures": 1,
+      "control_violations": 0,
+      "correct_yield": 0.07142857142857142,
+      "wrong_yield": 0.2857142857142857,
+      "coverage": 0.35714285714285715,
+      "selective_accuracy": 0.2
+    },
+    "after": {
+      "n": 14,
+      "correct": 1,
+      "wrong": 4,
+      "upstream_abstentions": 8,
+      "checker_withheld": 0,
+      "failures": 1,
+      "control_violations": 0,
+      "correct_yield": 0.07142857142857142,
+      "wrong_yield": 0.2857142857142857,
+      "coverage": 0.35714285714285715,
+      "selective_accuracy": 0.2
+    },
+    "delta": {
+      "correct_yield": 0.0,
+      "wrong_yield": 0.0,
+      "coverage": 0.0,
+      "selective_accuracy": 0.0
+    },
+    "incorrect_prevented": 0,
+    "correct_rejected": 0,
+    "correct_retained": 1,
+    "unsupported_control_releases_prevented": 0
+  }
+]

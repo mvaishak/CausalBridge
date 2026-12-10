@@ -1,0 +1,17 @@
+{
+  "version": "cached-reliability-routing-v1",
+  "evaluation_kind": "exploratory cached routing",
+  "cases": 98,
+  "scored_cases": 96,
+  "stress_cases": 2,
+  "selected_E3": 19,
+  "retained_E4": 79,
+  "new_api_calls": 0,
+  "new_anm_fits": 0,
+  "new_diagnostic_runs": 0,
+  "new_api_cost_usd": 0,
+  "changed_decisions": 14,
+  "baseline_freeze_sha256": "887601be96df66de2bc8c64a89180ca231adb219baa29fd07e67a7d7ab97d3e9",
+  "policy_sha256": "068c9f1e91ac752741860a20e756fa50e88273f589b714d118d40a4f788930d2",
+  "compatibility_scope": "Same native inputs, splits, config, direction and residual moments; saved diagnostics and actions transferred without numerical rerun. Not bitwise E4 identity or independent p-value replay."
+}

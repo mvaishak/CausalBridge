@@ -1,6 +1,7 @@
 import json
 
 import httpx
+import pytest
 
 from causalbridge.llm.responses_adapter import ResponsesAdapter
 
@@ -225,3 +226,91 @@ def test_project_xai_key_overrides_shell_without_changing_openai(tmp_path, monke
     load_project_key(path, "XAI_API_KEY")
     assert os.environ["XAI_API_KEY"] == "project-xai-test"
     assert os.environ["OPENAI_API_KEY"] == "keep-openai-test"
+
+
+def test_usage_cost_includes_cache_write_tiers_and_reasoning_once():
+    from causalbridge.llm import responses_adapter as adapter
+
+    assert hasattr(adapter, "responses_usage_cost")
+    usage = dict(
+        input_tokens=1000,
+        output_tokens=200,
+        input_tokens_details=dict(
+            cached_tokens=100,
+            cache_write_tokens=500,
+            cache_write_tokens_details=dict(ttl_30m_tokens=300, ttl_12h_tokens=200),
+        ),
+        output_tokens_details=dict(reasoning_tokens=150),
+    )
+    # 400 regular + 100 cached + 300 short writes + 200 long writes, 200 output.
+    assert adapter.responses_usage_cost(usage) == pytest.approx(0.000497)
+
+
+def test_cache_write_cost_blocks_next_request_at_cumulative_cap(monkeypatch):
+    from causalbridge.llm.responses_adapter import BudgetExceeded
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only")
+    sent = []
+
+    def handler(request):
+        sent.append(request)
+        return httpx.Response(
+            200,
+            json=dict(
+                model="gpt-5.6-luna",
+                status="completed",
+                output_text="{}",
+                usage=dict(
+                    input_tokens=10000,
+                    output_tokens=0,
+                    input_tokens_details=dict(
+                        cache_write_tokens=10000,
+                        cache_write_tokens_details=dict(ttl_30m_tokens=0, ttl_12h_tokens=10000),
+                    ),
+                ),
+            ),
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        adapter = ResponsesAdapter(model="gpt-5.6-luna", client=client, budget_usd=0.0051)
+        frozen = dict(messages=[], format={}, options=dict(num_predict=1))
+        adapter.generate(frozen)
+        assert adapter.spent_usd == pytest.approx(0.005)
+        with pytest.raises(BudgetExceeded):
+            adapter.generate(frozen)
+    assert len(sent) == 1
+
+
+def test_reserve_uses_highest_cache_write_rate_before_sending(monkeypatch):
+    from causalbridge.llm.responses_adapter import BudgetExceeded
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only")
+
+    def forbidden(request):
+        raise AssertionError("budget must block before sending")
+
+    with httpx.Client(transport=httpx.MockTransport(forbidden)) as client:
+        adapter = ResponsesAdapter(model="gpt-5.6-luna", client=client, budget_usd=0.0003)
+        with pytest.raises(BudgetExceeded):
+            adapter.generate(dict(messages=[], format={}, options=dict(num_predict=1)))
+
+
+@pytest.mark.parametrize(
+    "details",
+    [
+        dict(cached_tokens=1001),
+        dict(
+            cache_write_tokens=900,
+            cache_write_tokens_details=dict(ttl_30m_tokens=500, ttl_12h_tokens=300),
+        ),
+        dict(cached_tokens=True),
+    ],
+)
+def test_inconsistent_cache_usage_is_rejected(details):
+    from causalbridge.llm import responses_adapter as adapter
+
+    assert hasattr(adapter, "responses_usage_cost")
+    with pytest.raises(ValueError):
+        adapter.responses_usage_cost(
+            dict(input_tokens=1000, output_tokens=2, input_tokens_details=details)
+        )

@@ -1,0 +1,14 @@
+{
+  "active_branch": "codex/controlled-gpt-integration-pilot-20261208",
+  "head": "0d9b614173bb05b7d622e1495f6f6d81a1169722",
+  "remote_target": "0d9b614173bb05b7d622e1495f6f6d81a1169722",
+  "head_vs_remote_target": "0\t0",
+  "local_named_target_vs_remote": "0\t20",
+  "tracked_changes": [
+    "docs/research/README.md",
+    "src/causalbridge/evaluation/scoring.py",
+    "src/causalbridge/llm/responses_adapter.py",
+    "tests/test_responses_adapter.py"
+  ],
+  "index_changes": []
+}

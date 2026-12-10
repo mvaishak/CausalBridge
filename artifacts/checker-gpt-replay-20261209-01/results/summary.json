@@ -1,0 +1,33 @@
+{
+  "checker_version": "direction-checker-0.3",
+  "unique_completed_checks": 113,
+  "cases": 98,
+  "scored_cases": 96,
+  "stress_cases": 2,
+  "condition_case_rows": 196,
+  "checker_status_counts": {
+    "pass": 110,
+    "fail": 3
+  },
+  "reason_counts": {
+    "prediction_abstained": 49,
+    "evidence_consistent": 61,
+    "summary_value_mismatch": 1,
+    "statistic_unavailable": 2
+  },
+  "source_hashes": {
+    "src/causalbridge/verifier/checks.py": "19d932f4d7be58364a1f2bbc9ab02b7252e732917ac060a2cf80b9b5014bbf37",
+    "src/causalbridge/verifier/bindings.py": "50409ce421f37c6b1b569c69b363286e0c02524d537e7bb1f2280ca58c1ad184",
+    "src/causalbridge/discovery/schemas.py": "9f4a0f191f3f7fdd9c3903849f34111d9cf665ef40241f85a337d3266dacb6db",
+    "src/causalbridge/evaluation/integration.py": "c589dbc89772c8902f5604be28268b45613cc6e811bd4b08f18f7477f51fddad"
+  },
+  "original_manifests_verified": {
+    "artifacts/controlled-gpt-baselines-20261209-01": 1395,
+    "artifacts/cached-reliability-routing-20261209-01": 17
+  },
+  "new_api_calls": 0,
+  "new_anm_fits": 0,
+  "new_diagnostic_runs": 0,
+  "new_api_cost_usd": 0,
+  "context_provenance": "reconstructed from frozen packages/requests and provider-native outputs; not original runner receipts"
+}

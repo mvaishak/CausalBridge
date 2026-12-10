@@ -1,5 +1,9 @@
 # CausalBridge research index
 
+Publication follow-up: the [completed Track B publication](../../artifacts/track-b-publication-20261209-01/README.md) provides one offline replay command and a separate archive with explicit omission hashes. See the [publication verification](../reviews/track-b-publication-verification-20261209.md) for resolution of the earlier packaging and source-state issues. Historical reports and readiness records remain unchanged.
+
+December 9 update: the [final Track B scientific consolidation](track-b-final-consolidation-20261209.md) incorporates the completed native GPT baseline, cached reliability-policy composition and deterministic checker replay. Use its [reproducibility index](track-b-reproducibility-index-20261209.md) and [commit/push readiness assessment](../reviews/track-b-publication-readiness-20261209.md) for the current status. Earlier “prepared” and “handoff pending” entries below and in dated reports retain their historical scope.
+
 This is the entry point for final DSC-261 writing. The frozen [final report](../../report/CausalBridge-final.md), [PDF](../../report/CausalBridge-final.pdf), and [presentation](../../presentation/CausalBridge-final.pptx) remain the submitted Track A/Track B account. Later studies are separate exploratory follow-ups. Read the [experiment registry](experiment-registry.md) before comparing results across protocols.
 
 | Topic | Start here | Status |
