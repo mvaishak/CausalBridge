@@ -1,5 +1,171 @@
 {
   "$defs": {
+    "APIModelConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "openai",
+            "xai"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "base_url": {
+          "default": "",
+          "title": "Base Url",
+          "type": "string"
+        },
+        "api_key_env": {
+          "default": "",
+          "title": "Api Key Env",
+          "type": "string"
+        },
+        "timeout_seconds": {
+          "default": 300,
+          "exclusiveMinimum": 0,
+          "title": "Timeout Seconds",
+          "type": "number"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 0,
+          "title": "Temperature"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 261,
+          "title": "Seed"
+        },
+        "max_output_tokens": {
+          "default": 4096,
+          "exclusiveMinimum": 0,
+          "title": "Max Output Tokens",
+          "type": "integer"
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Effort"
+        },
+        "strict_schema": {
+          "default": false,
+          "title": "Strict Schema",
+          "type": "boolean"
+        },
+        "max_transport_retries": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Transport Retries",
+          "type": "integer"
+        },
+        "calls_reminder": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calls Reminder"
+        },
+        "cost_reminder_usd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 2.0,
+          "title": "Cost Reminder Usd"
+        },
+        "input_usd_per_mtok": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Usd Per Mtok"
+        },
+        "output_usd_per_mtok": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Usd Per Mtok"
+        },
+        "price_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Source"
+        }
+      },
+      "required": [
+        "provider",
+        "model"
+      ],
+      "title": "APIModelConfig",
+      "type": "object"
+    },
     "Assumptions": {
       "additionalProperties": false,
       "properties": {
@@ -59,6 +225,57 @@
         "p_one"
       ],
       "title": "CPT",
+      "type": "object"
+    },
+    "DirectAnswer": {
+      "additionalProperties": false,
+      "description": "Model-alone answer (exploratory baseline): no tool runs and no code checks it.\n\nworking comes first so the model can write out its calculation before answering.",
+      "properties": {
+        "working": {
+          "default": "",
+          "title": "Working",
+          "type": "string"
+        },
+        "query": {
+          "$ref": "#/$defs/Query"
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "enum": [
+                "positive",
+                "negative",
+                "zero"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Answer"
+        },
+        "response_action": {
+          "default": "answer",
+          "enum": [
+            "answer",
+            "abstain"
+          ],
+          "title": "Response Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "DirectAnswer",
       "type": "object"
     },
     "Generation": {
@@ -421,6 +638,79 @@
       "title": "Query",
       "type": "object"
     },
+    "QuestionCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "form": {
+          "enum": [
+            "direction",
+            "magnitude",
+            "probability",
+            "reachability",
+            "adjustment",
+            "unrecognized"
+          ],
+          "title": "Form",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "mismatch",
+            "unrecognized"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "required_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Type"
+        },
+        "cause": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cause"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome"
+        }
+      },
+      "required": [
+        "form",
+        "status",
+        "reason_code"
+      ],
+      "title": "QuestionCheck",
+      "type": "object"
+    },
     "RuntimeCase": {
       "additionalProperties": false,
       "properties": {
@@ -528,6 +818,69 @@
       "title": "RuntimeCase",
       "type": "object"
     },
+    "SecondReading": {
+      "additionalProperties": false,
+      "description": "An independent second reading of the question, compared with the first.",
+      "properties": {
+        "status": {
+          "enum": [
+            "agree",
+            "disagree",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "query": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Query"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "differences": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Differences",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "SecondReading",
+      "type": "object"
+    },
     "ToolRequest": {
       "additionalProperties": false,
       "properties": {
@@ -604,6 +957,7 @@
         "status": {
           "enum": [
             "verified",
+            "unchecked",
             "unsupported",
             "wrong_operation",
             "execution_error"
@@ -681,6 +1035,97 @@
       "title": "Prompt Version",
       "type": "string"
     },
+    "abstain_stage": {
+      "default": "plan",
+      "enum": [
+        "plan",
+        "after_check"
+      ],
+      "title": "Abstain Stage",
+      "type": "string"
+    },
+    "tool_selection": {
+      "default": "model",
+      "enum": [
+        "model",
+        "canonical"
+      ],
+      "title": "Tool Selection",
+      "type": "string"
+    },
+    "plan_abstained": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Plan Abstained"
+    },
+    "question_check_mode": {
+      "default": "record",
+      "enum": [
+        "record",
+        "enforce"
+      ],
+      "title": "Question Check Mode",
+      "type": "string"
+    },
+    "question_check": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/QuestionCheck"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "second_reading_mode": {
+      "default": "off",
+      "enum": [
+        "off",
+        "record",
+        "enforce"
+      ],
+      "title": "Second Reading Mode",
+      "type": "string"
+    },
+    "second_reading": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SecondReading"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "answer_mode": {
+      "default": "tool",
+      "enum": [
+        "tool",
+        "direct"
+      ],
+      "title": "Answer Mode",
+      "type": "string"
+    },
+    "direct_answer": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DirectAnswer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
     "run_id": {
       "title": "Run Id",
       "type": "string"
@@ -702,10 +1147,14 @@
           "$ref": "#/$defs/ModelConfig"
         },
         {
+          "$ref": "#/$defs/APIModelConfig"
+        },
+        {
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "title": "Generation Config"
     },
     "numeric_tolerance": {
       "title": "Numeric Tolerance",

@@ -8,13 +8,15 @@
 # OpenAI's strict format mode on (configs/track-a-gpt-5.6-luna-strict.json).
 # INPUT is benchmark rows (projected with --benchmark-rows). GOLD_QUERIES is the
 # evaluator file with case_id and query; only O1 reads it, and only its query field.
-# With no RUNG arguments all four core rungs run: R0 R2 O1 O2. Extra: R1.
+# With no RUNG arguments all four core rungs run: R0 R2 O1 O2. Extras: R1, D0.
 #
 #   R0  original prompt (1.0), give up at planning   -> step 1: same test, new model
 #   R1  prompt 2.0, give up at planning               -> the prompt wording alone
 #   R2  prompt 2.0, give up only after check + tool   -> step 2: better prompting
 #   O1  R2 + the correct reading handed to the model  -> step 3: cost of misreading
 #   O2  R2 + code picks the tool from the reading     -> step 3: right reading, wrong tool
+#   D0  model alone: one call answers from the visible evidence, no tool and no code
+#       evidence check (--answer-mode direct). Exploratory, added after the step-4 freeze.
 #
 # Hosted models do not repeat exactly, so run each rung three times into separate
 # OUTPUT_DIRs (e.g. runs/track-a-pilot/luna/rep1 .. rep3) and report the spread.
@@ -30,7 +32,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [[ $# -lt 4 ]]; then
-  sed -n '2,31p' "$0"
+  sed -n '2,33p' "$0"
   exit 2
 fi
 model=$1 input=$2 gold=$3 out=$4
@@ -67,11 +69,14 @@ for rung in "${rungs[@]}"; do
     R2) args=("${v2[@]}") ;;
     O1) args=("${v2[@]}" --gold-queries "$gold") ;;
     O2) args=("${v2[@]}" --tool-selection canonical) ;;
+    D0) args=(--prompt-version 2.0 --answer-mode direct) ;;
     *) echo "Unknown rung: $rung" >&2; exit 2 ;;
   esac
   echo "== $model $rung: ${args[*]}"
   # A run that ends with execution_error rows exits 1; keep going and record it.
+  extra=(${reading[@]+"${reading[@]}"})
+  [[ $rung == D0 ]] && extra=()  # direct mode takes no second reading
   cb run --benchmark-rows --input "$input" --output "$out/$rung.jsonl" --config "$config" \
-    "${args[@]}" --question-check record ${reading[@]+"${reading[@]}"} \
+    "${args[@]}" --question-check record ${extra[@]+"${extra[@]}"} \
     | tee "$out/$rung.console.log" || echo "$rung exited with status $?" | tee -a "$out/$rung.console.log"
 done

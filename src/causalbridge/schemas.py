@@ -179,6 +179,18 @@ class Proposal(Record):
     response_action: Literal["answer", "abstain"] = "answer"
 
 
+class DirectAnswer(Record):
+    """Model-alone answer (exploratory baseline): no tool runs and no code checks it.
+
+    working comes first so the model can write out its calculation before answering.
+    """
+
+    working: str = ""
+    query: Query
+    answer: Answer = None
+    response_action: Literal["answer", "abstain"] = "answer"
+
+
 class ToolRequest(Record):
     operation: Operation
     query: Query
@@ -192,7 +204,8 @@ class ToolResult(Record):
 
 
 class Verdict(Record):
-    status: Literal["verified", "unsupported", "wrong_operation", "execution_error"]
+    # "unchecked": the model answered on its own (direct answer mode); nothing verified it.
+    status: Literal["verified", "unchecked", "unsupported", "wrong_operation", "execution_error"]
     response_action: Literal["answer", "abstain"]
     reason_code: str
     explanation: str
