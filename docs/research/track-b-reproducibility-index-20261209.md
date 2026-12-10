@@ -2,6 +2,24 @@
 
 December 9, 2026. This index points to saved evidence for the [final consolidation](track-b-final-consolidation-20261209.md). No experiment, API inference, numerical fit or policy tuning was run to prepare it. Commands below describe future offline verification; they were not all executed during this consolidation.
 
+## Current publication replay
+
+The [publication archive](../../artifacts/track-b-publication-20261209-01/README.md) resolves the earlier packaging and source-state issues. From a fresh checkout of the contribution with its dependencies installed, run:
+
+```sh
+PYTHONPATH=src python -m causalbridge.evaluation.track_b_publication replay \
+  --output /tmp/track-b-replay-new
+```
+
+Use a fresh destination. This is the primary supported replay path for the published contribution. It verifies the archive and omission ledger, restores the recorded sources inside a temporary tree, and reproduces baseline metrics, cached routing and checker outputs without API calls or fits. The current Track A implementation and original frozen hashes are unchanged. See the [publication verification](../reviews/track-b-publication-verification-20261209.md) for the clean-export results.
+
+Some paths in the historical inventory below are archive members rather than loose files in a fresh checkout. They are preserved in `artifacts/track-b-publication-20261209-01/run-records.tar.gz`. For example, inspect the saved policy compatibility record without running it:
+
+```sh
+tar -xOf artifacts/track-b-publication-20261209-01/run-records.tar.gz \
+  artifacts/cached-reliability-routing-20261209-01/compatibility.json
+```
+
 ## Completed studies and owning records
 
 Paths are relative to the repository root. “Saved replay” means checking/rescoring existing outputs. Regenerating model responses or fitting methods is a different operation and isn't needed to inspect the final conclusions.
@@ -27,9 +45,9 @@ Paths are relative to the repository root. “Saved replay” means checking/res
 
 The prepared 96-call synthetic counterfactual cue protocol under `artifacts/diagnostic-cue-v1/` has no verified live outcome. It stays a planned protocol, rather than an omitted completed experiment or required missing result.
 
-## Safe offline inspection order
+## Original-source inspection workflow (historical)
 
-Use the recorded environment and existing dependencies. Don't call `prepare` or `execute` just to verify results. No API credentials are required for saved-output checks.
+The following records the original loose-artifact workflow. Its direct script paths and source-sensitive baseline command aren't the fresh-checkout publication interface. Use the current publication replay above; it supplies the archived files, source state and declared omission handling automatically. Don't call `prepare` or `execute` just to verify results.
 
 1. Check the outer archive hash against its companion manifest and verify member paths before extracting into a fresh directory. Preserve the original local archive; publication derivatives need separate manifests.
 2. Check every entry of the inner `SHA256SUMS.json` using SHA-256 of the referenced file bytes. Inspect `freeze.json`, source snapshots, exact requests and provider-native text before trusting aggregate tables.
@@ -71,4 +89,4 @@ The latest baseline/policy/checker artifacts retain their recorded saved-output 
 
 The legacy decision-audit numerical rerun changed strict comparison flags without changing original decisions/p-values. Its historical Gate C remains NOT VERIFIED in `docs/reviews/research-consolidation-report.md`; the newer Chambers saved-bandwidth work doesn't, by itself, close that older audit. Scientific reporting can retain this uncertainty without rerunning or rewriting historical results.
 
-The new local baseline archive includes provider-encrypted reasoning fields, while older hosted publication bundles omit them with an explicit hash ledger. Keep local originals intact. Publication packaging and clean-checkout verification are still required before declaring the new contribution remotely reproducible; see the [readiness assessment](../reviews/track-b-publication-readiness-20261209.md).
+The original local baseline archive includes provider-encrypted reasoning fields and remains intact. Its separate publication derivative omits only those fields with an explicit hash ledger, following the older hosted publication convention. Packaging and clean-export replay are now verified through the primary command above. The [earlier readiness assessment](../reviews/track-b-publication-readiness-20261209.md) retains its historical status; the [publication verification](../reviews/track-b-publication-verification-20261209.md) records resolution of those issues.

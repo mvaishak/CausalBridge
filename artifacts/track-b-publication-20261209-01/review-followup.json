@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-09",
+  "reviewed_commit": "37e36790d9887964b75e765f5dbf7e539b55d81f",
+  "verified_candidate_tree": "aecb52719c59aea7c84e7ce54e22e7c31c47fb13",
+  "important_findings_fixed": [
+    "active documents use working publication replay as primary path",
+    "archive executable sources pinned to trusted checkout manifest before import",
+    "all five policy conditions independently reconstructed and every metric compared"
+  ],
+  "regressions": "new trust-boundary and policy-count tests observed failing before fixes, then passing",
+  "offline_tests": {
+    "passed": 151,
+    "excluded_fit_producing": 3,
+    "network_and_fit_guards": true
+  },
+  "clean_export_replay": {
+    "baseline_verification": {
+      "frozen_files": 886,
+      "source_files": 81,
+      "requests": 196,
+      "cases": 98,
+      "freeze_sha256": "887601be96df66de2bc8c64a89180ca231adb219baa29fd07e67a7d7ab97d3e9"
+    },
+    "archived_source_files": 81,
+    "baseline_response_cells": 196,
+    "routing_case_rows": 98,
+    "checker_unique_checks": 113,
+    "baseline_reproduced": true,
+    "routing_reproduced": true,
+    "checker_outputs_byte_identical": true,
+    "new_api_calls": 0,
+    "new_anm_fits": 0,
+    "new_diagnostics": 0,
+    "redacted_response_files": 216,
+    "identity_scope": "Unchanged bytes verified directly; omitted ciphertext identities use the publication ledger."
+  },
+  "ruff_lint": "pass",
+  "ruff_format": "358 files already formatted",
+  "recursive_scan": "zero findings",
+  "archive_unchanged": true,
+  "track_a_implementation_changed": false,
+  "new_scientific_experiments": 0,
+  "deferred_minor": "Malformed nested cache-usage metadata can raise an unnormalized AttributeError; controlled wrappers stop on generation error and archived responses are valid.",
+  "review_scope_limits": [
+    "No live provider or invoice verification",
+    "No numerical ANM regeneration or closure of historical Gate C",
+    "No fresh end-to-end or general causal validity claim"
+  ]
+}

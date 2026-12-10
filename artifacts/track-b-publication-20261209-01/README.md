@@ -11,7 +11,9 @@ PYTHONPATH=src python -m causalbridge.evaluation.track_b_publication replay \
 
 Use a fresh output directory. No API key or network connection is needed. The command verifies and extracts the archive in a temporary directory, restores the exact acquisition-time source snapshot there, and reproduces the baseline metrics, cached routing and native checker decisions. Network sockets, API generation and ANM fitting are prohibited during replay. The active checkout, Track A implementation and original records are untouched.
 
-The replay produces `summary.json`, baseline/routing metrics and the eight checker output files. The checker files must match their saved counterparts byte-for-byte. Baseline and policy metrics must match their saved values. The original common schema and binding failures stay failures.
+The code and repository checkout are trusted inputs. Before restoring or importing archived Python, replay requires the archive to match the hash pinned in that checkout's publication manifest. An alternate `--publication` location is accepted only for a byte-identical copy. The runtime prohibitions prevent accidental inference or fitting; they aren't a sandbox for arbitrary Python archives.
+
+The replay produces `summary.json`, baseline/routing metrics and the eight checker output files. The checker files must match their saved counterparts byte-for-byte. All five policy conditions are reconstructed from the replayed baseline outputs and frozen screening actions; counts, failures, policy abstentions, control violations and rates must all match. The original common schema and binding failures stay failures.
 
 ## Publication identity
 

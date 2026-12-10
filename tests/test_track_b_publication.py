@@ -118,3 +118,81 @@ def test_published_replay_restores_frozen_sources_and_reproduces_saved_checks(tm
     assert result["baseline_reproduced"] and result["routing_reproduced"]
     assert result["checker_outputs_byte_identical"]
     assert result["new_api_calls"] == result["new_anm_fits"] == 0
+
+
+def test_alternate_archive_must_match_trusted_checkout_before_replay(tmp_path):
+    import hashlib
+    import shutil
+    from pathlib import Path
+
+    from causalbridge.evaluation.track_b_publication import replay
+
+    repository = Path(__file__).resolve().parents[1]
+    alternate = tmp_path / "alternate"
+    shutil.copytree(repository / "artifacts/track-b-publication-20261209-01", alternate)
+    archive = alternate / "run-records.tar.gz"
+    archive.write_bytes(archive.read_bytes() + b"different-archive-bytes")
+    own_manifest = json.loads((alternate / "archive-manifest.json").read_text())
+    own_manifest["sha256"] = hashlib.sha256(archive.read_bytes()).hexdigest()
+    (alternate / "archive-manifest.json").write_text(json.dumps(own_manifest))
+    with pytest.raises(ValueError, match="trusted archive"):
+        replay(repository, alternate, tmp_path / "result")
+
+
+def test_routing_metrics_derive_screening_and_selection_from_baseline_actions():
+    from causalbridge.evaluation.track_b_publication import routing_metrics
+
+    rows = []
+    for cid, stratum, reference, directions, failures in [
+        ("a", "arrows", "A_to_B", ("A_to_B", "B_to_A", "A_to_B"), (False, False, False)),
+        ("b", "controls", "no_direction", ("B_to_A", None, "B_to_A"), (False, False, False)),
+        ("c", "arrows", "B_to_A", ("A_to_B", "B_to_A", None), (False, False, True)),
+    ]:
+        for baseline, direction, failure in zip(
+            ("ANM", "E3", "E4"), directions, failures, strict=True
+        ):
+            rows.append(
+                dict(
+                    case_id=cid,
+                    stratum=stratum,
+                    reference=reference,
+                    scored=True,
+                    baseline=baseline,
+                    direction=direction,
+                    failure=failure,
+                )
+            )
+    actual = routing_metrics(rows, {"a": "withhold", "b": "withhold", "c": "retain"})
+    routed = next(
+        r for r in actual if r["stratum"] == "arrows" and r["condition"] == "cached_policy"
+    )
+    assert routed == dict(
+        stratum="arrows",
+        condition="cached_policy",
+        n=2,
+        correct=0,
+        wrong=1,
+        abstained=0,
+        correct_control_abstentions=0,
+        failures=1,
+        policy_abstentions=0,
+        correct_yield=0.0,
+        wrong_yield=0.5,
+        coverage=0.5,
+        selective_accuracy=0.0,
+        control_violations=0,
+    )
+    screened = next(
+        r for r in actual if r["stratum"] == "arrows" and r["condition"] == "screened_ANM"
+    )
+    assert (
+        screened["correct"],
+        screened["wrong"],
+        screened["abstained"],
+        screened["policy_abstentions"],
+    ) == (0, 1, 1, 1)
+    control = next(
+        r for r in actual if r["stratum"] == "controls" and r["condition"] == "screened_ANM"
+    )
+    assert control["control_violations"] == 0
+    assert control["policy_abstentions"] == control["correct_control_abstentions"] == 1

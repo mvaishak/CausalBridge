@@ -193,6 +193,67 @@ def load_module(name, path):
     return module
 
 
+def routing_metrics(source_rows, actions):
+    """Reconstruct all five conditions from baseline outputs and frozen actions."""
+    from causalbridge.evaluation.scoring import score_controlled
+
+    cases = {}
+    for row in source_rows:
+        case = cases.setdefault(row["case_id"], {})
+        require(row["baseline"] not in case, "duplicate baseline row")
+        case[row["baseline"]] = row
+    require(set(cases) == set(actions), "policy case roster differs")
+    groups = defaultdict(list)
+    for cid, parents in cases.items():
+        require(set(parents) == {"ANM", "E3", "E4"}, "baseline conditions missing")
+        require(actions[cid] in {"retain", "withhold"}, "invalid policy action")
+        flagged = actions[cid] == "withhold"
+        derived = [
+            dict(parents[name], condition=name, policy_abstention=False)
+            for name in ("ANM", "E3", "E4")
+        ]
+        screened = dict(parents["ANM"], condition="screened_ANM", policy_abstention=flagged)
+        if flagged:
+            require(
+                not screened["failure"] and screened["direction"] is not None,
+                "cannot screen unavailable method direction",
+            )
+            screened["direction"] = None
+        routed = dict(
+            parents["E3" if flagged else "E4"], condition="cached_policy", policy_abstention=False
+        )
+        for row in [*derived, screened, routed]:
+            if row["scored"]:
+                groups[row["stratum"], row["condition"]].append(row)
+    result = []
+    for (stratum, condition), group in groups.items():
+        counts = score_controlled(group)
+        result.append(
+            dict(
+                stratum=stratum,
+                condition=condition,
+                n=counts["case_count"],
+                correct=counts["correct_count"],
+                wrong=counts["wrong_count"],
+                abstained=counts["abstention_count"],
+                correct_control_abstentions=counts["correct_abstention_count"],
+                failures=counts["failure_count"],
+                policy_abstentions=sum(r["policy_abstention"] for r in group),
+                **{
+                    k: counts[k]
+                    for k in ("correct_yield", "wrong_yield", "coverage", "selective_accuracy")
+                },
+                control_violations=sum(
+                    r["reference"] == "no_direction"
+                    and r["direction"] is not None
+                    and not r["failure"]
+                    for r in group
+                ),
+            )
+        )
+    return result
+
+
 def worker(tree, output):
     """Runs in a fresh interpreter with the exact acquisition source snapshot."""
     tree, output = Path(tree).resolve(), Path(output).resolve()
@@ -202,7 +263,6 @@ def worker(tree, output):
     from causalbridge.evaluation import controlled_baselines as full
     from causalbridge.evaluation import controlled_pilot as pilot
     from causalbridge.evaluation import integration
-    from causalbridge.evaluation.scoring import score_controlled
     from causalbridge.llm.responses_adapter import ResponsesAdapter
 
     def identity(path):
@@ -254,7 +314,6 @@ def worker(tree, output):
         routes = read(tree / ROUTING / "routing-manifest.json")
         actions = {r["case_id"]: r for r in compat["records"]}
         policy_rows = read(tree / ROUTING / "case-results.json")
-        grouped = defaultdict(list)
         for row in policy_rows:
             if row["condition"] == "cached_policy":
                 route = next(r for r in routes if r["case_id"] == row["case_id"])
@@ -273,12 +332,13 @@ def worker(tree, output):
                     identity(route["native_response_path"]) == route["native_response_sha256"],
                     "native identity changed",
                 )
-            if row["scored"]:
-                grouped[row["stratum"], row["condition"]].append(row)
-        for expected in read(tree / ROUTING / "metrics.json"):
-            actual = score_controlled(grouped[expected["stratum"], expected["condition"]])
-            for key in ("correct_yield", "wrong_yield", "coverage", "selective_accuracy"):
-                require(actual[key] == expected[key], "policy metrics differ")
+        replayed_routing = routing_metrics(
+            saved["case-results.json"], {cid: action["action"] for cid, action in actions.items()}
+        )
+        require(
+            replayed_routing == read(tree / ROUTING / "metrics.json"),
+            "policy counts or metrics differ",
+        )
         checker = load_module("saved_checker_replay", tree / CHECKER / "replay.py")
         checker.sha = identity
         checker.run(output / "checker")
@@ -288,9 +348,7 @@ def worker(tree, output):
                 "checker replay differs",
             )
         (output / "baseline-metrics.json").write_bytes(encoded(saved["metrics.json"]))
-        (output / "routing-metrics.json").write_bytes(
-            encoded(read(tree / ROUTING / "metrics.json"))
-        )
+        (output / "routing-metrics.json").write_bytes(encoded(replayed_routing))
         (output / "summary.json").write_bytes(
             encoded(
                 dict(
@@ -320,6 +378,13 @@ def replay(repository, publication, output):
         Path(repository).resolve(),
         Path(publication).resolve(),
         Path(output).resolve(),
+    )
+    # Archived Python is executable code, not sandboxed data. Only the archive
+    # pinned by the caller's trusted checkout may reach source restoration/import.
+    trusted = read(repository / PUBLICATION / "archive-manifest.json")
+    require(
+        digest((publication / "run-records.tar.gz").read_bytes()) == trusted["sha256"],
+        "publication does not match trusted archive",
     )
     output.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="track-b-frozen-replay-") as directory:
