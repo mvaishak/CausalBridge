@@ -118,7 +118,7 @@ This was added on Dec 9, after the step-4 freeze, and is exploratory. It was run
 | Setup | Right (of 90) | Wrong (answerable) | Unanswerable answered (of 60) | Format errors | Wrong share of released answers |
 |---|---:|---:|---:|---:|---:|
 | luna-strict R2 (with tools) | 87.0 | 1.0 | 0.0 | 0.0 | 1.1% |
-| luna-strict D0 (model alone) | 88.3 | 0.7 | 0.0 | 0.7 | 0.7% |
+| luna-strict D0 (model alone) | 88.3 | 0.7 | 0.0 | 0.7 | 0.8% |
 | grok R2 (with tools) | 75.3 | 11.0 | 0.0 | 0.0 | 12.7% |
 | grok D0 (model alone) | 80.0 | 10.0 | 19.0 | 0.0 | 26.6% |
 
