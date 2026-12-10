@@ -5,6 +5,19 @@ graph and evidence. A directed path from X to Y doesn't tell us whether increasi
 X increases Y. The system checks the selected operation, its evidence requirements,
 and the proposed conclusion before answering or abstaining.
 
+`main` is the authoritative branch for implementation and research. Start new
+work from the latest `origin/main`. The scientific consolidation branch remains
+available for historical reference.
+
+For the current research, start with the [research index](docs/research/README.md),
+[hosted Track A results](artifacts/track-a-hosted/README.md), and
+[final Track B consolidation](docs/research/track-b-final-consolidation-20261209.md).
+The [Track B reproducibility index](docs/research/track-b-reproducibility-index-20261209.md)
+gives the supported offline replay command and the limits of older workflows.
+
+The overview and final deliverables below retain the submitted project's scope.
+Later exploratory studies are indexed above.
+
 Track A has graph tools, independently checked witnesses, a 50-question pilot
 across ten synthetic graph groups, and a completed live `qwen3:8b` run. Track B
 has ANM, matched evidence packages, a durable runner, predictor/checker and

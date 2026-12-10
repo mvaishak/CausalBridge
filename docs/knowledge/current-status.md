@@ -1,6 +1,15 @@
 # Current project status
 
-Updated 15 November 2026. Start here; older phase counts and publication notes are
+December 10, 2026: `main` is the authoritative branch after the scientific
+consolidation migration. Use the [research index](../research/README.md),
+[hosted Track A results](../../artifacts/track-a-hosted/README.md), and
+[Track B consolidation](../research/track-b-final-consolidation-20261209.md)
+for the current evidence and reproducibility entry points. Branch new work from
+the latest `origin/main`.
+
+## Historical snapshot: November 15, 2026
+
+Recorded 15 November 2026. The phase counts and publication notes below are
 historical snapshots. See the [project audit](../reviews/project-audit-2026-11-15.md)
 for the assessment, confirmed finding and evidence limits.
 

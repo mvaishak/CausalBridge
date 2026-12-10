@@ -1,5 +1,10 @@
 # CausalBridge research index
 
+December 10, 2026: `main` is the authoritative branch. It contains the scientific
+consolidation through PR #29, including the [hosted Track A results](../../artifacts/track-a-hosted/README.md)
+and the Track B publication below. Start new development from `origin/main`;
+branch names and commit hashes in dated records retain their historical meaning.
+
 Publication follow-up: the [completed Track B publication](../../artifacts/track-b-publication-20261209-01/README.md) provides one offline replay command and a separate archive with explicit omission hashes. See the [publication verification](../reviews/track-b-publication-verification-20261209.md) for resolution of the earlier packaging and source-state issues. Historical reports and readiness records remain unchanged.
 
 December 9 update: the [final Track B scientific consolidation](track-b-final-consolidation-20261209.md) incorporates the completed native GPT baseline, cached reliability-policy composition and deterministic checker replay. Use its [reproducibility index](track-b-reproducibility-index-20261209.md) and [commit/push readiness assessment](../reviews/track-b-publication-readiness-20261209.md) for the current status. Earlier “prepared” and “handoff pending” entries below and in dated reports retain their historical scope.
