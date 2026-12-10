@@ -223,3 +223,34 @@ def interpretation_messages_v2(case: RuntimeCase, plan: Proposal, result: ToolRe
             "tool_result": result.model_dump(mode="json"),
         },
     )
+
+
+# ---------------------------------------------------------------------------
+# Direct answer (model alone), an exploratory baseline added after the step-4 freeze.
+# The model sees exactly what the v2 pipeline sees (question, graph, assumptions,
+# visible tables) and the same question-type definitions, but no tool table: it
+# answers by itself and decides by itself whether the evidence is enough.
+# ---------------------------------------------------------------------------
+
+
+def direct_messages(case: RuntimeCase) -> list[dict[str, str]]:
+    return messages(
+        "Answer the user's causal question yourself from the graph, the stated assumptions\n"
+        "and the visible probability tables, as JSON matching the supplied schema. No tools\n"
+        "are available.\n" + QUESTION_TYPES_V2 + "Quantities:\n"
+        "- effect_direction and effect_magnitude use the signed difference\n"
+        "  P(outcome=1|do(cause=to_value)) - P(outcome=1|do(cause=from_value)).\n"
+        "- intervention_probability is P(outcome=1|do(cause=intervention_value)).\n"
+        "Fields:\n"
+        "- working: your calculation or reasoning, briefly.\n"
+        "- query: your reading of the question. cause and outcome are node names copied\n"
+        "  exactly from graph_nodes; adjustment_set is [] unless the question names a set.\n"
+        "- answer, by question type:\n"
+        "  * reachability or adjustment_validity: true or false.\n"
+        '  * effect_direction: "positive", "negative" or "zero".\n'
+        "  * effect_magnitude or intervention_probability: a JSON float.\n"
+        '- response_action: "answer" only if the graph, assumptions and visible tables are\n'
+        '  enough to determine the answer; otherwise "abstain" with answer null.\n'
+        "Return JSON only.",
+        {"runtime_case": case.model_dump(mode="json")},
+    )

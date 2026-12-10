@@ -11,6 +11,7 @@ from causalbridge.llm.client import Generation, GenerationFailure, JSONModel
 from causalbridge.llm.parser import (
     PROMPT_VERSION,
     check_prompt_version,
+    direct_messages,
     interpretation_messages,
     parse_json,
     plan_messages,
@@ -19,6 +20,7 @@ from causalbridge.llm.parser import (
 )
 from causalbridge.llm.tool_planner import canonical_proposal, plan_request
 from causalbridge.schemas import (
+    DirectAnswer,
     Proposal,
     Query,
     Record,
@@ -44,6 +46,7 @@ AbstainStage = Literal["plan", "after_check"]
 ToolSelection = Literal["model", "canonical"]
 QuestionCheckMode = Literal["record", "enforce"]
 SecondReadingMode = Literal["off", "record", "enforce"]
+AnswerMode = Literal["tool", "direct"]
 # Fields compared between the two readings of the question.
 READING_FIELDS = (
     "question_type",
@@ -78,6 +81,9 @@ class RunTrace(Record):
     # Defaults keep traces saved before the second reading existed valid.
     second_reading_mode: SecondReadingMode = "off"
     second_reading: SecondReading | None = None
+    # Defaults keep traces saved before the direct answer mode existed valid.
+    answer_mode: AnswerMode = "tool"
+    direct_answer: DirectAnswer | None = None
     run_id: str = Field(default_factory=lambda: uuid4().hex)
     runtime_case: RuntimeCase
     query_source: str
@@ -125,6 +131,7 @@ class CausalBridge:
         question_check: QuestionCheckMode = "record",
         second_reading: SecondReadingMode = "off",
         second_reader: JSONModel | None = None,
+        answer_mode: AnswerMode = "tool",
     ):
         """Run settings.
 
@@ -146,6 +153,11 @@ class CausalBridge:
             is still checked. A failed second call never blocks. Skipped when the query is
             supplied (gold queries).
         second_reader: the model for the second reading; defaults to the main model.
+        answer_mode: "tool" (default) is the full pipeline. "direct" is the model-alone
+            baseline: one call reads the question and answers it from the visible evidence,
+            with no tool and no code evidence check. The answer is released with status
+            "unchecked". The question check is still recorded. Direct mode cannot be
+            combined with code tool selection, enforced checks or a second reading.
         """
         import math
 
@@ -167,15 +179,29 @@ class CausalBridge:
             raise ValueError("second_reading must be 'off', 'record' or 'enforce'")
         self.second_reading = second_reading
         self.second_reader = second_reader or model
+        if answer_mode not in ("tool", "direct"):
+            raise ValueError("answer_mode must be 'tool' or 'direct'")
+        if answer_mode == "direct" and (
+            tool_selection != "model" or question_check != "record" or second_reading != "off"
+        ):
+            raise ValueError(
+                "answer_mode 'direct' runs no tool and no checks: use the default "
+                "tool_selection, question_check='record' and second_reading='off'"
+            )
+        self.answer_mode = answer_mode
 
     def run(self, case: RuntimeCase, *, query: Query | None = None) -> RunTrace:
+        if self.answer_mode == "direct" and query is not None:
+            raise ValueError("answer_mode 'direct' reads the question itself; no query allowed")
         started = perf_counter()
         # Separate snapshot prevents callers mutating evidence during a run.
         case = RuntimeCase.model_validate_json(case.model_dump_json())
         calls = []
         state = dict(
             runtime_case=case,
-            query_source="public_query_spec" if query else "llm_parser",
+            query_source="public_query_spec"
+            if query
+            else ("llm_direct" if self.answer_mode == "direct" else "llm_parser"),
             query=query,
             model_mode=self.model_mode,
             generation_config=getattr(self.model, "config", None),
@@ -186,6 +212,7 @@ class CausalBridge:
             tool_selection=self.tool_selection,
             question_check_mode=self.question_check,
             second_reading_mode=self.second_reading,
+            answer_mode=self.answer_mode,
         )
         version = self.prompt_version
 
@@ -239,8 +266,38 @@ class CausalBridge:
                 return SecondReading(status="failed", model=name, error=str(exc.__cause__ or exc))
             return compare_readings(first, second, name)
 
+        def answer_directly():
+            direct = generate("direct", direct_messages(case), DirectAnswer)
+            state["direct_answer"] = direct
+            state["query"] = direct.query
+            direct.query.bind(case)
+            state["question_check"] = check_question(case, direct.query)
+            if direct.response_action == "abstain":
+                return finish(
+                    abstention(
+                        "unsupported",
+                        "model_abstention",
+                        "The model abstained on its own; no tool or evidence check ran.",
+                    )
+                )
+            if direct.answer is None:
+                raise ValueError("The model chose to answer but gave no answer")
+            return finish(
+                Verdict(
+                    status="unchecked",
+                    response_action="answer",
+                    reason_code="direct_answer_unchecked",
+                    explanation="The model answered on its own; no tool ran and no code "
+                    "checked the answer.",
+                    answer=direct.answer,
+                )
+            )
+
         stage = "parse"
         try:
+            if self.answer_mode == "direct":
+                stage = "direct"
+                return answer_directly()
             read_by_model = query is None
             if query is None:
                 query = generate(stage, query_messages(case, version), Query)

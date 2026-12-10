@@ -4,6 +4,7 @@
     "status": {
       "enum": [
         "verified",
+        "unchecked",
         "unsupported",
         "wrong_operation",
         "execution_error"

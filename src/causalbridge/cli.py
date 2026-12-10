@@ -81,6 +81,13 @@ def parser() -> argparse.ArgumentParser:
                 help="Model config for the second reading; default is the main model",
             )
             cmd.add_argument(
+                "--answer-mode",
+                choices=("tool", "direct"),
+                default="tool",
+                help="direct = model alone: one call answers from the visible evidence, "
+                "no tool and no code evidence check (exploratory baseline)",
+            )
+            cmd.add_argument(
                 "--gold-queries",
                 type=Path,
                 help="JSONL with case_id and query; skips the parse call (ablation O1). "
@@ -215,7 +222,13 @@ def main(argv: list[str] | None = None) -> int:
                     question_check=args.question_check,
                     second_reading=args.second_reading,
                     second_reader=reader,
+                    answer_mode=args.answer_mode,
                 )
+                if args.answer_mode == "direct" and args.gold_queries:
+                    raise ValueError(
+                        "--answer-mode direct reads the question itself; "
+                        "it cannot take --gold-queries"
+                    )
                 gold = read_gold_queries(args.gold_queries) if args.gold_queries else None
                 with args.input.open(encoding="utf-8") as source:
                     for line_number, line in enumerate(source, start=1):
