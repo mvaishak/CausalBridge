@@ -5,7 +5,7 @@ Saved model traces (gzipped JSONL) from `scripts/run_track_a_ladder.sh`. Models:
 - `track-a-pilot/` — steps 1–3: the original 50 pilot questions (10 graphs), setups R0, R2, O1, O2. Complete.
 - `track-a/` — step 4: the 150 holdout questions (30 new graphs), setups R0, R2, O1, O2 for `grok`, `luna` and `luna-strict`. Complete.
 
-Setups: R0 = old prompt; R2 = new prompt, gives up only after the check and the tool; O1 = R2 plus the correct reading of the question; O2 = R2 with code picking the tool.
+Setups: R0 = old prompt; R2 = new prompt, gives up only after the check and the tool; O1 = R2 plus the correct reading of the question; O2 = R2 with code picking the tool. D0 = model alone: no tool and no code evidence check (exploratory, see below).
 
 Scoring (no model calls):
 
@@ -17,12 +17,13 @@ Pilot oracle: `artifacts/final-delivery/track-a-live/oracle.jsonl`. Holdout orac
 
 ## Added after the freeze
 
-The step-4 decisions were recorded at 14:15 on Dec 8 (`data/holdout/README.md`). **The frozen main result is `luna` R2: 68.3/90 right, 0.7 wrong, 25.7 format errors.** Two things were added after that, once the `luna` step-4 results were in:
+The step-4 decisions were recorded at 14:15 on Dec 8 (`data/holdout/README.md`). **The frozen main result is `luna` R2: 68.3/90 right, 0.7 wrong, 25.7 format errors.** Three things were added after that. The first two came once the `luna` step-4 results were in:
 
 - **`luna-strict`** (config at 15:11): a rerun of the same frozen questions with OpenAI's strict format mode on. Strict mode fixes response formatting, not answers. Its R2 result (87/90 right) is a rerun with the format fix, not the frozen main result.
 - **The second reading** (18:34–18:52): enforcing it offline, with `luna-strict` reading for Grok, is an exploratory comparison. The reader was chosen after seeing the readings.
+- **D0, model alone** (Dec 9): an extra setup to show how much of the result comes from the tools. See "Model alone (D0)" below.
 
-None of the 60 unanswerable questions is ever answered, in any setup. Where "Correctly refused" is below 60 (`luna` R0, R2 and O1, and `luna-strict` R0), the rest ended in a format error rather than a refusal.
+None of the 60 unanswerable questions is ever answered in any setup that uses the tools. Only `grok` D0 (model alone, below) answers some. Where "Correctly refused" is below 60 (`luna` R0, R2 and O1, and `luna-strict` R0), the rest ended in a format error rather than a refusal.
 
 Format errors: in the `luna` runs OpenAI's strict format mode was off, and about 1 in 6 replies on R2/O1/O2 did not match the required format (`execution_error`). `luna-strict` reruns the same questions with strict mode on (code in #24); it had 1 format error in 1,800 questions.
 
@@ -103,3 +104,44 @@ Two of the false alarms:
 - "Can X influence Y through some chain of causes?" is read as a direction question.
 
 **The keyword check works on the template wording and does not carry over to new wording.** That is the known limit in `src/causalbridge/verifier/question_form.py`, now measured. The check stays in record mode. The second reading (above) is the check that holds up on reworded questions.
+
+## Model alone (D0, exploratory)
+
+Every other setup uses the calculator, so they cannot show how much of the result comes from the tools. D0 runs the same 150 frozen questions with no tool and no code evidence check (`--answer-mode direct`):
+- one model call sees the question, graph, assumptions and visible tables;
+- it uses the same question-type definitions as prompt v2 and may write out its working first;
+- it answers by itself or abstains by itself;
+- answers are released with verdict status `unchecked`.
+
+This was added on Dec 9, after the step-4 freeze, and is exploratory. It was run on `luna-strict` and `grok`, 3 runs each. Scored with `score_track_a.py`; mean of 3 runs:
+
+| Setup | Right (of 90) | Wrong (answerable) | Unanswerable answered (of 60) | Format errors | Wrong share of released answers |
+|---|---:|---:|---:|---:|---:|
+| luna-strict R2 (with tools) | 87.0 | 1.0 | 0.0 | 0.0 | 1.1% |
+| luna-strict D0 (model alone) | 88.3 | 0.7 | 0.0 | 0.7 | 0.7% |
+| grok R2 (with tools) | 75.3 | 11.0 | 0.0 | 0.0 | 12.7% |
+| grok D0 (model alone) | 80.0 | 10.0 | 19.0 | 0.0 | 26.6% |
+
+By question type, D0 mean of 3 runs (right / wrong):
+
+| Question type | Questions | luna-strict D0 | grok D0 |
+|---|---:|---|---|
+| reachability | 30 | 29.3 / 0.0 | 30.0 / 0.0 |
+| effect_direction | 45 | 44.7 / 0.3 | 41.7 / 3.3 |
+| effect_magnitude | 8 | 8.0 / 0.0 | 4.3 / 3.7 |
+| intervention_probability | 7 | 6.3 / 0.3 | 4.0 / 3.0 |
+| unanswerable effect_direction (should refuse) | 30 | 0 answered | 19.0 answered |
+| unanswerable magnitude / probability (should refuse) | 30 | 0 answered | 0 answered |
+
+What this shows, on these small graphs:
+- **`luna-strict` does as well alone as with the tools.** It refuses all 60 unanswerable questions by itself and works the probabilities out correctly. On this holdout, the tools add no accuracy for this model.
+- **For `grok`, the code evidence check is what keeps it safe.**
+  - Alone, Grok answers 19 of the 60 unanswerable questions. All are direction questions where the tables are missing (34 of the 57 answers over 3 runs) or incomplete (23).
+  - It answers "positive" every time, reasoning that nothing says the effect is negative.
+  - It also gets about 7 of the 15 numeric questions wrong. Per run, 1.7 of these are within 0.01, but the tolerance is 0.001.
+- **Grok's misreadings come from the R2 parse step.** Grok reads the question type right 150/150 alone, against 127 in R2. In D0 it sees the tables when it reads the question, while the R2 parse step sees only the question and the graph.
+
+Limits:
+- The holdout graphs have 3–4 binary variables, so the arithmetic is short. The tools may matter more on larger graphs.
+- `luna-strict` is a reasoning model (`reasoning_effort: low`); `grok` is not.
+- The two `luna-strict` format errors are one invalid query (`from_value` equal to `to_value`) and one reply that hit the output limit.
