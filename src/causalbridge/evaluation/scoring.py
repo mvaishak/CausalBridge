@@ -155,6 +155,51 @@ def score_pilot(rows, evaluator, mappings, *, expected_conditions=PILOT_CONDITIO
     return results
 
 
+def score_controlled(rows):
+    """Unweighted scheduled-case yields; justified abstention is reported separately.
+
+    Reference is already mapped to A/B by the private selection receipt.
+    Failures never earn abstention credit. Unscored stress rows must be excluded
+    by the caller and reported separately.
+    """
+    counts = dict(
+        correct_count=0,
+        wrong_count=0,
+        abstention_count=0,
+        correct_abstention_count=0,
+        failure_count=0,
+    )
+    for row in rows:
+        ref, direction, failed = row["reference"], row["direction"], row["failure"]
+        if ref not in {"A_to_B", "B_to_A", "no_direction"}:
+            raise ValueError("Invalid controlled reference")
+        if direction not in {None, "A_to_B", "B_to_A"} or type(failed) is not bool:
+            raise ValueError("Invalid controlled prediction")
+        if failed:
+            if direction is not None:
+                raise ValueError("Failed prediction cannot release an arrow")
+            counts["failure_count"] += 1
+        elif direction is None:
+            counts["abstention_count"] += 1
+            counts["correct_abstention_count"] += ref == "no_direction"
+        elif direction == ref:
+            counts["correct_count"] += 1
+        else:
+            counts["wrong_count"] += 1
+    n = len(rows)
+    correct, wrong = counts["correct_count"], counts["wrong_count"]
+    released = correct + wrong
+    return dict(
+        case_count=n,
+        **counts,
+        coverage=released / n if n else None,
+        correct_yield=correct / n if n else None,
+        wrong_yield=wrong / n if n else None,
+        selective_accuracy=correct / released if released else None,
+        justified_decision_yield=(correct + counts["correct_abstention_count"]) / n if n else None,
+    )
+
+
 def main():
     import argparse
     import json

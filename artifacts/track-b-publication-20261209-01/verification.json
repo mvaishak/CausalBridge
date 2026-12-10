@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-09",
+  "base": "0d9b614173bb05b7d622e1495f6f6d81a1169722",
+  "candidate_tree": "1077727424386acbd4538b6733f01e7eaf6419ac",
+  "archive_sha256": "f2900f063c363e37e05e88fdcfffb55e85a527b713e83dcf27fa53c9c801c533",
+  "published_files": 1667,
+  "unchanged_original_files": 1449,
+  "ciphertext_only_changes": 216,
+  "independent_scientific_projection_comparison": "pass",
+  "original_local_artifacts_unchanged": true,
+  "clean_export_replay": {
+    "baseline_verification": {
+      "frozen_files": 886,
+      "source_files": 81,
+      "requests": 196,
+      "cases": 98,
+      "freeze_sha256": "887601be96df66de2bc8c64a89180ca231adb219baa29fd07e67a7d7ab97d3e9"
+    },
+    "archived_source_files": 81,
+    "baseline_response_cells": 196,
+    "routing_case_rows": 98,
+    "checker_unique_checks": 113,
+    "baseline_reproduced": true,
+    "routing_reproduced": true,
+    "checker_outputs_byte_identical": true,
+    "new_api_calls": 0,
+    "new_anm_fits": 0,
+    "new_diagnostics": 0,
+    "redacted_response_files": 216,
+    "identity_scope": "Unchanged bytes verified directly; omitted ciphertext identities use the publication ledger."
+  },
+  "offline_tests": {
+    "passed": 149,
+    "excluded_fit_producing": 3,
+    "network_and_fit_guards": true
+  },
+  "ruff_lint": "pass on clean export",
+  "ruff_format": "358 files already formatted",
+  "recursive_publication_scan": {
+    "files": 1646,
+    "findings": 0
+  },
+  "track_a_implementation_modified": false,
+  "new_experiments": 0,
+  "direct_push_to_integration": false,
+  "merge_authorized": false
+}

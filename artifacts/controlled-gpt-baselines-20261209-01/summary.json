@@ -1,0 +1,20 @@
+{
+  "verification": {
+    "frozen_files": 886,
+    "source_files": 81,
+    "requests": 196,
+    "cases": 98,
+    "freeze_sha256": "887601be96df66de2bc8c64a89180ca231adb219baa29fd07e67a7d7ab97d3e9"
+  },
+  "total_calls": 196,
+  "new_calls": 176,
+  "cases": 98,
+  "scored_cases": 96,
+  "stress_cases": 2,
+  "failures": 6,
+  "total_charge_usd": 0.1324184,
+  "invoice_verified": false,
+  "input_tokens": 289868,
+  "output_tokens": 49984,
+  "reasoning_tokens": 26188
+}

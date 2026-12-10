@@ -1,0 +1,16 @@
+{
+  "version": "track-b-publication-v1",
+  "archive": "run-records.tar.gz",
+  "sha256": "f2900f063c363e37e05e88fdcfffb55e85a527b713e83dcf27fa53c9c801c533",
+  "size_bytes": 5112971,
+  "file_count": 1667,
+  "roots": [
+    "artifacts/controlled-gpt-baselines-20261209-01",
+    "artifacts/controlled-gpt-pilot-20261208-01",
+    "artifacts/cached-reliability-routing-20261209-01",
+    "artifacts/checker-gpt-replay-20261209-01",
+    "artifacts/track-b-final-consolidation-20261209-01"
+  ],
+  "redacted_response_files": 216,
+  "note": "Only provider-encrypted fields omitted; originals and scientific configurations unchanged."
+}

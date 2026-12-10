@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-09",
+  "scientific_table_and_artifact_integrity": "pass",
+  "metric_rows_checked": 35,
+  "local_document_links_checked": 8,
+  "original_manifest_entries_verified": {
+    "controlled-gpt-baselines-20261209-01": 1395,
+    "cached-reliability-routing-20261209-01": 17,
+    "checker-gpt-replay-20261209-01": 12,
+    "controlled-gpt-pilot-20261208-01": 227
+  },
+  "archived_source_snapshots_verified": 81,
+  "current_checkout_baseline_verifier": "blocked by frozen-source drift",
+  "drifted_source_files": [
+    "src/causalbridge/cli.py",
+    "src/causalbridge/llm/api_client.py",
+    "src/causalbridge/llm/parser.py",
+    "src/causalbridge/llm/tool_planner.py",
+    "src/causalbridge/pipeline.py"
+  ],
+  "new_inference_calls": 0,
+  "new_scientific_fits": 0,
+  "new_policy_diagnostics": 0,
+  "software_tests": "144 passed; three fit-producing tests excluded; sockets and ANM execution prohibited",
+  "lint": "nine relevant files pass",
+  "format": "nine relevant files pass",
+  "git_diff_check": "pass",
+  "implementations_modified_by_consolidation": false,
+  "committed": false,
+  "pushed": false,
+  "publication_readiness": "not ready as-is; derivative packaging, explicit scope selection and isolated frozen-source clean-checkout verification pending"
+}

@@ -1,0 +1,26 @@
+{
+  "candidate_files_scanned": 2189,
+  "pattern_findings_count": 18,
+  "finding_locations": [
+    "artifacts/controlled-gpt-baselines-20261209-01.tar.gz!controlled-gpt-baselines-20261209-01/provider-native/attempt-153.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01.tar.gz!controlled-gpt-baselines-20261209-01/provider-native/attempt-163.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01.tar.gz!controlled-gpt-baselines-20261209-01/provider-native/attempt-184.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01.tar.gz!controlled-gpt-baselines-20261209-01/provider-native/attempt-194.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01.tar.gz!controlled-gpt-baselines-20261209-01/provider-native/attempt-30.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01.tar.gz!controlled-gpt-baselines-20261209-01/provider-native/attempt-56.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01/provider-native/attempt-153.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01/provider-native/attempt-163.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01/provider-native/attempt-184.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01/provider-native/attempt-194.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01/provider-native/attempt-30.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/controlled-gpt-baselines-20261209-01/provider-native/attempt-56.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/cross-model-gpt-5.6-luna-pilot-20261208-134408/provider-native/attempt-14.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/hosted-cue-cohort-20261208-135324/provider-native/attempt-14.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/hosted-cue-cohort-20261208-135324/provider-native/reused-12b18f2b165f2b74caec4fd6b0fc73378eaac88f7fb96c0498539890a676c0bf.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/hosted-evidence-ablation-20261208-140226/provider-native/attempt-08.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/hosted-evidence-ablation-20261208-140226/provider-native/reused-12b18f2b165f2b74caec4fd6b0fc73378eaac88f7fb96c0498539890a676c0bf.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}",
+    "artifacts/hosted-evidence-ablation-20261208-140226/provider-native/reused-513f6a717a97d1640ebc795fd9f9af5428591a882d3110631b4ba3f656474a28.json: matches sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}"
+  ],
+  "classification": "Inspected matches are in provider-encrypted reasoning payloads; no demonstrated credential exposure. Preserve originals; use separate publication derivatives.",
+  "tracked_scan": "1611 tracked files; zero findings"
+}

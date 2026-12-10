@@ -1,0 +1,32 @@
+[
+  {
+    "configuration": "cached_routing",
+    "case_id": "D2049",
+    "name": "S010-d5",
+    "stratum": "synthetic_direction",
+    "scored": true,
+    "reference": "A_to_B",
+    "source_group": "S010",
+    "selected_arm": "E3",
+    "trial_id": "D2049-E3",
+    "source_prediction": "artifacts/controlled-gpt-baselines-20261209-01/predictions/D2049-E3.json",
+    "source_prediction_sha256": "6c6492247a6a0555d5da20a16b816475a34225e96fb2c9b6a7dd5df83996fa0f",
+    "native_response_path": "artifacts/controlled-gpt-baselines-20261209-01/provider-native/attempt-99.json",
+    "native_response_sha256": "7b03b27dc2341ca94a96b10c88d7ee57e1a9f774a77c2fce3dc0cd78ce8bf75f",
+    "response_id": "resp_0840838a2855b3c2006b19e9b90e9087d0bc0928dd879252b2",
+    "run_id": "76c55c5f328c422f8631cb105c453ee3",
+    "prompt_digest": "sha256:8ebb3cad85fc60799ef467a617f12269d82bf4e47f0bd218fd7d371ed1dddc96",
+    "package_digest": "sha256:14f3a6c6cf68d1771eda8995ad394bc0af511e713d6d11d2fac21a66cd015ce7",
+    "upstream_failure_stage": null,
+    "before_direction": "A_to_B",
+    "after_direction": null,
+    "before_state": "correct",
+    "after_state": "checker_withheld",
+    "checker_status": "fail",
+    "checker_reason_codes": [
+      "statistic_unavailable"
+    ],
+    "claim_count": 3,
+    "incremental_suppression": true
+  }
+]
