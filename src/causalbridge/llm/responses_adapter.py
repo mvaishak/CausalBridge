@@ -15,6 +15,11 @@ from causalbridge.llm.api_client import APIRequestError, redact
 
 INPUT_USD_PER_MTOK = 0.20
 OUTPUT_USD_PER_MTOK = 1.20
+CACHED_INPUT_USD_PER_MTOK = 0.02
+CACHE_WRITE_30M_USD_PER_MTOK = 0.25
+CACHE_WRITE_12H_USD_PER_MTOK = 0.50
+# Pre-flight estimates charge every input byte at the highest input-category rate.
+MAX_INPUT_USD_PER_MTOK = CACHE_WRITE_12H_USD_PER_MTOK
 
 
 class BudgetExceeded(RuntimeError):
@@ -59,9 +64,9 @@ def responses_usage_cost(usage: dict) -> float:
     regular = inp - cached - written
     return (
         regular * INPUT_USD_PER_MTOK
-        + cached * 0.02
-        + short * 0.25
-        + long * 0.50
+        + cached * CACHED_INPUT_USD_PER_MTOK
+        + short * CACHE_WRITE_30M_USD_PER_MTOK
+        + long * CACHE_WRITE_12H_USD_PER_MTOK
         + out * OUTPUT_USD_PER_MTOK
     ) / 1_000_000
 
@@ -110,7 +115,7 @@ class ResponsesAdapter:
             raise APIRequestError("missing_api_key")
         body = self.payload(frozen, self.model, self.reasoning_effort)
         reserve = (
-            (len(json.dumps(body).encode("utf-8")) + 512) * 0.50
+            (len(json.dumps(body).encode("utf-8")) + 512) * MAX_INPUT_USD_PER_MTOK
             + body["max_output_tokens"] * OUTPUT_USD_PER_MTOK
         ) / 1_000_000
         if self._blocked or self.spent_usd + reserve > self.budget_usd:

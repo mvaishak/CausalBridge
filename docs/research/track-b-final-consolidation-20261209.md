@@ -73,7 +73,7 @@ Correct/wrong yield divides released correct/wrong arrows by all scheduled categ
 
 E3→E4 on synthetic directions changes correct yield 15%→55%, wrong yield 7.5%→32.5%, coverage 22.5%→87.5% and selective accuracy 66.7%→62.9%. These are 16 extra correct and ten extra wrong releases. Synthetic control violations rise 0→10. On Sachs, correct/wrong counts rise 0/1→2/7; coverage rises 7.1%→64.3%, while selective accuracy rises 0%→22.2% from a one-answer E3 denominator.
 
-Chambers shows the opposite utility effect: correct answers fall 8→2, wrong answers stay zero, correct yield/coverage fall 72.7%→18.2%, and one E4 response fails binding. Six correct E3 judgments become E4 abstentions where ANM abstains. E4 never reverses a wrong ANM arrow into a correct one. Its synthetic adoption rates are similar for correct and wrong ANM arrows, 22/24 versus 13/14. Access to the card changes behavior but doesn't demonstrate selective appraisal of causal support.
+Chambers shows the opposite utility effect: correct answers fall 8→2, wrong answers stay zero, correct yield/coverage fall 72.7%→18.2%, and one E4 response fails binding. That response (D4001) gave the correct direction but miscopied the 64-character package digest it had to echo; all six baseline binding failures are digest-copy errors, and the other five were abstentions. Six correct E3 judgments become E4 abstentions where ANM abstains. E4 never reverses a wrong ANM arrow into a correct one. Its synthetic adoption rates are similar for correct and wrong ANM arrows, 22/24 versus 13/14. Access to the card changes behavior but doesn't demonstrate selective appraisal of causal support.
 
 ### Incremental evidence screening
 
