@@ -1,0 +1,61 @@
+--- v2/main.tex
++++ v3/main.tex
+@@ -42,9 +42,11 @@
+ }
+ 
+ \begin{abstract}
+-A causal calculator can give the right number for the wrong question. We asked whether giving a language model causal tools and code checks makes its answers more trustworthy. On 150 questions about small, known graphs, the tool pipeline released no answers to the 60 questions with insufficient evidence. The primary OpenAI Luna setup averaged 68.3 correct and 0.7 wrong releases out of 90 answerable questions. Across all 150 questions, 25.7 responses per run failed the required format. In exploratory comparisons, Luna answered about as many questions correctly with strict formatting and tools as it did alone. Grok alone answered 19 unanswerable questions per run.
++People increasingly ask language models (LLMs) questions about cause and effect, such as whether changing one variable will increase or decrease another. A confident wrong answer can have real consequences. We built CausalBridge to test whether a causal calculator and code-based evidence checks make these answers more trustworthy. We measure correct answers, wrong answers and abstentions when evidence is insufficient.
+ 
+-We also tested direction judgments on synthetic and real variable pairs. On 40 synthetic pairs, giving Luna an additive noise model's estimate raised correct arrows from 6 to 22 and wrong arrows from 3 to 13. On a physical dataset, six previously correct answers became abstentions. Screening the estimates reduced some errors at a cost in correct answers. The citation checker caught an unavailable statistic but prevented no wrong direction in the Luna replay. A model can cite a genuine tool result accurately even when the result points the wrong way.
++Track A evaluated 150 questions about known graphs, including 60 with insufficient evidence. No tool configuration released answers to those 60 questions. The primary Luna configuration averaged 68.3 correct and 0.7 wrong releases out of 90 answerable questions, with 25.7 format failures across all 150. In exploratory strict-format and model-alone comparisons, Luna achieved comparable results with and without tools. Grok alone released answers to 19 unanswerable questions per run.
++
++Track B evaluated direction judgments on synthetic and real variable pairs. On 40 synthetic directional pairs, adding additive noise model (ANM) evidence increased correct arrows from 6 to 22 and wrong arrows from 3 to 13. Screening reduced some errors at a cost in correct answers. Citation verification prevented no wrong directions in the Luna replay. Accurate evidence citations do not establish that a causal conclusion is correct.
+ \end{abstract}
+ \maketitle
+ \pagestyle{plain}
+@@ -76,7 +78,7 @@
+ \end{tabular}
+ \end{table}
+ 
+-\textbf{Which way does the arrow point?} Sometimes we have only two measured variables and no graph. One standard method for this is the additive noise model (ANM)~\cite{hoyer2009anm,peters2014anm}. ANM tries to predict Y from X and checks whether the leftover error looks unrelated to X. Then it tries the other direction. It picks the direction with the ``cleaner'' leftover. For altitude and temperature, the idea is that temperature is predicted well from altitude with clean leftovers, but not the reverse. An arrow can also match the reference by chance. The T\"ubingen pairs, the Sachs protein data~\cite{sachs2005} and Causal Chambers~\cite{gamella2025chambers} give reference directions for testing it.
++\textbf{Which way does the arrow point?} Sometimes we have only two measured variables and no graph. One standard method for this is the additive noise model (ANM)~\cite{hoyer2009anm,peters2014anm}. ANM tries to predict Y from X and checks whether the leftover error looks unrelated to X. Then it tries the other direction. It picks the direction with the ``cleaner'' leftover. For altitude and temperature, the idea is that temperature is predicted well from altitude with clean leftovers, but not the reverse. An arrow can also match the reference by chance. The T\"ubingen pairs~\cite{tuebingen,mooij2016pairs}, the Sachs protein data~\cite{sachs2005} and Causal Chambers~\cite{gamella2025chambers} give reference directions for testing it.
+ 
+ \textbf{LLMs and causality.} LLMs can draw on familiar cause--effect relationships when a question names the variables~\cite{kiciman2023causal}. They struggle when they must follow formal causal rules~\cite{jin2023cladder} or tell correlation from causation~\cite{jin2024corr2cause}. Giving models tools such as calculators can fix arithmetic mistakes~\cite{schick2023toolformer}. Our question is practical, following the course's focus on testing one concrete trust claim~\cite{dsc261}: does adding a causal calculator and a code check reduce \emph{wrong} answers without losing \emph{right} ones?
+ 
+@@ -90,7 +92,7 @@
+ 
+ \textbf{Limits of the comparison.} The graph questions share 30 small graphs. Repeated calls show variation on those same questions. The rewordings lacked the planned independent review. Strict formatting, the second reader and the model-alone baseline were post-freeze additions. Provider, model, reasoning mode and prompts differ across comparisons, which prevents attributing the differences to model strength.
+ 
+-We had seen the T\"ubingen labels, and some synthetic pairs were revised after inspecting ANM results. Track B used one response per pair and condition, with shared data sources and reused responses across comparisons. Sachs references include indirect relationships, and pairs from the same physical apparatus share measurements. The screening trade-off needs testing on independently chosen pairs.
++We had seen the T\"ubingen labels, and some synthetic pairs were revised after inspecting ANM results. Track B used one response per pair and condition, with shared data sources and reused responses across comparisons. Sachs references include indirect relationships, and pairs from the same physical apparatus share measurements. The screening trade-off needs testing on independently chosen pairs. Reference directions in real datasets can themselves be uncertain or incorrect, so agreement with a reference does not necessarily establish the true causal direction~\cite{mooij2016pairs}.
+ 
+ \section{Conclusion}
+ 
+--- v2/methods.tex
++++ v3/methods.tex
+@@ -56,4 +56,4 @@
+ 
+ \textbf{Track B data.} An initial comparison used 17 T\"ubingen pairs from seven sources, with local Qwen3:8b and hosted Luna and Grok configurations. We later compared Luna with and without the ANM card using one response per pair and condition. The 98 scheduled cases comprised 40 synthetic pairs with known arrows, 30 synthetic controls requiring abstention, 14 physical Causal Chambers pairs and 14 Sachs protein pairs. Chambers contributed 11 reference arrows, one independently assigned control and two stress pairs without a defensible reference label. All 98 entered the study and 96 were score-eligible. E3 had two failed responses and E4 had four, each returning an invalid package identity after receiving its inputs. An arrow on a control counts as a violation. A failed response stays in its category denominator without abstention credit.
+ 
+-\textbf{Reproducibility.} The companion verification record gives the frozen manifest and answer-key hashes, scoring commands and archive locations. The \href{https://github.com/mvaishak/CausalBridge/tree/53b51580509fff33d906cf6acfcaaecfc881a7c7}{\underline{pinned repository snapshot}} contains the implementation and saved traces. The oracle-assisted diagnostic uses the key's query fields. Ordinary model inputs omit all answer labels.
++\textbf{Reproducibility.} The companion \href{https://github.com/mvaishak/CausalBridge/blob/ea2c7c23c3afc80107570fa08c2de524230c569c/final-report/v2/verification-and-revisions.md}{\underline{verification record}} gives the frozen manifest and answer-key hashes, scoring commands and archive locations. The \href{https://github.com/mvaishak/CausalBridge/blob/ea2c7c23c3afc80107570fa08c2de524230c569c/final-report/v2/track-a-outcomes.md}{\underline{supplementary results table}} reports outcomes for each repeated run. The \href{https://github.com/mvaishak/CausalBridge/tree/53b51580509fff33d906cf6acfcaaecfc881a7c7}{\underline{pinned repository snapshot}} contains the implementation and saved traces. The oracle-assisted diagnostic uses the key's query fields. Ordinary model inputs omit all answer labels.
+--- v2/results-b.tex
++++ v3/results-b.tex
+@@ -48,7 +48,7 @@
+ 
+ \begin{table}[t]
+ \centering
+-\caption{Luna study, same 98 cases per configuration. Direction cells give right / wrong / abstained / checker-withheld / failed. The synthetic control column gives violating arrows / abstained / failed. All configurations abstained on the additional Chambers control. Two further Chambers cases had no scoring label.}
++\caption{Luna study, same 98 cases per configuration. Direction columns use R/W/A/H/F for right, wrong, abstained, checker-withheld and failed. Controls use V/A/F for violating arrows, abstained and failed. All configurations abstained on the additional Chambers control. Two further Chambers cases had no scoring label.}
+ \label{tab:trackB}
+ \setlength{\tabcolsep}{2.3pt}
+ \footnotesize
+@@ -58,6 +58,7 @@
+ \cmidrule(lr){2-4}
+  & Synthetic & Chambers & Sachs & Synthetic \\
+  & (40) & (11) & (14) & (30) \\
++ & R/W/A/H/F & R/W/A/H/F & R/W/A/H/F & V/A/F \\
+ \midrule
+ % BEGIN roster rows
+ ANM & 24/14/2/0/0 & 3/0/8/0/0 & 2/7/5/0/0 & 11/19/0 \\

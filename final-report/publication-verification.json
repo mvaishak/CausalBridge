@@ -1,0 +1,14 @@
+{
+  "independent_builds": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "v3_pages": 5,
+  "all_v3_pages_visually_inspected": true,
+  "v1_v2_original_pdfs_byte_preserved": true,
+  "numerical_table_blocks_unchanged": true,
+  "supplement_links_embedded": true,
+  "unchanged_manuscript_files_verified": true,
+  "new_experiments": 0
+}
