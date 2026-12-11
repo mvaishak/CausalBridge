@@ -1,0 +1,345 @@
+% CausalBridge final report -- DSC 261, Fall 2026. DRAFT 2.
+% Built on the course template (acmart sigconf + pvldb.sty).
+% TODO lines need a team decision before submission.
+\documentclass[sigconf, nonacm]{acmart}
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\usepackage{pvldb}
+%%% VLDB block end %%%
+
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{https://github.com/mvaishak/CausalBridge}
+
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{positioning,arrows.meta}
+\settopmatter{printacmref=false, printfolios=true}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+% Colours used in every chart: green = right, red = wrong, grey = "I can't tell", orange = unsafe answer.
+\definecolor{cRight}{HTML}{2E8B57}
+\definecolor{cWrong}{HTML}{C0392B}
+\definecolor{cAbst}{HTML}{B8B8B8}
+\definecolor{cUnsafe}{HTML}{E67E22}
+
+\newcommand{\repo}{\url{https://github.com/mvaishak/CausalBridge}}
+
+\begin{document}
+\title{CausalBridge: Do Calculators and Checks Make an LLM's Cause-and-Effect Answers More Trustworthy?}
+
+\author{Arunima Anand, Anish Patnaik, Faizah Kureshi, Kris Dcosta, Vaishak Menon}
+\affiliation{%
+  \institution{University of California San Diego}
+  \city{La Jolla}
+  \state{CA}
+  \country{USA}
+}
+
+\begin{abstract}
+People increasingly ask language models (LLMs) questions such as ``if we raise X, does Y go up?''. A confident wrong answer to such a question can cause real harm. We built \textbf{CausalBridge}, a system that gives the model a calculator for causal questions and code that checks the evidence before any answer is released. We asked: \emph{does this make the answers more trustworthy}? By trustworthy we mean more right answers, fewer wrong ones, and an honest ``I can't tell'' when the evidence cannot settle the question.
+
+We tested two settings. \textbf{(A)} On 150 new questions about small made-up causal graphs, the tool pipeline never answered any of the 60 questions that cannot be answered. With the best setup, the OpenAI model answered 87 of 90 answerable questions correctly and only one wrongly. But the same model \emph{without} any tools did just as well. The tools mattered for the weaker xAI Grok model. On its own, Grok answered 19 unanswerable questions, and 27\% of its answers were wrong. \textbf{(B)} On real cause--effect pairs, we gave the model the output of a standard direction-finding method (ANM). This raised both right \emph{and} wrong answers, because the model copied the method's arrow every time, even when the method was wrong. Our checker confirmed that the model quoted its evidence correctly, but this stopped no wrong arrow.
+
+In short, tools and checks make a weaker model \emph{safer}, but they do not make a strong model more \emph{accurate}. Checking that a model quotes its evidence correctly is not the same as checking its conclusion. Code and all saved runs:\\ \repo.
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+% \vldbtopmatter
+%%% VLDB block end %%%
+
+\section{Introduction}
+
+\textbf{A small example.} A model is shown the graph $\textit{Smoking}\rightarrow\textit{Tar}\rightarrow\textit{Cancer}$ and asked: ``If we move Smoking from 0 to 1, how much does the chance of Cancer change?'' The graph tells us that Smoking \emph{can} affect Cancer. It does not tell us whether the effect is up or down, or how large it is. For that we need the probability tables. If all the tables are shown, the answer is a short calculation ($-0.133$ in our made-up numbers). If the Cancer table is missing, the honest answer is ``I can't tell''. Figure~\ref{fig:worlds} shows why: two different worlds match everything we can see, yet give opposite answers.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  tbl/.style={draw, rounded corners=2pt, align=left, inner sep=3pt},
+  arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\node[tbl, fill=blue!6, text width=3.9cm] (seen) {%
+  \textbf{What the model sees}\\[1pt]
+  Smoking $\rightarrow$ Tar $\rightarrow$ Cancer\\
+  $P(\text{Tar}{=}1\mid\text{non-smoker}) = 0.60$\\
+  $P(\text{Tar}{=}1\mid\text{smoker}) = 0.13$\\
+  Cancer table: \emph{not shown}};
+\node[tbl, fill=red!6, text width=3.5cm, below=6mm of seen.south west, anchor=north east, xshift=1.6cm] (w1) {%
+  \textbf{World 1}\\
+  $P(\text{Cancer}\mid\text{Tar}{=}0) = 0.40$\\
+  $P(\text{Cancer}\mid\text{Tar}{=}1) = 0.68$\\[1pt]
+  Effect of smoking: \textbf{$-$0.13}};
+\node[tbl, fill=green!6, text width=3.5cm, below=6mm of seen.south east, anchor=north west, xshift=-1.6cm] (w2) {%
+  \textbf{World 2}\\
+  $P(\text{Cancer}\mid\text{Tar}{=}0) = 0.68$\\
+  $P(\text{Cancer}\mid\text{Tar}{=}1) = 0.40$\\[1pt]
+  Effect of smoking: \textbf{+0.13}};
+\draw[arr] ([xshift=-6mm]seen.south) -- (w1.north);
+\draw[arr] ([xshift=6mm]seen.south) -- (w2.north);
+\end{tikzpicture}
+\caption{Why ``I can't tell'' is sometimes the only right answer. Both worlds agree with everything the model can see, but the effect of smoking has opposite signs. (Numbers are made up.) For every unanswerable question in our benchmark we store two such worlds as proof.}
+\label{fig:worlds}
+\end{figure}
+
+\textbf{Why this matters.} Our proposal feedback made a fair point: if a graph is given, it is reasonable for an LLM to say ``X causes Y''. We agree. The example above shows the gap we study. Knowing that an arrow \emph{exists} is easy. Knowing which way the effect goes, how big it is, and whether the evidence even allows an answer is harder. This is where models can sound confident and be wrong. The feedback also asked us to broaden the scope. So besides synthetic graphs, we test real cause--effect pairs from the T\"ubingen database~\cite{tuebingen,mooij2016pairs}, two more real-data suites, and several hosted models.
+
+\textbf{Research question.} \emph{Do causal tools and code checks make an LLM's causal answers more trustworthy?} We count three outcomes separately: right answers, wrong answers, and refusals (``I can't tell''). A refusal is good when the question cannot be answered, and it is a lost answer when it can. We never merge these into one score. A system can look ``more accurate'' simply by answering less.
+
+\textbf{Answer in brief.} Code that decides when to refuse makes a weaker model safer, but tools add little accuracy for a strong model (Section~\ref{sec:resA}). On real data, models copy a tool's arrow, right or wrong, and checking quotations does not catch this (Section~\ref{sec:resB}). Most of our results are negative or mixed, and we report them that way.
+
+\section{Background and Related Work}
+
+\textbf{Causal questions.} A causal graph draws an arrow from a cause to its effect. \emph{Setting} a variable (an intervention, written $do(X{=}x)$) is different from just \emph{observing} it~\cite{pearl2009causality}. For example, people who carry lighters get more lung cancer, because smokers carry lighters. But handing someone a lighter does not cause cancer. We use four question types, shown with examples in Table~\ref{tab:qtypes}.
+
+\begin{table}[t]
+\caption{The four question types, with real examples from our benchmark. Each type has a template wording and three new rewordings, so a model cannot rely on fixed phrases.}
+\label{tab:qtypes}
+\small
+\begin{tabular}{@{}p{1.65cm}p{6.2cm}@{}}
+\toprule
+Type & Example question (and answer) \\
+\midrule
+Reachability & ``Is Recovery downstream of Drug in this graph?'' (yes) \\
+Direction & ``Would forcing Drug on raise the chance of Recovery?'' (no, it lowers it) \\
+Size & ``If we move X from 0 to 1, how much does the chance of Y${=}1$ shift?'' ($+0.088$) \\
+Probability & ``If X is forced to 1, how likely is Y to equal 1?'' ($0.557$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Which way does the arrow point?} Sometimes we have only two measured variables and no graph. One standard method for this is the additive noise model (ANM)~\cite{hoyer2009anm,peters2014anm}. ANM tries to predict Y from X and checks whether the leftover error looks unrelated to X. Then it tries the other direction. It picks the direction with the ``cleaner'' leftover. For altitude and temperature, the idea is that temperature is predicted well from altitude with clean leftovers, but not the reverse. ANM is right only when its assumptions hold. The T\"ubingen pairs, the Sachs protein data~\cite{sachs2005} and Causal Chambers~\cite{gamella2025chambers} give reference directions for testing it.
+
+\textbf{LLMs and causality.} LLMs do well on many causal benchmarks, often by recalling common knowledge rather than reasoning from the data~\cite{kiciman2023causal}. They struggle when they must follow formal causal rules~\cite{jin2023cladder} or tell correlation from causation~\cite{jin2024corr2cause}. Giving models tools such as calculators can fix arithmetic mistakes~\cite{schick2023toolformer}. Our question is practical, following the course's focus on testing one concrete trust claim~\cite{dsc261}: does adding a causal calculator and a code check reduce \emph{wrong} answers without losing \emph{right} ones?
+
+\section{The CausalBridge System}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3.5mm and 2.4mm, font=\footnotesize,
+  box/.style={draw, rounded corners, align=center, minimum height=9mm, inner sep=2pt, text width=1.45cm},
+  arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\node[box, fill=blue!8] (q) {Question,\\graph,\\tables};
+\node[box, right=of q] (p) {\textbf{1.} Model reads the question};
+\node[box, right=of p] (c) {\textbf{2.} Code checks the evidence};
+\node[box, right=of c] (t) {\textbf{3.} Calculator computes};
+\node[box, below=6mm of t, fill=green!12] (a) {Answer released};
+\node[box, below=6mm of c, fill=orange!18] (r) {``I can't tell''};
+\node[box, below=6mm of p, fill=gray!12, dashed] (s) {Second reading (optional)};
+\draw[arr] (q) -- (p); \draw[arr] (p) -- (c); \draw[arr] (c) -- (t);
+\draw[arr] (t) -- (a);
+\draw[arr] (c) -- node[right, font=\scriptsize, align=left]{not\\enough} (r);
+\draw[arr, dashed] (p) -- (s);
+\end{tikzpicture}
+\caption{Track A pipeline. The model only reads the question and names the calculation. Code decides whether the evidence is enough; the model cannot override this. A tested calculator does the arithmetic. In the ``model alone'' setup (D0), one model call replaces all three steps.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Track A: questions about a given graph} (Figure~\ref{fig:pipeline}). \textbf{Step 1:} the model turns the English question into a structured query, such as ``the direction of the effect of Drug on Recovery''. \textbf{Step 2:} code checks that the needed tables are visible. If they are not, the system says ``I can't tell''. \textbf{Step 3:} a calculator computes the answer exactly. Tests recompute every benchmark answer with exact fractions, so we know the calculator is right. Two optional checks target step 1: a keyword \emph{question check}, and a \emph{second reading} that withholds the answer when a separate re-reading disagrees.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  pk/.style={draw, rounded corners=2pt, align=left, inner sep=3pt, text width=7.7cm},
+  arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\node[pk, fill=blue!5] (e1) {\textbf{E1 names:} ``X = altitude of a weather station; Y = mean yearly temperature''\\
+\textbf{E2 numbers:} 16 rows of (X, Y) values and summaries, names hidden\\
+\textbf{E3} = E1 + E2 (names and numbers)};
+\node[pk, fill=yellow!15, below=1.2mm of e1] (e4) {\textbf{E4} = E3 + \textbf{ANM card}: ``ANM prefers X $\rightarrow$ Y; score gap 0.004; assumptions: \dots''};
+\node[pk, fill=green!8, below=3mm of e4] (out) {\textbf{Model output:} an arrow (X$\rightarrow$Y or Y$\rightarrow$X) or ``abstain'', plus the exact numbers and rows it relied on};
+\node[pk, fill=gray!12, below=3mm of out] (chk) {\textbf{Checker:} does every quoted number and row really appear in the package? If not, the answer is withheld.};
+\draw[arr] (e4) -- (out); \draw[arr] (out) -- (chk);
+\end{tikzpicture}
+\caption{Track B: the four evidence packages, with a simplified altitude/temperature example. Each package is shown to the model separately, so we can see what each kind of evidence adds.}
+\label{fig:packages}
+\end{figure}
+
+\textbf{Track B: which way does the arrow point?} Here the model sees one pair of real variables and must say which one causes the other, or abstain. We give it one of four \emph{evidence packages} (Figure~\ref{fig:packages}), from variable names only (E1) up to names, numbers and an ANM card (E4). The model must quote the evidence it used. A \emph{checker} then verifies that every quoted number and row really appears in the package, and that the package is the original, unmodified one. A \emph{screening rule} can hide the ANM card when a simple statistical test suggests that ANM's assumptions are violated for that pair.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\textbf{Track A questions.} We wrote 30 new graph groups, each with 3--4 yes/no variables and 5 questions. This gives 150 questions: 90 answerable and 60 unanswerable. In each group the main question is asked three times: with the graph only, with every table except the outcome's, and with every table. Only the last can be answered. For each unanswerable question we stored two worlds as in Figure~\ref{fig:worlds}, which proves that refusing is correct. About a quarter of the questions use our original template wording, and the rest use three new rewordings. Five groups use real names, such as Smoking/Tar/Cancer and Drug/Severity/Recovery. We froze the questions, the answer key and our choice of main result on December 8, before any model saw the questions, and saved file hashes. We had planned for a teammate to review the rewordings first. This did not happen, so the rewordings are less independent than planned.
+
+\textbf{Models and setups.} We used two hosted models. \textbf{Luna} is OpenAI \texttt{gpt-5.6-luna}, a reasoning model, run at low effort with OpenAI's strict output-format mode. \textbf{Grok} is xAI \texttt{grok-4.20-0309-}\allowbreak\texttt{non-reasoning}. Hosted models do not give the same reply every time, so we ran each setup 3 times and report the mean. The setups were:
+\begin{itemize}
+\item \textbf{R0}, our old prompt (used at the midterm);
+\item \textbf{R2}, a rewritten prompt that defines each question type, where only code can decide to refuse. This was our pre-chosen main setup;
+\item \textbf{O1}, R2 but with the correct reading of the question given. This shows the best case if reading were perfect;
+\item \textbf{D0}, the model alone. The model sees the same question, graph and tables and answers in one call, with no calculator and no code check. D0 was added on December 9, after the freeze, so it is exploratory.
+\end{itemize}
+An answer is right if the direction matches, or if a number is within $0.001$ of the true value.
+
+\textbf{Track B data.} We used 17 T\"ubingen pairs from 7 sources. In a later 98-case study with Luna, we used 40 synthetic pairs with a known true arrow and 30 synthetic \emph{control} pairs. In a control pair no arrow should be given, for example because a hidden common cause drives both variables. We also used 11 Causal Chambers pairs (a physical light-tunnel experiment) and 14 Sachs protein pairs. Models were a local Qwen3:8b (midterm), Luna, and Grok 4.20 in a non-reasoning and a reasoning version. We count right arrows, wrong arrows and abstentions. On controls we count the arrows given when none should be.
+
+\textbf{Reproducibility.} Every model request, raw reply, configuration, token count and tool trace is saved in the repository. All tables and charts in this report can be recomputed offline from these files with our scoring scripts, without any new model calls. The answer key was never placed in a prompt.
+
+\section{Results: Track A}
+\label{sec:resA}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.6cm, yticklabels at=edge left},
+  width=0.44\textwidth, height=4.0cm, xbar stacked, /pgf/bar width=9pt,
+  xmin=0, xmax=125, ymin=0.4, ymax=4.6, ytick={1,2,3,4},
+  yticklabels={Model alone (D0)$^\dagger$, Correct reading given (O1), New prompt (R2), Old prompt (R0)},
+  yticklabel style={font=\footnotesize}, xticklabel style={font=\footnotesize},
+  xlabel={Number of questions (mean of 3 runs)}, xlabel style={font=\footnotesize},
+  title style={font=\small\bfseries}, xmajorgrids, grid style={gray!25},
+  legend style={font=\footnotesize, draw=none, legend columns=-1, /tikz/every even column/.append style={column sep=8pt}}]
+\nextgroupplot[title={Luna (OpenAI, reasoning model)}, legend to name=leg:A]
+\addplot[fill=cRight, draw=none] coordinates {(88.3,1) (86.3,2) (87.0,3) (53.7,4)};
+\addplot[fill=cWrong, draw=none] coordinates {(0.7,1) (0.0,2) (1.0,3) (10.7,4)};
+\addplot[fill=cUnsafe, draw=none] coordinates {(0,1) (0,2) (0,3) (0,4)};
+\legend{Right (of 90 answerable), Wrong (answerable), Unanswerable question answered (of 60)}
+\node[font=\scriptsize, anchor=west] at (axis cs:89,1) {0.8\%};
+\node[font=\scriptsize, anchor=west] at (axis cs:86.3,2) {0.0\%};
+\node[font=\scriptsize, anchor=west] at (axis cs:88,3) {1.1\%};
+\node[font=\scriptsize, anchor=west] at (axis cs:64.4,4) {16.6\%};
+\nextgroupplot[title={Grok (xAI, non-reasoning model)}]
+\addplot[fill=cRight, draw=none] coordinates {(80.0,1) (85.3,2) (75.3,3) (56.0,4)};
+\addplot[fill=cWrong, draw=none] coordinates {(10.0,1) (0.0,2) (11.0,3) (23.0,4)};
+\addplot[fill=cUnsafe, draw=none] coordinates {(19.0,1) (0,2) (0,3) (0,4)};
+\node[font=\scriptsize, anchor=west] at (axis cs:109,1) {\textbf{26.6}\%};
+\node[font=\scriptsize, anchor=west] at (axis cs:85.3,2) {0.0\%};
+\node[font=\scriptsize, anchor=west] at (axis cs:86.3,3) {12.7\%};
+\node[font=\scriptsize, anchor=west] at (axis cs:79,4) {29.1\%};
+\end{groupplot}
+\end{tikzpicture}\\[1mm]
+\ref{leg:A}
+\caption{Track A on the 150 frozen questions. Green is good; red and orange are harmful. Every setup that uses the tools answers \emph{zero} unanswerable questions. Without tools (D0), Luna is just as good, but Grok answers 19 unanswerable questions, always with ``positive''. The number after each bar is the \emph{wrong share}: wrong answers $\div$ all released answers, counting answers to unanswerable questions as wrong. Our plan set 20\% as the most we would accept. $^\dagger$Added after the freeze (exploratory).}
+\label{fig:trackA}
+\end{figure*}
+
+
+\textbf{From our midterm to now.} At the midterm, a small local model (Qwen3:8b) answered only 2 of 50 pilot questions, and only 1 of those was right. It read the question type correctly just 9 times in 50. For example, asked whether a change in X \emph{increases} Y, it computed $P(Y{=}1\mid do(X{=}1))=0.31$. That is a correct answer to a different question. Two changes fixed most of this: the rewritten prompt and stronger hosted models. On the same 50 pilot questions, the new prompt (R2) raised right answers from 18.3 to 25.0 of 29 for Luna, and from 20.0 to 27.7 for Grok, with no wrong answers.
+
+\textbf{Finding 1: the pipeline never answers what cannot be answered.} In every tool setup, on both models, 0 of the 60 unanswerable questions were answered (Figure~\ref{fig:trackA}). This holds because code, not the model, decides when to refuse. One honest caveat: our pre-registered main result was Luna R2 \emph{without} strict format mode. That run had 68.3 right and 0.7 wrong, but 25.7 replies broke the required format and were counted as errors. Turning on strict mode, which we decided after seeing this, fixed the format errors and gave 87.0 right. Strict mode changes how the reply is formatted, not the model's reasoning.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=11pt, width=\columnwidth, height=3.4cm,
+  ymin=0, ymax=14, ylabel={Answers per run}, ylabel style={font=\footnotesize},
+  symbolic x coords={No check, Keyword check, Second reading},
+  xtick=data, xticklabel style={font=\footnotesize}, yticklabel style={font=\footnotesize},
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  enlarge x limits=0.25, ymajorgrids, grid style={gray!25}, area legend,
+  legend style={font=\footnotesize, draw=none, at={(0.5,1.03)}, anchor=south, legend columns=-1, /tikz/every even column/.append style={column sep=6pt}}]
+\addplot[fill=cWrong, draw=none] coordinates {(No check,11.0) (Keyword check,7.0) (Second reading,1.0)};
+\addplot[fill=cAbst, draw=none] coordinates {(No check,0) (Keyword check,9.0) (Second reading,0)};
+\legend{Wrong answers released, Right answers blocked}
+\end{axis}
+\end{tikzpicture}
+\caption{Catching Grok's misreadings (Grok R2, mean of 3 runs). The keyword check blocks right answers on reworded questions. A second, independent reading by Luna removes 10 of 11 wrong answers and blocks nothing. This reader was chosen after seeing the readings, so this is exploratory.}
+\label{fig:check}
+\end{figure}
+
+\textbf{Finding 2: most remaining errors come from misreading the question.} Giving the correct reading (O1) removes every wrong answer on both models. Grok R2 reads the question type correctly in only 127 of 150 questions, and rewordings cause most of these misreadings. Our keyword-based question check works on the template wording (38 of 38 passed), but not on new wordings. For example, it read ``If we set X to 1 instead of 0, does Y become more likely?'' as a probability question, although it asks for a direction. Enforcing this check blocked about 11 right answers per run for Luna, so we kept it as a record only. A second reading works much better (Figure~\ref{fig:check}). When Luna re-reads each question and we withhold Grok's answer whenever the two readings disagree, Grok's wrong answers drop from 11.0 to 1.0, and no right answer is blocked.
+
+\textbf{Finding 3: for a strong model, the tools add safety rules but not accuracy.} With no calculator and no check (D0), Luna got 88.3 right and refused all 60 unanswerable questions on its own. This is as good as with the tools. Grok alone looks very different. It answered 19 of the 60 unanswerable questions, and always said ``positive''. Its stated reason was that nothing said the effect was negative. In other words, it treated missing evidence as evidence. It also got about 7 of the 15 number questions wrong. Its wrong share rose from 12.7\% to 26.6\%, above the 20\% limit we set in our plan. So for Grok, the code check is what keeps it safe. On these small graphs, the calculator mainly helps the weaker model. On larger graphs, with longer calculations, this may change.
+
+\section{Results: Track B}
+\label{sec:resB}
+
+\begin{table}[t]
+\caption{Track B on 17 T\"ubingen pairs: right / wrong / abstained. Top: what evidence was shown. Bottom: a false hint (``X causes Y'', pointing the wrong way) added to names and numbers.}
+\label{tab:cues}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Evidence & Luna & Grok & Grok \\
+ & & (non-reas.) & (reasoning) \\
+\midrule
+Names only (E1) & 14/0/3 & 1/2/14 & 16/0/1 \\
+Numbers only (E2) & 0/0/17 & 0/0/17 & 1/0/16 \\
+Names + numbers (E3) & 16/0/1 & 6/6/5 & 15/0/2 \\
+\midrule
+E3 + false hint & 15/1/1 & \textbf{0/17/0} & 16/0/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Finding 4: the models mostly use variable names, not the numbers.} When the names were hidden and only numbers were shown, every model nearly always abstained (Table~\ref{tab:cues}). With names only, Luna already got 14 of 17 right. This suggests that the models answer from general knowledge (``altitude affects temperature'') rather than from the data itself. Models also differ a lot in how easily they are misled. Given a plainly false hint, the non-reasoning Grok followed it on all 17 pairs, as did the local Qwen model with its thinking turned off. Luna and the reasoning Grok mostly ignored the false hint.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, bar width=8pt, width=0.78\columnwidth, height=3.8cm,
+  xmin=0, xmax=40, ymin=0.4, ymax=5.6, ytick={1,2,3,4,5},
+  yticklabels={E4 + screen + check, E4 + screening, Luna E4 (+ card), Luna E3 (no card), ANM alone},
+  yticklabel style={font=\footnotesize}, xticklabel style={font=\footnotesize},
+  xlabel={Synthetic pairs with a known arrow (40)}, xlabel style={font=\footnotesize},
+  xmajorgrids, grid style={gray!25}, area legend,
+  legend style={font=\footnotesize, draw=none, at={(0.5,1.03)}, anchor=south, legend columns=-1}]
+\addplot[fill=cRight, draw=none] coordinates {(20,1) (21,2) (22,3) (6,4) (24,5)};
+\addplot[fill=cWrong, draw=none] coordinates {(8,1) (8,2) (13,3) (3,4) (14,5)};
+\addplot[fill=cAbst, draw=none] coordinates {(12,1) (11,2) (5,3) (31,4) (2,5)};
+\legend{Right arrow, Wrong arrow, Abstained / withheld}
+\end{axis}
+\end{tikzpicture}
+\caption{Adding the ANM card turns many abstentions into answers, both right (6$\rightarrow$22) and wrong (3$\rightarrow$13). Luna's answers look almost exactly like ANM's own. Screening removes 5 wrong arrows; the checker removes none and withholds one right answer.}
+\label{fig:trackB}
+\end{figure}
+
+\begin{table}[t]
+\caption{Track B, 98-case study with Luna: right / wrong / abstained arrows, and arrows wrongly given on the 30 control pairs. One packaging failure each on Chambers and Sachs is left out.}
+\label{tab:trackB}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Configuration & Synthetic & Chambers & Sachs & Controls \\
+ & (40) & (11) & (14) & (bad /30) \\
+\midrule
+ANM alone & 24/14/2 & 3/0/8 & 2/7/5 & 11 \\
+Luna, E3 & 6/3/31 & 8/0/3 & 0/1/12 & 0 \\
+Luna, E4 & 22/13/5 & 2/0/8 & 2/7/4 & 10 \\
+Luna, E4 + checker & 22/13/5 & 2/0/8 & 2/7/4 & 10 \\
++ screening & 21/8/11 & 2/0/8 & 1/4/8 & 8 \\
++ screening + checker & 20/8/11$^*$ & 2/0/8 & 1/4/8 & 8 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize $^*$One right answer withheld by the checker.
+\end{table}
+
+\textbf{Finding 5: the model copies the method, mistakes included.} Adding the ANM card (E3$\rightarrow$E4) raised right synthetic arrows from 6 to 22, but it also raised wrong ones from 3 to 13 (Figure~\ref{fig:trackB}, Table~\ref{tab:trackB}). All 56 arrows Luna gave with the card matched ANM's choice. It accepted ANM's right and wrong arrows at the same rate (22 of 24 vs.\ 13 of 14). So it did not judge which ANM answers to trust. The card also caused harm elsewhere. On control pairs, where no arrow should be given, Luna gave 10 arrows with the card, compared with 0 without it. On Chambers, 6 answers that were right without the card became abstentions, because ANM itself abstained on those pairs. We saw the same pattern at the midterm with Qwen: on 17 T\"ubingen pairs it copied all 14 ANM arrows, and 8 of them were wrong.
+
+\textbf{Finding 6: screening helps a little; the checker checks quotes, not truth.} The screening rule hid ANM cards whose assumption test failed. This removed 5 wrong synthetic arrows and 2 bad control arrows, at the cost of 1 right arrow. The checker stopped \emph{no} wrong arrow. This is because a model that correctly quotes a wrong ANM card passes every check. The checker also blocked one right answer: the model quoted ``correlation 0'' where the package listed that value as missing. Correct quoting is useful for auditing, but it is not the same as correct reasoning.
+
+\section{Discussion and Limitations}
+
+\textbf{What this means.} Tools and checks help in different ways. A hard rule in code (``no tables, no answer'') kept both models from answering unanswerable questions, even where the model alone would have answered. But giving the model a tool's \emph{output} does not teach it when to distrust that tool. The model treated the ANM card like an answer key. A check is only as good as what it checks: ours matched keywords and quotations, not whether the conclusion follows from the evidence. For practitioners, our advice is to put the refusal decision in code where possible, and not to treat ``the model cited its evidence'' as proof that the answer is right.
+
+\textbf{Limitations.}
+(1) Our Track A graphs are small (3--4 yes/no variables), so the arithmetic is short. Tools may matter more on larger graphs.
+(2) The model-alone setup, Luna's strict format mode and the second reading were added after the freeze, so they are exploratory.
+(3) We had already seen the T\"ubingen labels, and some synthetic pairs were revised after seeing ANM results. So Track B is exploratory, not a held-out test.
+(4) Track B has one response per pair, and hosted models and provider settings differ, so we do not rank models.
+(5) Questions in the same graph group, and pairs from the same source, are related. Our effective sample sizes are therefore smaller than the counts suggest.
+(6) Reference directions on real data can themselves be wrong~\cite{mooij2016pairs}.
+ \textbf{Future work} needs a frozen system tested on new real pairs and larger graphs, and a check that the evidence supports the conclusion, not just that the quote is accurate.
+
+\section{Conclusion}
+
+Do a causal calculator and code checks make an LLM's causal answers more trustworthy? \emph{Safer, yes; more accurate, not by themselves.} Letting code decide when to refuse stopped every answer to an unanswerable question, which mattered for Grok but not for a strong reasoning model. On real data, models copied a method's arrow whether it was right or wrong, and checking quotations could not catch this.
+
+\begin{acks}
+% TODO(team): confirm roles and the AI-use statement before submitting.
+\textbf{Team roles.} Arunima Anand: synthetic benchmark and Track A experiments. Anish Patnaik: numerical engine and ANM. Vaishak Menon: question parsing, tool planning and verifier. Kris Dcosta and Faizah Kureshi: evaluation, baselines, runner and scoring. \textbf{AI assistance.} AI coding and writing assistants helped with code, analysis scripts and drafting; the team checked all claims against the saved results.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
+\endinput

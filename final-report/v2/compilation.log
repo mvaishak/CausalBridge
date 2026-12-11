@@ -1,0 +1,592 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+warning: libertine.sty:308: 
+Requested font "[LinLibertine_R.otf]/OT" at 8.99997pt
+warning: libertine.sty:308: Requested font "[LinLibertine_R.otf]/OT" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_RBI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_R.otf]/OT" at 8.99997pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_R.otf]/OT" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_R.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_RB.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_RI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_RBO.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZ.otf]/OT" at 8.99997pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZ.otf]/OT" at 9.00003pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZ.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:361: Requested font "[LinLibertine_DR.otf]/OT" at 8.99997pt
+warning: libertine.sty:361: Requested font "[LinLibertine_DR.otf]/OT" at 9.00003pt
+warning: libertine.sty:361: Requested font "[LinLibertine_DR.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_M.otf]/OT" at 8.99997pt
+warning: libertine.sty:435: Requested font "[LinLibertine_M.otf]/OT" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_M.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_MB.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_MO.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_MBO.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:436: Requested font "[LinBiolinum_K.otf]/OT" at 8.99997pt
+warning: libertine.sty:436: Requested font "[LinBiolinum_K.otf]/OT" at 9.00003pt
+warning: libertine.sty:436: Requested font "[LinBiolinum_K.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:437: Requested font "[LinLibertine_I.otf]/OT" at 8.99997pt
+warning: libertine.sty:437: Requested font "[LinLibertine_I.otf]/OT" at 9.00003pt
+warning: libertine.sty:437: Requested font "[LinLibertine_I.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: acmart.cls:815: 
+Requested font "[Inconsolatazi4-Regular.otf]/OT" at 8.99997pt
+warning: acmart.cls:815: Requested font "[Inconsolatazi4-Regular.otf]/OT" at 9.00003pt
+warning: acmart.cls:815: Requested font "[Inconsolatazi4-Regular.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: acmart.cls:815: Requested font "[Inconsolatazi4-Bold.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: main.tex:33: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.0pt
+warning: main.tex:33: 
+Requested font "MinLibReg-ot1" at 7.3pt
+warning: main.tex:33:  -> MinLibReg-ot1
+warning: main.tex:33: Requested font "MinLibReg-ot1" at 5.5pt
+warning: main.tex:33:  -> MinLibReg-ot1
+warning: main.tex:33: Requested font "nxlmi7" at 7.3pt
+warning: main.tex:33:  -> nxlmi7
+warning: main.tex:33: Requested font "nxlmi5" at 5.5pt
+warning: main.tex:33:  -> nxlmi5
+warning: main.tex:33: Requested font "ntxsy7" at 7.3pt
+warning: main.tex:33:  -> ntxsy7
+warning: main.tex:33: Requested font "ntxsy5" at 5.5pt
+warning: main.tex:33:  -> ntxsy5
+warning: main.tex:33: Requested font "ntxexx" at 7.3pt
+warning: main.tex:33:  -> ntxexx
+warning: main.tex:33: Requested font "ntxexx" at 5.5pt
+warning: main.tex:33:  -> ntxexx
+warning: main.tex:33: 
+Requested font "msam7" at 7.3pt
+warning: main.tex:33:  -> msam7
+warning: main.tex:33: Requested font "msam5" at 5.5pt
+warning: main.tex:33:  -> msam5
+warning: main.tex:33: 
+Requested font "msbm7" at 7.3pt
+warning: main.tex:33:  -> msbm7
+warning: main.tex:33: Requested font "msbm5" at 5.5pt
+warning: main.tex:33:  -> msbm5
+warning: main.tex:33: 
+Requested font "nxlmia" at 7.3pt
+warning: main.tex:33:  -> nxlmia
+warning: main.tex:33: Requested font "nxlmia" at 5.5pt
+warning: main.tex:33:  -> nxlmia
+warning: main.tex:33: 
+Requested font "ntxsym" at 7.3pt
+warning: main.tex:33:  -> ntxsym
+warning: main.tex:33: Requested font "ntxsym" at 5.5pt
+warning: main.tex:33:  -> ntxsym
+warning: main.tex:33: 
+Requested font "ntxsyc" at 7.3pt
+warning: main.tex:33:  -> ntxsyc
+warning: main.tex:33: Requested font "ntxsyc" at 5.5pt
+warning: main.tex:33:  -> ntxsyc
+warning: main.tex:33: Requested font "ntxexa" at 7.3pt
+warning: main.tex:33:  -> ntxexa
+warning: main.tex:33: Requested font "ntxexa" at 5.5pt
+warning: main.tex:33:  -> ntxexa
+warning: main.tex:49: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: main.tex:49: Requested font "[LinBiolinum_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: main.tex:49: Requested font "[LinBiolinum_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: main.tex:49: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+warning: main.tex:49: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: main.tex:49: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: main.tex:49: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 10.95pt
+warning: intro:3: 
+Requested font "MinLibReg-ot1" at 9.0pt
+warning: intro:3:  -> MinLibReg-ot1
+warning: intro:3: Requested font "nxlmi" at 9.0pt
+warning: intro:3:  -> nxlmi
+warning: intro:3: Requested font "ntxsy" at 9.0pt
+warning: intro:3:  -> ntxsy
+warning: intro:3: Requested font "ntxexx" at 9.0pt
+warning: intro:3:  -> ntxexx
+warning: intro:3: Requested font "msam10" at 9.0pt
+warning: intro:3:  -> msam10
+warning: intro:3: 
+Requested font "msbm10" at 9.0pt
+warning: intro:3:  -> msbm10
+warning: intro:3: 
+Requested font "nxlmia" at 9.0pt
+warning: intro:3:  -> nxlmia
+warning: intro:3: Requested font "ntxsym" at 9.0pt
+warning: intro:3:  -> ntxsym
+warning: intro:3: Requested font "ntxsyc" at 9.0pt
+warning: intro:3:  -> ntxsyc
+warning: intro:3: Requested font "ntxexa" at 9.0pt
+warning: intro:3:  -> ntxexa
+warning: intro:3: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: intro:3: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.3pt
+warning: intro:3: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.3pt
+warning: intro:3: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 5.5pt
+warning: intro:3: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 5.5pt
+warning: intro:11: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.0pt
+warning: intro:16: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.0pt
+warning: main.tex:58: Overfull \hbox (5.16pt too wide) in paragraph at lines 38--58
+warning: main.tex:58: Overfull \hbox (4.401pt too wide) in paragraph at lines 38--58
+warning: main.tex:66: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 8.0pt
+warning: main.tex:67: Requested font "MinLibReg-ot1" at 8.0pt
+warning: main.tex:67:  -> MinLibReg-ot1
+warning: main.tex:67: Requested font "MinLibReg-ot1" at 6.2pt
+warning: main.tex:67:  -> MinLibReg-ot1
+warning: main.tex:67: Requested font "nxlmi7" at 8.0pt
+warning: main.tex:67:  -> nxlmi7
+warning: main.tex:67: Requested font "nxlmi5" at 6.2pt
+warning: main.tex:67:  -> nxlmi5
+warning: main.tex:67: Requested font "ntxsy7" at 8.0pt
+warning: main.tex:67:  -> ntxsy7
+warning: main.tex:67: Requested font "ntxsy5" at 6.2pt
+warning: main.tex:67:  -> ntxsy5
+warning: main.tex:67: Requested font "ntxexx" at 8.0pt
+warning: main.tex:67:  -> ntxexx
+warning: main.tex:67: Requested font "ntxexx" at 6.2pt
+warning: main.tex:67:  -> ntxexx
+warning: main.tex:67: Requested font "msam10" at 8.0pt
+warning: main.tex:67:  -> msam10
+warning: main.tex:67: Requested font "msam7" at 6.2pt
+warning: main.tex:67:  -> msam7
+warning: main.tex:67: Requested font "msbm10" at 8.0pt
+warning: main.tex:67:  -> msbm10
+warning: main.tex:67: Requested font "msbm7" at 6.2pt
+warning: main.tex:67:  -> msbm7
+warning: main.tex:67: Requested font "nxlmia" at 8.0pt
+warning: main.tex:67:  -> nxlmia
+warning: main.tex:67: Requested font "nxlmia" at 6.2pt
+warning: main.tex:67:  -> nxlmia
+warning: main.tex:67: Requested font "ntxsym" at 8.0pt
+warning: main.tex:67:  -> ntxsym
+warning: main.tex:67: Requested font "ntxsym" at 6.2pt
+warning: main.tex:67:  -> ntxsym
+warning: main.tex:67: Requested font "ntxsyc" at 8.0pt
+warning: main.tex:67:  -> ntxsyc
+warning: main.tex:67: Requested font "ntxsyc" at 6.2pt
+warning: main.tex:67:  -> ntxsyc
+warning: main.tex:67: Requested font "ntxexa" at 8.0pt
+warning: main.tex:67:  -> ntxexa
+warning: main.tex:67: Requested font "ntxexa" at 6.2pt
+warning: main.tex:67:  -> ntxexa
+warning: methods:26: Overfull \hbox (3.49126pt too wide) in paragraph at lines 25--26
+warning: methods:55: Requested font "[Inconsolatazi4-Regular.otf]/OT:script=latn;language=dflt;+ss03;" at 9.0pt
+warning: methods:56: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 6.0pt
+warning: methods:58: Overfull \hbox (4.56528pt too wide) in paragraph at lines 57--58
+warning: results-a:18: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 8.0pt
+warning: results-a:43: 
+Requested font "MinLibReg-ot1" at 6.5pt
+warning: results-a:43:  -> MinLibReg-ot1
+warning: results-a:43: Requested font "nxlmi7" at 6.5pt
+warning: results-a:43:  -> nxlmi7
+warning: results-a:43: Requested font "ntxsy7" at 6.5pt
+warning: results-a:43:  -> ntxsy7
+warning: results-a:43: Requested font "ntxexx" at 6.5pt
+warning: results-a:43:  -> ntxexx
+warning: results-a:43: Requested font "msam7" at 6.5pt
+warning: results-a:43:  -> msam7
+warning: results-a:43: Requested font "msbm7" at 6.5pt
+warning: results-a:43:  -> msbm7
+warning: results-a:43: Requested font "nxlmia" at 6.5pt
+warning: results-a:43:  -> nxlmia
+warning: results-a:43: Requested font "ntxsym" at 6.5pt
+warning: results-a:43:  -> ntxsym
+warning: results-a:43: Requested font "ntxsyc" at 6.5pt
+warning: results-a:43:  -> ntxsyc
+warning: results-a:43: Requested font "ntxexa" at 6.5pt
+warning: results-a:43:  -> ntxexa
+warning: results-a:50: Underfull \vbox (badness 6608) has occurred while \output is active
+warning: main.tex:107: Overfull \vbox (1.94199pt too high) has occurred while \output is active
+note: Running BibTeX on main.aux ...
+note: warnings were issued by BibTeX; use --print and/or --keep-logs for details.
+note: Rerunning TeX because bibtex was run ...
+warning: libertine.sty:308: 
+Requested font "[LinLibertine_R.otf]/OT" at 8.99997pt
+warning: libertine.sty:308: Requested font "[LinLibertine_R.otf]/OT" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_RBI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_R.otf]/OT" at 8.99997pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_R.otf]/OT" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_R.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_RB.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_RI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_RBO.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZ.otf]/OT" at 8.99997pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZ.otf]/OT" at 9.00003pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZ.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:361: Requested font "[LinLibertine_DR.otf]/OT" at 8.99997pt
+warning: libertine.sty:361: Requested font "[LinLibertine_DR.otf]/OT" at 9.00003pt
+warning: libertine.sty:361: Requested font "[LinLibertine_DR.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_M.otf]/OT" at 8.99997pt
+warning: libertine.sty:435: Requested font "[LinLibertine_M.otf]/OT" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_M.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_MB.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_MO.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_MBO.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:436: Requested font "[LinBiolinum_K.otf]/OT" at 8.99997pt
+warning: libertine.sty:436: Requested font "[LinBiolinum_K.otf]/OT" at 9.00003pt
+warning: libertine.sty:436: Requested font "[LinBiolinum_K.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:437: Requested font "[LinLibertine_I.otf]/OT" at 8.99997pt
+warning: libertine.sty:437: Requested font "[LinLibertine_I.otf]/OT" at 9.00003pt
+warning: libertine.sty:437: Requested font "[LinLibertine_I.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: acmart.cls:815: 
+Requested font "[Inconsolatazi4-Regular.otf]/OT" at 8.99997pt
+warning: acmart.cls:815: Requested font "[Inconsolatazi4-Regular.otf]/OT" at 9.00003pt
+warning: acmart.cls:815: Requested font "[Inconsolatazi4-Regular.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: acmart.cls:815: Requested font "[Inconsolatazi4-Bold.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: main.tex:33: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.0pt
+warning: main.tex:33: 
+Requested font "MinLibReg-ot1" at 7.3pt
+warning: main.tex:33:  -> MinLibReg-ot1
+warning: main.tex:33: Requested font "MinLibReg-ot1" at 5.5pt
+warning: main.tex:33:  -> MinLibReg-ot1
+warning: main.tex:33: Requested font "nxlmi7" at 7.3pt
+warning: main.tex:33:  -> nxlmi7
+warning: main.tex:33: Requested font "nxlmi5" at 5.5pt
+warning: main.tex:33:  -> nxlmi5
+warning: main.tex:33: Requested font "ntxsy7" at 7.3pt
+warning: main.tex:33:  -> ntxsy7
+warning: main.tex:33: Requested font "ntxsy5" at 5.5pt
+warning: main.tex:33:  -> ntxsy5
+warning: main.tex:33: Requested font "ntxexx" at 7.3pt
+warning: main.tex:33:  -> ntxexx
+warning: main.tex:33: Requested font "ntxexx" at 5.5pt
+warning: main.tex:33:  -> ntxexx
+warning: main.tex:33: 
+Requested font "msam7" at 7.3pt
+warning: main.tex:33:  -> msam7
+warning: main.tex:33: Requested font "msam5" at 5.5pt
+warning: main.tex:33:  -> msam5
+warning: main.tex:33: 
+Requested font "msbm7" at 7.3pt
+warning: main.tex:33:  -> msbm7
+warning: main.tex:33: Requested font "msbm5" at 5.5pt
+warning: main.tex:33:  -> msbm5
+warning: main.tex:33: 
+Requested font "nxlmia" at 7.3pt
+warning: main.tex:33:  -> nxlmia
+warning: main.tex:33: Requested font "nxlmia" at 5.5pt
+warning: main.tex:33:  -> nxlmia
+warning: main.tex:33: 
+Requested font "ntxsym" at 7.3pt
+warning: main.tex:33:  -> ntxsym
+warning: main.tex:33: Requested font "ntxsym" at 5.5pt
+warning: main.tex:33:  -> ntxsym
+warning: main.tex:33: 
+Requested font "ntxsyc" at 7.3pt
+warning: main.tex:33:  -> ntxsyc
+warning: main.tex:33: Requested font "ntxsyc" at 5.5pt
+warning: main.tex:33:  -> ntxsyc
+warning: main.tex:33: Requested font "ntxexa" at 7.3pt
+warning: main.tex:33:  -> ntxexa
+warning: main.tex:33: Requested font "ntxexa" at 5.5pt
+warning: main.tex:33:  -> ntxexa
+warning: main.tex:49: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: main.tex:49: Requested font "[LinBiolinum_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: main.tex:49: Requested font "[LinBiolinum_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: main.tex:49: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+warning: main.tex:49: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: main.tex:49: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: main.tex:49: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 10.95pt
+warning: intro:3: 
+Requested font "MinLibReg-ot1" at 9.0pt
+warning: intro:3:  -> MinLibReg-ot1
+warning: intro:3: Requested font "nxlmi" at 9.0pt
+warning: intro:3:  -> nxlmi
+warning: intro:3: Requested font "ntxsy" at 9.0pt
+warning: intro:3:  -> ntxsy
+warning: intro:3: Requested font "ntxexx" at 9.0pt
+warning: intro:3:  -> ntxexx
+warning: intro:3: Requested font "msam10" at 9.0pt
+warning: intro:3:  -> msam10
+warning: intro:3: 
+Requested font "msbm10" at 9.0pt
+warning: intro:3:  -> msbm10
+warning: intro:3: 
+Requested font "nxlmia" at 9.0pt
+warning: intro:3:  -> nxlmia
+warning: intro:3: Requested font "ntxsym" at 9.0pt
+warning: intro:3:  -> ntxsym
+warning: intro:3: Requested font "ntxsyc" at 9.0pt
+warning: intro:3:  -> ntxsyc
+warning: intro:3: Requested font "ntxexa" at 9.0pt
+warning: intro:3:  -> ntxexa
+warning: intro:3: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: intro:3: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.3pt
+warning: intro:3: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.3pt
+warning: intro:3: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 5.5pt
+warning: intro:3: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 5.5pt
+warning: intro:11: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.0pt
+warning: intro:16: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.0pt
+warning: main.tex:58: Overfull \hbox (5.16pt too wide) in paragraph at lines 38--58
+warning: main.tex:58: Overfull \hbox (4.401pt too wide) in paragraph at lines 38--58
+warning: main.tex:66: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 8.0pt
+warning: main.tex:67: Requested font "MinLibReg-ot1" at 8.0pt
+warning: main.tex:67:  -> MinLibReg-ot1
+warning: main.tex:67: Requested font "MinLibReg-ot1" at 6.2pt
+warning: main.tex:67:  -> MinLibReg-ot1
+warning: main.tex:67: Requested font "nxlmi7" at 8.0pt
+warning: main.tex:67:  -> nxlmi7
+warning: main.tex:67: Requested font "nxlmi5" at 6.2pt
+warning: main.tex:67:  -> nxlmi5
+warning: main.tex:67: Requested font "ntxsy7" at 8.0pt
+warning: main.tex:67:  -> ntxsy7
+warning: main.tex:67: Requested font "ntxsy5" at 6.2pt
+warning: main.tex:67:  -> ntxsy5
+warning: main.tex:67: Requested font "ntxexx" at 8.0pt
+warning: main.tex:67:  -> ntxexx
+warning: main.tex:67: Requested font "ntxexx" at 6.2pt
+warning: main.tex:67:  -> ntxexx
+warning: main.tex:67: Requested font "msam10" at 8.0pt
+warning: main.tex:67:  -> msam10
+warning: main.tex:67: Requested font "msam7" at 6.2pt
+warning: main.tex:67:  -> msam7
+warning: main.tex:67: Requested font "msbm10" at 8.0pt
+warning: main.tex:67:  -> msbm10
+warning: main.tex:67: Requested font "msbm7" at 6.2pt
+warning: main.tex:67:  -> msbm7
+warning: main.tex:67: Requested font "nxlmia" at 8.0pt
+warning: main.tex:67:  -> nxlmia
+warning: main.tex:67: Requested font "nxlmia" at 6.2pt
+warning: main.tex:67:  -> nxlmia
+warning: main.tex:67: Requested font "ntxsym" at 8.0pt
+warning: main.tex:67:  -> ntxsym
+warning: main.tex:67: Requested font "ntxsym" at 6.2pt
+warning: main.tex:67:  -> ntxsym
+warning: main.tex:67: Requested font "ntxsyc" at 8.0pt
+warning: main.tex:67:  -> ntxsyc
+warning: main.tex:67: Requested font "ntxsyc" at 6.2pt
+warning: main.tex:67:  -> ntxsyc
+warning: main.tex:67: Requested font "ntxexa" at 8.0pt
+warning: main.tex:67:  -> ntxexa
+warning: main.tex:67: Requested font "ntxexa" at 6.2pt
+warning: main.tex:67:  -> ntxexa
+warning: methods:26: Overfull \hbox (3.49126pt too wide) in paragraph at lines 25--26
+warning: methods:55: Requested font "[Inconsolatazi4-Regular.otf]/OT:script=latn;language=dflt;+ss03;" at 9.0pt
+warning: methods:56: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 6.0pt
+warning: methods:58: Overfull \hbox (4.56528pt too wide) in paragraph at lines 57--58
+warning: results-a:18: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 8.0pt
+warning: results-a:43: 
+Requested font "MinLibReg-ot1" at 6.5pt
+warning: results-a:43:  -> MinLibReg-ot1
+warning: results-a:43: Requested font "nxlmi7" at 6.5pt
+warning: results-a:43:  -> nxlmi7
+warning: results-a:43: Requested font "ntxsy7" at 6.5pt
+warning: results-a:43:  -> ntxsy7
+warning: results-a:43: Requested font "ntxexx" at 6.5pt
+warning: results-a:43:  -> ntxexx
+warning: results-a:43: Requested font "msam7" at 6.5pt
+warning: results-a:43:  -> msam7
+warning: results-a:43: Requested font "msbm7" at 6.5pt
+warning: results-a:43:  -> msbm7
+warning: results-a:43: Requested font "nxlmia" at 6.5pt
+warning: results-a:43:  -> nxlmia
+warning: results-a:43: Requested font "ntxsym" at 6.5pt
+warning: results-a:43:  -> ntxsym
+warning: results-a:43: Requested font "ntxsyc" at 6.5pt
+warning: results-a:43:  -> ntxsyc
+warning: results-a:43: Requested font "ntxexa" at 6.5pt
+warning: results-a:43:  -> ntxexa
+warning: results-a:50: Underfull \vbox (badness 6608) has occurred while \output is active
+warning: main.bbl:67: Underfull \vbox (badness 2368) has occurred while \output is active
+warning: main.bbl:79: Underfull \hbox (badness 1107) in paragraph at lines 73--79
+note: Rerunning TeX because "main.aux" changed ...
+warning: libertine.sty:308: 
+Requested font "[LinLibertine_R.otf]/OT" at 8.99997pt
+warning: libertine.sty:308: Requested font "[LinLibertine_R.otf]/OT" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_RBI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:308: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_R.otf]/OT" at 8.99997pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_R.otf]/OT" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_R.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_RB.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_RI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:319: Requested font "[LinBiolinum_RBO.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZ.otf]/OT" at 8.99997pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZ.otf]/OT" at 9.00003pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZ.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:338: Requested font "[LinLibertine_RZI.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:361: Requested font "[LinLibertine_DR.otf]/OT" at 8.99997pt
+warning: libertine.sty:361: Requested font "[LinLibertine_DR.otf]/OT" at 9.00003pt
+warning: libertine.sty:361: Requested font "[LinLibertine_DR.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_M.otf]/OT" at 8.99997pt
+warning: libertine.sty:435: Requested font "[LinLibertine_M.otf]/OT" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_M.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_MB.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_MO.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:435: Requested font "[LinLibertine_MBO.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:436: Requested font "[LinBiolinum_K.otf]/OT" at 8.99997pt
+warning: libertine.sty:436: Requested font "[LinBiolinum_K.otf]/OT" at 9.00003pt
+warning: libertine.sty:436: Requested font "[LinBiolinum_K.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: libertine.sty:437: Requested font "[LinLibertine_I.otf]/OT" at 8.99997pt
+warning: libertine.sty:437: Requested font "[LinLibertine_I.otf]/OT" at 9.00003pt
+warning: libertine.sty:437: Requested font "[LinLibertine_I.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: acmart.cls:815: 
+Requested font "[Inconsolatazi4-Regular.otf]/OT" at 8.99997pt
+warning: acmart.cls:815: Requested font "[Inconsolatazi4-Regular.otf]/OT" at 9.00003pt
+warning: acmart.cls:815: Requested font "[Inconsolatazi4-Regular.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: acmart.cls:815: Requested font "[Inconsolatazi4-Bold.otf]/OT:script=latn;language=dflt;" at 9.00003pt
+warning: main.tex:33: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.0pt
+warning: main.tex:33: 
+Requested font "MinLibReg-ot1" at 7.3pt
+warning: main.tex:33:  -> MinLibReg-ot1
+warning: main.tex:33: Requested font "MinLibReg-ot1" at 5.5pt
+warning: main.tex:33:  -> MinLibReg-ot1
+warning: main.tex:33: Requested font "nxlmi7" at 7.3pt
+warning: main.tex:33:  -> nxlmi7
+warning: main.tex:33: Requested font "nxlmi5" at 5.5pt
+warning: main.tex:33:  -> nxlmi5
+warning: main.tex:33: Requested font "ntxsy7" at 7.3pt
+warning: main.tex:33:  -> ntxsy7
+warning: main.tex:33: Requested font "ntxsy5" at 5.5pt
+warning: main.tex:33:  -> ntxsy5
+warning: main.tex:33: Requested font "ntxexx" at 7.3pt
+warning: main.tex:33:  -> ntxexx
+warning: main.tex:33: Requested font "ntxexx" at 5.5pt
+warning: main.tex:33:  -> ntxexx
+warning: main.tex:33: 
+Requested font "msam7" at 7.3pt
+warning: main.tex:33:  -> msam7
+warning: main.tex:33: Requested font "msam5" at 5.5pt
+warning: main.tex:33:  -> msam5
+warning: main.tex:33: 
+Requested font "msbm7" at 7.3pt
+warning: main.tex:33:  -> msbm7
+warning: main.tex:33: Requested font "msbm5" at 5.5pt
+warning: main.tex:33:  -> msbm5
+warning: main.tex:33: 
+Requested font "nxlmia" at 7.3pt
+warning: main.tex:33:  -> nxlmia
+warning: main.tex:33: Requested font "nxlmia" at 5.5pt
+warning: main.tex:33:  -> nxlmia
+warning: main.tex:33: 
+Requested font "ntxsym" at 7.3pt
+warning: main.tex:33:  -> ntxsym
+warning: main.tex:33: Requested font "ntxsym" at 5.5pt
+warning: main.tex:33:  -> ntxsym
+warning: main.tex:33: 
+Requested font "ntxsyc" at 7.3pt
+warning: main.tex:33:  -> ntxsyc
+warning: main.tex:33: Requested font "ntxsyc" at 5.5pt
+warning: main.tex:33:  -> ntxsyc
+warning: main.tex:33: Requested font "ntxexa" at 7.3pt
+warning: main.tex:33:  -> ntxexa
+warning: main.tex:33: Requested font "ntxexa" at 5.5pt
+warning: main.tex:33:  -> ntxexa
+warning: main.tex:49: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: main.tex:49: Requested font "[LinBiolinum_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: main.tex:49: Requested font "[LinBiolinum_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 17.28pt
+warning: main.tex:49: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 12.0pt
+warning: main.tex:49: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 10.0pt
+warning: main.tex:49: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: main.tex:49: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 10.95pt
+warning: intro:3: 
+Requested font "MinLibReg-ot1" at 9.0pt
+warning: intro:3:  -> MinLibReg-ot1
+warning: intro:3: Requested font "nxlmi" at 9.0pt
+warning: intro:3:  -> nxlmi
+warning: intro:3: Requested font "ntxsy" at 9.0pt
+warning: intro:3:  -> ntxsy
+warning: intro:3: Requested font "ntxexx" at 9.0pt
+warning: intro:3:  -> ntxexx
+warning: intro:3: Requested font "msam10" at 9.0pt
+warning: intro:3:  -> msam10
+warning: intro:3: 
+Requested font "msbm10" at 9.0pt
+warning: intro:3:  -> msbm10
+warning: intro:3: 
+Requested font "nxlmia" at 9.0pt
+warning: intro:3:  -> nxlmia
+warning: intro:3: Requested font "ntxsym" at 9.0pt
+warning: intro:3:  -> ntxsym
+warning: intro:3: Requested font "ntxsyc" at 9.0pt
+warning: intro:3:  -> ntxsyc
+warning: intro:3: Requested font "ntxexa" at 9.0pt
+warning: intro:3:  -> ntxexa
+warning: intro:3: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 9.0pt
+warning: intro:3: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.3pt
+warning: intro:3: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.3pt
+warning: intro:3: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 5.5pt
+warning: intro:3: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 5.5pt
+warning: intro:11: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.0pt
+warning: intro:16: Requested font "[LinLibertine_RI.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 7.0pt
+warning: main.tex:58: Overfull \hbox (5.16pt too wide) in paragraph at lines 38--58
+warning: main.tex:58: Overfull \hbox (4.401pt too wide) in paragraph at lines 38--58
+warning: main.tex:66: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 8.0pt
+warning: main.tex:67: Requested font "MinLibReg-ot1" at 8.0pt
+warning: main.tex:67:  -> MinLibReg-ot1
+warning: main.tex:67: Requested font "MinLibReg-ot1" at 6.2pt
+warning: main.tex:67:  -> MinLibReg-ot1
+warning: main.tex:67: Requested font "nxlmi7" at 8.0pt
+warning: main.tex:67:  -> nxlmi7
+warning: main.tex:67: Requested font "nxlmi5" at 6.2pt
+warning: main.tex:67:  -> nxlmi5
+warning: main.tex:67: Requested font "ntxsy7" at 8.0pt
+warning: main.tex:67:  -> ntxsy7
+warning: main.tex:67: Requested font "ntxsy5" at 6.2pt
+warning: main.tex:67:  -> ntxsy5
+warning: main.tex:67: Requested font "ntxexx" at 8.0pt
+warning: main.tex:67:  -> ntxexx
+warning: main.tex:67: Requested font "ntxexx" at 6.2pt
+warning: main.tex:67:  -> ntxexx
+warning: main.tex:67: Requested font "msam10" at 8.0pt
+warning: main.tex:67:  -> msam10
+warning: main.tex:67: Requested font "msam7" at 6.2pt
+warning: main.tex:67:  -> msam7
+warning: main.tex:67: Requested font "msbm10" at 8.0pt
+warning: main.tex:67:  -> msbm10
+warning: main.tex:67: Requested font "msbm7" at 6.2pt
+warning: main.tex:67:  -> msbm7
+warning: main.tex:67: Requested font "nxlmia" at 8.0pt
+warning: main.tex:67:  -> nxlmia
+warning: main.tex:67: Requested font "nxlmia" at 6.2pt
+warning: main.tex:67:  -> nxlmia
+warning: main.tex:67: Requested font "ntxsym" at 8.0pt
+warning: main.tex:67:  -> ntxsym
+warning: main.tex:67: Requested font "ntxsym" at 6.2pt
+warning: main.tex:67:  -> ntxsym
+warning: main.tex:67: Requested font "ntxsyc" at 8.0pt
+warning: main.tex:67:  -> ntxsyc
+warning: main.tex:67: Requested font "ntxsyc" at 6.2pt
+warning: main.tex:67:  -> ntxsyc
+warning: main.tex:67: Requested font "ntxexa" at 8.0pt
+warning: main.tex:67:  -> ntxexa
+warning: main.tex:67: Requested font "ntxexa" at 6.2pt
+warning: main.tex:67:  -> ntxexa
+warning: methods:26: Overfull \hbox (3.49126pt too wide) in paragraph at lines 25--26
+warning: methods:55: Requested font "[Inconsolatazi4-Regular.otf]/OT:script=latn;language=dflt;+ss03;" at 9.0pt
+warning: methods:56: Requested font "[LinLibertine_R.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 6.0pt
+warning: methods:58: Overfull \hbox (4.56528pt too wide) in paragraph at lines 57--58
+warning: results-a:18: Requested font "[LinLibertine_RB.otf]/OT:script=latn;language=dflt;+tnum;+lnum;mapping=tex-text;" at 8.0pt
+warning: results-a:43: 
+Requested font "MinLibReg-ot1" at 6.5pt
+warning: results-a:43:  -> MinLibReg-ot1
+warning: results-a:43: Requested font "nxlmi7" at 6.5pt
+warning: results-a:43:  -> nxlmi7
+warning: results-a:43: Requested font "ntxsy7" at 6.5pt
+warning: results-a:43:  -> ntxsy7
+warning: results-a:43: Requested font "ntxexx" at 6.5pt
+warning: results-a:43:  -> ntxexx
+warning: results-a:43: Requested font "msam7" at 6.5pt
+warning: results-a:43:  -> msam7
+warning: results-a:43: Requested font "msbm7" at 6.5pt
+warning: results-a:43:  -> msbm7
+warning: results-a:43: Requested font "nxlmia" at 6.5pt
+warning: results-a:43:  -> nxlmia
+warning: results-a:43: Requested font "ntxsym" at 6.5pt
+warning: results-a:43:  -> ntxsym
+warning: results-a:43: Requested font "ntxsyc" at 6.5pt
+warning: results-a:43:  -> ntxsyc
+warning: results-a:43: Requested font "ntxexa" at 6.5pt
+warning: results-a:43:  -> ntxexa
+warning: results-a:50: Underfull \vbox (badness 6608) has occurred while \output is active
+warning: main.bbl:67: Underfull \vbox (badness 2368) has occurred while \output is active
+warning: main.bbl:79: Underfull \hbox (badness 1107) in paragraph at lines 73--79
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `Final Report/V2/main.pdf` (106.953125 KiB)
+note: Writing `Final Report/V2/main.blg` (1.2138671875 KiB)
+note: Skipped writing 5 intermediate files (use --keep-intermediates to keep them)

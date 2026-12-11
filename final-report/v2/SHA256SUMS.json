@@ -1,0 +1,20 @@
+{
+  "benchmark-tests.log": "0becb50d8f51974359e92415eab80f734b323f7a5c7a502e83098703486c56a5",
+  "compilation.log": "f8d06a068e5a753a6afc0096f2534dd5613261031b6dd538b75067e577e0fd09",
+  "intro.tex": "637720824a06dbe22eccd6cfa4c9528a8d099acca829bab6d77c3a65b0af18c4",
+  "main.tex": "3434aea59e1dcb4c656556acc8aceeefc3193998ff29c3c5601534c995660456",
+  "methods.tex": "ffc44dd9b7ebcc948aacdfbb8cfc5e0264f078d38de45f654cb20eab3ed84426",
+  "offline-replay-verification.json": "04f7a8801969a82db3ae65e1eadb2fab49fe7aaef0f0f9388395d8f664870739",
+  "pvldb.sty": "088d3936d390612bfaa6a835317c5a7f23be217991fa5b6cca0fdd4f0bd2591d",
+  "references.bib": "14c4bae3d43e2606a3b79cb9baa06d7fc66ad75fc1b4685b68bba50eed8b7bd0",
+  "report.pdf": "f44778d732babe91420fe546e02c5ecd6767c044852c49718aa37b4ddd2aada5",
+  "results-a.tex": "c336fa60c2613d22b4da5db78dc6b1d3e0b4860a87b716bcac48c2cafb04b63e",
+  "results-b.tex": "8d7560cb16c2f5da90daa801d1c8cc9e75ae6434f03ef96f8f87cf662bff28ab",
+  "track-a-bars.tex": "5059a9970df2dfd2f098b4193cb8982d3cc5ad4c56f4543b923f7933ef25cb8b",
+  "track-a-check.tex": "b84f9db3f4fb693ad5f916645c64a03652d26db8e0c1c6a61b7dfc2df485db39",
+  "track-a-outcomes.md": "32ea4c2726efd2ed7076538f18e175480a977b4e43acad26038ecd742d3bdfea",
+  "verification-a.md": "e5bd5d167db29717e795f98913cc44a12cffd02989b5195566f91305f9943d77",
+  "verification-and-revisions.md": "073c67e110cd9f0ecf12afc6a3385d3d6ffa5d77c22834fe581d474d8eda1081",
+  "verify_a.py": "549e85260e3843d8f18de6598b15c6904cb6e955bea5c856b84dcb9a6dc2e8fb",
+  "verify_b.py": "9f9d027ac6fd173dbaebc7834fafb2d5e773e329a45f3c38af16673e4ebbbc57"
+}
