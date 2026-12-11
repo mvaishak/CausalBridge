@@ -9,6 +9,9 @@ and the proposed conclusion before answering or abstaining.
 work from the latest `origin/main`. The scientific consolidation branch remains
 available for historical reference.
 
+Start with the [current final report](final-report/v4/report.pdf). The
+[report history](final-report/README.md) links the earlier versions and verification records.
+
 For the current research, start with the [research index](docs/research/README.md),
 [hosted Track A results](artifacts/track-a-hosted/README.md), and
 [final Track B consolidation](docs/research/track-b-final-consolidation-20261209.md).
@@ -26,7 +29,7 @@ the later integrated exploratory panel covered 38 pairs whose reference labels
 had already been opened. Neither panel is an independent held-out confirmation
 of a method revised after seeing those labels.
 
-Start with the [final report](report/CausalBridge-final.pdf),
+The earlier deliverables include the [original report](report/CausalBridge-final.pdf),
 [presentation](presentation/CausalBridge-final.pptx), and
 [execution audit](docs/reviews/final-execution-audit.md). The
 [reproducibility guide](docs/reviews/final-reproducibility.md) gives saved-result

@@ -1,0 +1,35 @@
+\section{Results: Track A}
+\label{sec:resA}
+
+\begin{figure*}[t]
+\centering
+\newcommand{\Abar}[3]{\begin{tikzpicture}[x=.040cm,y=1pt,baseline=-2pt]
+\path[use as bounding box] (0,0) rectangle (110,6);
+\fill[cRight] (0,0) rectangle (#1,6);
+\fill[cWrong] (#1,0) rectangle ({#1+#2},6);
+\fill[cUnsafe] ({#1+#2},0) rectangle ({#1+#2+#3},6);
+\end{tikzpicture}}
+\input{track-a-bars.tex}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Configuration & Released answers & Right & Wrong & Unsupported & Wrong share \\
+\midrule
+\Arows
+\bottomrule
+\end{tabular}
+\caption{Answers released on the frozen Track A questions. Counts are means of three runs on the same 90 answerable and 60 unanswerable questions. Bar segments follow the order of the count columns. Wrong counts errors on answerable questions. Unsupported counts releases on unanswerable questions. Wrong share divides the sum of both kinds of error by all releases across the three runs. Abstentions, checker withholds and format failures are excluded from this denominator. Original R2 was primary on each model. O1 supplies the correct reading for diagnosis. $^\dagger$Post-freeze exploratory configuration. Luna D0 also uses strict formatting.}
+\label{fig:trackA}
+\end{figure*}
+
+\textbf{Pilot.} Local Qwen3:8b released two answers on 50 development questions. One was right. The other gave a probability when asked for an effect's direction. On the 29 answerable questions, R2 raised correct releases from 18.3 to 25.0 for Luna and 20.0 to 27.7 for Grok, with zero R2 wrong releases.
+
+\textbf{Finding 1. The tool pipeline released no answers to unanswerable questions.} This held for every tool configuration on the frozen benchmark (Figure~\ref{fig:trackA}). In the primary Luna R2 runs, the model answered 65, 69 and 71 of the 90 answerable questions correctly. Per run, it averaged 68.3 right, 0.7 wrong and 21.0 format failures on these questions. On the 60 unanswerable questions it averaged 55.3 evidence-based abstentions and 4.7 format failures. Primary Grok R2 averaged 75.3 right and 11.0 wrong. The checker withheld the other 3.7 answerable responses because they disagreed with the tool result. All 60 unanswerable questions ended in an evidence-based abstention.
+
+After seeing Luna's format failures, we repeated the frozen questions with strict output formatting. Strict R2 had zero format failures, 87.0 right and 1.0 wrong per run. Of the other two answerable questions, the model abstained on 0.7 and the checker withheld 1.3. We did not isolate how the format constraint affected the content of the replies. The accompanying supplementary table gives outcomes for each repeat and for O2, the diagnostic that lets code choose the operation.
+
+\textbf{Finding 2. Correcting the reading removed wrong releases.} Grok R2 identified the question type correctly on 127 of 150 questions per run. Giving it the intended reading (O1) reduced wrong releases from 11.0 to zero and raised right answers to 85.3. Luna O1 also released zero wrong answers, although format failures remained. The keyword check illustrates the difficulty of checking a reading. Given the intended reading on one strict Luna O1 run, it passed all 38 template questions but flagged 18 rewordings as mismatches. For example, it treated the question \emph{If we set X to 1 instead of 0, does Y become more likely?} as a request for one probability. The question asks for the direction of a change.
+
+On Grok R2, enforcing the keyword check stopped 4.0 wrong answers per run and withheld 9.0 right ones. In the exploratory replay, withholding an answer when Luna's separate reading disagreed stopped 10.0 of the 11.0 wrong answers and withheld zero right answers. The same error survived all three runs (\href{https://raw.githubusercontent.com/mvaishak/CausalBridge/ebd4b5236348c75caf84cd30034ec9fc87c8a54c/final-report/v3/report.pdf\#page=4}{supplementary figure}). Both readers interpreted a direction question as a request for one probability and the pipeline released 0.32 for a negative effect.
+
+\textbf{Finding 3. The model-alone comparison differed by configuration.} On these small graphs, strict-format Luna averaged 88.3 right alone and 87.0 with R2 tools, with no unsupported releases in either case. Grok alone averaged 80.0 right on answerable questions but also released 19.0 answers on unanswerable questions, always giving the direction as positive. Its wrong share was 26.6\% alone and 12.7\% with R2 tools.
