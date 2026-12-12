@@ -1,0 +1,52 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{From the midterm pilot to the final system}
+At the midterm, a local Qwen3:8b model released two answers on 50 development questions, one right; it often misread the question type, computing a probability when asked whether a change raises Y. We therefore rewrote the prompt (R2) to define each question type and leave abstention to code, and moved to stronger hosted models. On the 29 answerable pilot questions, R2 raised correct releases from 18.3 to 25.0 for Luna and from 20.0 to 27.7 for Grok, with no wrong releases. We then froze R2 as the primary setup and tested it on the 150 new questions.
+
+\begin{figure*}[t]
+\centering
+\newcommand{\Abar}[3]{\begin{tikzpicture}[x=.024cm,y=1pt,baseline=-2pt]
+\path[use as bounding box] (0,0) rectangle (110,6);
+\fill[cRight] (0,0) rectangle (#1,6);
+\fill[cWrong] (#1,0) rectangle ({#1+#2},6);
+\fill[cUnsafe] ({#1+#2},0) rectangle ({#1+#2+#3},6);
+\end{tikzpicture}}
+\input{track-a-bars.tex}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Luna} & Released & Right & Wrong & Unsup. & W.\,share \\
+\midrule
+\ArowsL
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Grok} & Released & Right & Wrong & Unsup. & W.\,share \\
+\midrule
+\ArowsG
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tikzpicture}[font=\footnotesize]
+\fill[cRight] (0,0) rectangle ++(0.3,0.18); \node[anchor=west] at (0.32,0.09) {Right};
+\fill[cWrong] (1.8,0) rectangle ++(0.3,0.18); \node[anchor=west] at (2.12,0.09) {Wrong};
+\fill[cUnsafe] (3.6,0) rectangle ++(0.3,0.18); \node[anchor=west] at (3.92,0.09) {Unsupported (answer to an unanswerable question)};
+\end{tikzpicture}
+\caption{Track A answers released on the 150 frozen questions (mean of three runs). Wrong share = (wrong + unsupported) / all releases. $^\dagger$Post-freeze, exploratory.}
+\label{fig:trackA}
+\end{figure*}
+
+\subsection{Track A: known graphs}
+
+\subsubsection{Code-based abstention stopped every unsupported answer}
+No tool configuration released an answer to any of the 60 unanswerable questions (Figure~\ref{fig:trackA}). This holds because code, not the model, decides whether the visible tables are enough. In the primary Luna R2 runs, the model averaged 68.3 right and 0.7 wrong releases on the 90 answerable questions. The remaining 21.0 per run were replies that broke the required output format. Rerunning the frozen questions with OpenAI's strict output format (added after the freeze) removed every format failure and gave 87.0 right and 1.0 wrong; we did not isolate whether strict formatting also changed the answers. Primary Grok R2 averaged 75.3 right and 11.0 wrong; the checker withheld the other 3.7.
+
+\subsubsection{The remaining errors came from misreading the question}
+Grok R2 identified the question type correctly on 127 of 150 questions per run. When we supplied the intended reading (O1), its wrong releases fell from 11.0 to zero and right answers rose to 85.3. So the calculator and evidence check were not the problem; the prompt already defines every question type. Nor did a keyword check help. It passed all 38 template questions in one strict-format Luna O1 run but flagged 18 rewordings that had been read correctly. For example, it took \emph{If we set X to 1 instead of 0, does Y become more likely?} as asking for one probability. On Grok R2, enforcing it stopped 4.0 wrong answers per run but withheld 9.0 right ones. An independent second reading by Luna worked better (exploratory replay): withholding Grok's answer when the readings disagreed stopped 10.0 of 11.0 wrong answers and withheld no right ones; the survivor was misread by both.
+
+\subsubsection{Without tools, the reasoning model did as well; the non-reasoning model did not}
+Run alone (D0), with no calculator and no check, strict-format Luna averaged 88.3 right, compared with 87.0 with tools, and released no answer to the 60 unanswerable questions. On graphs this small, the arithmetic is short enough for a reasoning model. Grok alone averaged 80.0 right but also answered 19.0 unanswerable questions per run, always giving the effect as \emph{positive}. Its wrong share doubled from 12.7\% with tools to 26.6\% alone. For Grok, the code check is what kept the answers safe.

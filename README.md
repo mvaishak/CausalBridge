@@ -9,7 +9,7 @@ and the proposed conclusion before answering or abstaining.
 work from the latest `origin/main`. The scientific consolidation branch remains
 available for historical reference.
 
-Start with the [current final report](final-report/v4/report.pdf). The
+Start with the [current final report](final-report/v5/report.pdf). The
 [report history](final-report/README.md) links the earlier versions and verification records.
 
 For the current research, start with the [research index](docs/research/README.md),

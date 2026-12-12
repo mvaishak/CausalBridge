@@ -1,0 +1,42 @@
+\section{Introduction}
+
+People increasingly ask language models (LLMs) cause-and-effect questions, such as whether a drug improves recovery or whether raising a price lowers sales. A confident wrong answer to such a question can lead to a bad decision. Answering well needs two things: the causal structure, which says what can affect what, and numbers, which say by how much. Sometimes the available evidence is not enough, and the honest answer is \emph{I can't tell}.
+
+Consider a model that sees the graph $\textit{Smoking}\rightarrow\textit{Tar}\rightarrow\textit{Cancer}$ and is asked how much the chance of Cancer changes if Smoking moves from 0 to 1. The arrows tell us that Smoking can affect Cancer through Tar. To find the size of the effect, we need the full probability tables. In our example, with the full tables, the chance of Cancer falls by about 13.3 percentage points. Now hide the Cancer table. Figure~\ref{fig:worlds} shows two causal models, $M_1$ and $M_2$, that agree on everything the model can see: the graph, the Smoking table and the Tar table. They differ only in the hidden Cancer table. In $M_1$, Tar raises the chance of Cancer, so smoking lowers it by 0.133. In $M_2$, Tar lowers the chance of Cancer, so smoking raises it by 0.133. Because the visible evidence cannot tell these models apart, the effect is not \emph{identifiable}~\cite{pearl2009causality}, and the only correct response is to abstain.
+
+A model can follow every arrow and still answer such a question. Even when the tables are complete, it can ask for the wrong quantity, for example a single probability when the question asks whether the chance goes up or down. Real problems add a further difficulty: often the graph itself is unknown, and the model must judge from data which variable causes which.
+
+We built \textbf{CausalBridge} to test one claim: \emph{giving an LLM a causal calculator and code-based evidence checks makes its cause-and-effect answers more trustworthy}. We count right answers, wrong answers and abstentions separately, and record when an attempt fails or a checker withholds an answer. An abstention is correct when information is missing and a lost answer when it is not. We test the claim in two settings. In Track A the graph is given and every answer is known. In Track B the model must find the direction of an arrow on synthetic and real data.
+
+Several of our results are negative, and we explain why each occurred.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  vnode/.style={draw, circle, minimum size=5.5mm, inner sep=0pt, fill=white, font=\scriptsize},
+  card/.style={draw=#1!60!black, rounded corners=2pt, fill=#1!7, inner sep=3pt, align=left, text width=3.3cm},
+  arr/.style={-{Stealth[length=1.5mm]}, semithick, gray!70!black}]
+\node[draw=blue!50!black, fill=blue!4, rounded corners=2pt, minimum width=7.9cm, minimum height=1.25cm] (vis) at (3.95,0.05) {};
+\node[font=\footnotesize\bfseries, anchor=north west] at (vis.north west) {Visible to the model};
+\node[vnode] (S) at (0.45,-0.12) {S}; \node[vnode] (T) at (1.4,-0.12) {T}; \node[vnode, dashed] (C) at (2.35,-0.12) {C};
+\draw[-{Stealth[length=1.4mm]}, semithick] (S) -- (T); \draw[-{Stealth[length=1.4mm]}, semithick] (T) -- (C);
+\node[anchor=west, align=left, font=\scriptsize] at (3.0,0.02) {$P(S{=}1)=0.24$\quad $P(T{=}1\mid S{=}0)=0.60$\\ $P(T{=}1\mid S{=}1)=0.13$\quad \emph{Cancer table hidden}};
+\node[card=red, anchor=north west] (m1) at (0.2,-0.95) {\textbf{Model $M_1$}\\ $P(C{=}1\mid T{=}0)=0.40$\\ $P(C{=}1\mid T{=}1)=0.68$\\[1pt] Effect of Smoking: \textbf{$-$0.133}};
+\node[card=teal, anchor=north east] (m2) at (7.7,-0.95) {\textbf{Model $M_2$}\\ $P(C{=}1\mid T{=}0)=0.60$\\ $P(C{=}1\mid T{=}1)=0.32$\\[1pt] Effect of Smoking: \textbf{+0.133}};
+\draw[arr] ([xshift=-1.2cm]vis.south) -- (m1.north);
+\draw[arr] ([xshift=1.2cm]vis.south) -- (m2.north);
+\end{tikzpicture}
+\caption{Two causal models that agree on all visible evidence but give opposite answers (values rounded).}
+\label{fig:worlds}
+\end{figure}
+
+\section{Background and Related Work}
+
+\subsection{Interventions and identifiability}
+A causal graph draws an arrow from each cause to its effect. \emph{Setting} a variable, an intervention written $do(X{=}x)$, differs from merely \emph{observing} it~\cite{pearl2009causality}. People who carry lighters get more lung cancer, because smokers carry lighters, but handing someone a lighter does not cause cancer. A causal quantity is identifiable when every model that matches the available evidence gives the same value~\cite{pearl2009causality}. Figure~\ref{fig:worlds} is such a counterexample; we store one for every unanswerable question.
+
+\subsection{Finding the direction of an arrow}
+With only two measured variables and no graph, one standard method is the additive noise model (ANM)~\cite{hoyer2009anm,peters2014anm}. ANM fits a curve that predicts Y from X and checks whether the leftover error looks unrelated to X. It then tries the reverse and prefers the direction with the cleaner leftover. For altitude and temperature, temperature is predicted well from altitude with clean leftovers, but not the reverse. ANM is reliable only when its assumptions hold, including noise that is independent of the cause, no hidden common cause and no feedback. Benchmarks with reference directions include the T\"ubingen cause--effect pairs~\cite{tuebingen,mooij2016pairs}, protein-signalling data from Sachs et al.~\cite{sachs2005} and the physical Causal Chambers~\cite{gamella2025chambers}.
+
+\subsection{LLMs and causal reasoning}
+LLMs answer many causal questions well when the variables have familiar names, largely by drawing on background knowledge~\cite{kiciman2023causal}. They perform worse when they must apply formal causal rules, as in CLadder~\cite{jin2023cladder}, or infer causation from correlation alone~\cite{jin2024corr2cause}. Tool use can fix arithmetic and lookup errors~\cite{schick2023toolformer}. These studies measure what models get right; we ask whether causal tools and checks prevent wrong answers, including answers to questions that cannot be settled, without discarding right ones.

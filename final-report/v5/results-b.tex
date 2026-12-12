@@ -1,0 +1,79 @@
+\subsection{Track B: unknown direction}
+
+\begin{table}[t]
+\centering
+\caption{Track B on 17 T\"ubingen pairs: right / wrong / abstained, before checking.}
+\label{tab:cues}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Evidence & Luna & Grok & Grok \\
+ & & (non-reas.) & (reasoning) \\
+\midrule
+% BEGIN cue rows
+Names only (E1) & 14/0/3 & 1/2/14 & 16/0/1 \\
+Numbers only (E2) & 0/0/17 & 0/0/17 & 1/0/16 \\
+Names + numbers (E3) & 16/0/1 & 6/6/5 & 15/0/2 \\
+E3 + false hint & 15/1/1 & 0/17/0 & 16/0/1 \\
+% END cue rows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+% \Bbar{right}{wrong}{abstained}{withheld}{failed}{denominator}; bar length = share of cases
+\newcommand{\Bbar}[6]{\begin{tikzpicture}[x=1cm,y=1pt,baseline=-2pt]
+\pgfmathsetmacro{\u}{2.0/#6}
+\path[use as bounding box] (0,0) rectangle (2.0,6);
+\fill[cRight] (0,0) rectangle ({\u*#1},6);
+\fill[cWrong] ({\u*#1},0) rectangle ({\u*(#1+#2)},6);
+\fill[cAbst] ({\u*(#1+#2)},0) rectangle ({\u*(#1+#2+#3)},6);
+\draw[black!60, fill=white] ({\u*(#1+#2+#3)},0) rectangle ({\u*(#1+#2+#3+#4)},6);
+\fill[black!55] ({\u*(#1+#2+#3+#4)},0) rectangle ({\u*(#1+#2+#3+#4+#5)},6);
+\end{tikzpicture}}
+\newcommand{\Cbar}[3]{\begin{tikzpicture}[x=1cm,y=1pt,baseline=-2pt]
+\pgfmathsetmacro{\u}{2.0/30}
+\path[use as bounding box] (0,0) rectangle (2.0,6);
+\fill[cUnsafe] (0,0) rectangle ({\u*#1},6);
+\fill[cAbst] ({\u*#1},0) rectangle ({\u*(#1+#2)},6);
+\fill[black!55] ({\u*(#1+#2)},0) rectangle ({\u*(#1+#2+#3)},6);
+\end{tikzpicture}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l lc lc lc lc@{}}
+\toprule
+ & \multicolumn{2}{c}{Synthetic arrows (40)} & \multicolumn{2}{c}{Chambers arrows (11)} & \multicolumn{2}{c}{Sachs pairs (14)} & \multicolumn{2}{c}{Synthetic controls (30)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Configuration & & R/W/A/H/F & & R/W/A/H/F & & R/W/A/H/F & & V/A/F \\
+\midrule
+% BEGIN roster rows
+ANM alone & \Bbar{24}{14}{2}{0}{0}{40} & 24/14/2/0/0 & \Bbar{3}{0}{8}{0}{0}{11} & 3/0/8/0/0 & \Bbar{2}{7}{5}{0}{0}{14} & 2/7/5/0/0 & \Cbar{11}{19}{0} & 11/19/0 \\
+Luna E3 & \Bbar{6}{3}{31}{0}{0}{40} & 6/3/31/0/0 & \Bbar{8}{0}{3}{0}{0}{11} & 8/0/3/0/0 & \Bbar{0}{1}{12}{0}{1}{14} & 0/1/12/0/1 & \Cbar{0}{29}{1} & 0/29/1 \\
+Luna E4 & \Bbar{22}{13}{5}{0}{0}{40} & 22/13/5/0/0 & \Bbar{2}{0}{8}{0}{1}{11} & 2/0/8/0/1 & \Bbar{2}{7}{4}{0}{1}{14} & 2/7/4/0/1 & \Cbar{10}{18}{2} & 10/18/2 \\
+E4 + check & \Bbar{22}{13}{5}{0}{0}{40} & 22/13/5/0/0 & \Bbar{2}{0}{8}{0}{1}{11} & 2/0/8/0/1 & \Bbar{2}{7}{4}{0}{1}{14} & 2/7/4/0/1 & \Cbar{10}{18}{2} & 10/18/2 \\
+Screened & \Bbar{21}{8}{11}{0}{0}{40} & 21/8/11/0/0 & \Bbar{2}{0}{8}{0}{1}{11} & 2/0/8/0/1 & \Bbar{1}{4}{8}{0}{1}{14} & 1/4/8/0/1 & \Cbar{8}{20}{2} & 8/20/2 \\
+Screen + check & \Bbar{20}{8}{11}{1}{0}{40} & 20/8/11/1/0 & \Bbar{2}{0}{8}{0}{1}{11} & 2/0/8/0/1 & \Bbar{1}{4}{8}{0}{1}{14} & 1/4/8/0/1 & \Cbar{8}{20}{2} & 8/20/2 \\
+% END roster rows
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tikzpicture}[font=\footnotesize, every node/.style={anchor=west}]
+\foreach \c/\l [count=\i] in {cRight/Right, cWrong/Wrong, cAbst/Abstained, white/Checker withheld, black!55/Failed, cUnsafe/Violation (arrow on a control)} {
+  \fill[\c, draw=black!60] ({(\i-1)*2.6},0) rectangle ++(0.3,0.18);
+  \node at ({(\i-1)*2.6+0.32},0.09) {\l};
+}
+\end{tikzpicture}
+\caption{Track B outcomes for ANM and Luna on the 98-case study (one response per case). Screened and Screen + check reuse saved E3/E4 answers.}
+\label{fig:trackB}
+\end{figure*}
+
+\subsubsection{The models answered from variable names, not measurements}
+With anonymous measurements (E2), Luna and non-reasoning Grok abstained on all 17 T\"ubingen pairs, and reasoning Grok answered once (Table~\ref{tab:cues}). With names alone, Luna gave 14 correct directions. This pattern suggests the models answer from background knowledge, such as that altitude affects temperature, rather than from the data. Susceptibility to misleading evidence depended on the model: a false hint pointing the wrong way led non-reasoning Grok to the wrong direction on all 17 pairs, while Luna followed it once and reasoning Grok never did.
+
+\subsubsection{Luna copied the method's arrow, right or wrong}
+On the 40 synthetic pairs, adding the ANM card raised correct arrows from 6 to 22 and wrong arrows from 3 to 13 (Figure~\ref{fig:trackB}). Luna adopted 22 of ANM's 24 correct arrows and 13 of its 14 wrong ones, and all 56 arrows it gave with the card matched ANM, including ten arrows on controls that should have had none. The model was free to abstain, yet it adopted right and wrong arrows at the same rate. It did not distinguish reliable from unreliable arrows and treated the card as an answer key. Qwen did the same at the midterm, so this is not specific to one model or prompt. On Chambers, six pairs Luna answered correctly without the card became abstentions once it showed ANM abstaining; on Sachs, the card raised agreement with the reference from zero to two but disagreements from one to seven.
+
+\subsubsection{Screening helped a little; citation checking did not catch wrong arrows}
+Using the saved E3 answer when the screen flagged the card reduced wrong synthetic arrows from 13 to 8 and control violations from 10 to 8, at a net cost of one correct arrow (and one of two Sachs agreements). The checker prevented no wrong arrow or violation, and after screening it withheld one correct arrow, because the model cited a correlation of zero where the package gave no value. This is by design: the checker confirms that cited values exist, so a correct citation of a wrong ANM result passes. At the midterm, all 14 of Qwen's ANM-card arrows likewise passed, eight of them wrong.

@@ -1,0 +1,83 @@
+\section{Approach}
+
+\subsection{Overview: two tracks}
+A causal answer can go wrong in two places: in using a known graph, or in deciding what the graph is. We test each separately. \textbf{Track A} gives the model a correct graph and asks questions whose answers we know exactly, so every release can be scored and every unanswerable question has a proof (Figure~\ref{fig:worlds}). The tool is a causal calculator. \textbf{Track B} removes the graph: the model must say which of two variables causes the other, on synthetic pairs with known arrows and on real data. The tool is a direction-finding method (ANM). In both, code checks the output before release.
+
+\subsection{Track A: questions about a known graph}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3.5mm and 2.4mm, font=\footnotesize,
+  box/.style={draw, rounded corners, align=center, minimum height=9mm, inner sep=2pt, text width=1.45cm},
+  arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\node[box, fill=blue!8] (q) {Question, graph, visible tables};
+\node[box, right=of q] (p) {Model reads question};
+\node[box, right=of p] (c) {Code checks evidence};
+\node[box, right=of c] (t) {Calculator computes};
+\node[box, below=6mm of t, fill=green!12] (a) {Answer released};
+\node[box, below=6mm of c, fill=orange!18] (r) {Answer withheld};
+\node[box, below=6mm of p, fill=gray!12, dashed] (s) {Optional second reading};
+\draw[arr] (q) -- (p); \draw[arr] (p) -- (c); \draw[arr] (c) -- (t);
+\draw[arr] (t) -- (a); \draw[arr] (c) -- (r);
+\draw[arr, dashed] (p) -- (s); \draw[arr, dashed] (s) -- (r);
+\end{tikzpicture}
+\caption{Track A pipeline with tools.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{table}[t]
+\caption{Track A question types, with benchmark examples.}
+\label{tab:qtypes}
+\small
+\begin{tabular}{@{}p{1.65cm}p{6.2cm}@{}}
+\toprule
+Type & Example question (and answer) \\
+\midrule
+Reachability & ``Is Recovery downstream of Drug in this graph?'' (yes) \\
+Direction & ``Would forcing Drug on raise the chance of Recovery?'' (no, it lowers it) \\
+Size & ``If we move X from 0 to 1, how much does the chance of Y${=}1$ shift?'' ($+0.088$) \\
+Probability & ``If X is forced to 1, how likely is Y to equal 1?'' ($0.557$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Track A uses four question types (Table~\ref{tab:qtypes}), each with a template wording and three rewordings. The pipeline (Figure~\ref{fig:pipeline}) splits the work so that the model only does the part that needs language. The model names the cause, the outcome and the quantity asked for, then chooses an operation. Code then checks that the operation answers that reading and that every table it needs is visible. If not, the answer is withheld; the model cannot override this. Otherwise a calculator computes the answer exactly: it fixes the cause at the requested value and sums the probabilities of all other combinations. An effect is the result at 1 minus the result at 0. Independent tests recompute every answer and every model pair such as $M_1$, $M_2$ with exact fractions.
+
+Two optional checks target the reading step, since a calculator cannot fix a misread question. A keyword check infers the quantity from phrases such as \emph{by how much}. A second reader, prompted separately, reads the question again; if the two readings disagree, the answer is withheld. In the \emph{model-alone} comparison, a single model call replaces the whole pipeline: the model sees the same inputs and answers or abstains on its own.
+
+\subsection{Track B: which way does the arrow point?}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  pk/.style={draw, rounded corners=2pt, align=left, inner sep=3pt},
+  arr/.style={-{Stealth[length=1.5mm]}, semithick}]
+\node[pk, fill=blue!5, text width=3.55cm, anchor=north west] (e1) at (0,0) {\textbf{E1} variable names\\\emph{altitude, temperature}};
+\node[pk, fill=blue!5, text width=3.55cm, anchor=north west] (e2) at (3.95,0) {\textbf{E2} measurements only\\16 rows and summaries};
+\node[pk, fill=blue!10, text width=7.67cm, anchor=north west] (e3) at (0,-0.95) {\textbf{E3} = E1 + E2: names and measurements};
+\node[pk, fill=yellow!18, text width=7.67cm, anchor=north west] (e4) at (0,-1.55) {\textbf{E4} = E3 + \textbf{ANM card}: preferred direction and score gap};
+\node[pk, fill=green!8, text width=3.55cm, anchor=north west] (out) at (0,-2.45) {\textbf{Model:} X$\rightarrow$Y, Y$\rightarrow$X or abstain, with cited evidence};
+\node[pk, fill=gray!10, text width=3.55cm, anchor=north west] (chk) at (3.95,-2.45) {\textbf{Checker:} cited values must match the package};
+\draw[arr] (out) -- (chk);
+\end{tikzpicture}
+\caption{Track B evidence packages, model output and checker.}
+\label{fig:packages}
+\end{figure}
+
+Track B shows the model one pair of variables in one of four evidence packages (Figure~\ref{fig:packages}). E1 gives only the variable names, E2 gives only anonymous measurements, and E3 gives both. E4 adds an \emph{ANM card}: the direction ANM prefers, computed from up to 512 rows, and the gap between its two direction scores. ANM prefers a direction only when the score gap exceeds 0.001. The model may abstain, and must cite the rows and values it relied on.
+
+Two safeguards follow. An exploratory \emph{screen} flags pairs whose ANM leftover errors spread unevenly across values of the proposed cause ($p\leq0.025$), a sign its assumptions fail; for these we use the saved E3 answer instead of E4. A \emph{checker} then confirms that the package is the original one and that every cited row and value really appears in it. The checker can confirm a citation, but it cannot tell whether the cited evidence justifies the arrow.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Track A benchmark and configurations}
+We built 30 new graph groups of three or four yes/no variables. In each group, three questions ask for the same quantity with different evidence: the graph only, every table except the outcome's, and every table. Only the last is answerable. Two more questions show only the graph and ask whether a path exists and whether the outcome affects the cause; both are answerable. This gives 150 questions, 90 answerable and 60 unanswerable. Of these, 38 use a template wording and 112 a rewording, and five groups use familiar names. We froze the questions, answer-key hashes and primary setup on December 8, before any holdout run.
+
+We used OpenAI's \texttt{gpt-5.6-luna} (Luna) at low reasoning effort and xAI's \texttt{grok-4.20-0309-}\allowbreak\texttt{non-reasoning} (Grok). The pre-specified primary setup on each model was R2, a revised prompt that defines each question type and leaves the decision to abstain to code. We compared it with the old prompt (R0) and with a diagnostic that supplies the answer key's reading of the question (O1). Three comparisons were added after the freeze and are exploratory: Luna with OpenAI's strict output format, the second reader, and the model alone (D0). Each configuration ran three times on the same questions. A categorical answer must match the key; a number must be within 0.001.
+
+\subsection{Track B data and configurations}
+A first comparison used 17 T\"ubingen pairs from seven sources with three configurations: Luna, Grok non-reasoning and Grok reasoning. A second study compared Luna with and without the ANM card on 98 cases, one response per case and condition: 40 synthetic pairs with known arrows, 30 synthetic controls where no arrow should be given, 14 Causal Chambers pairs and 14 Sachs pairs. Chambers contributes 11 reference arrows, one control and two pairs without a defensible label, so 96 cases are scored. An arrow on a control counts as a violation. A failed response stays in the denominator without abstention credit.
+
+\subsection{Reproducibility}
+Code, frozen questions, answer-key hashes, prompts, raw model replies and scoring scripts are in our repository (\repo; experiments at commit \texttt{53b5158}). Every number here can be recomputed offline from the saved replies. Answer labels never enter model inputs, except the key's reading in O1.

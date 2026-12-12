@@ -1,0 +1,85 @@
+% CausalBridge final report -- DSC 261, Fall 2026. Revision V5 (final).
+% Built on the course template (acmart sigconf + pvldb.sty).
+\documentclass[sigconf, nonacm]{acmart}
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\usepackage{pvldb}
+%%% VLDB block end %%%
+
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{https://github.com/mvaishak/CausalBridge}
+
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{positioning,arrows.meta}
+\settopmatter{printacmref=false, printfolios=true}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+% Colours used in every chart: green = right, red = wrong, grey = "I can't tell", orange = unsafe answer.
+\definecolor{cRight}{HTML}{26739A}
+\definecolor{cWrong}{HTML}{A84321}
+\definecolor{cAbst}{HTML}{B8B8B8}
+\definecolor{cUnsafe}{HTML}{E4AC53}
+
+% Natural spacing: acmart's \flushbottom stretched gaps under floats unevenly.
+\raggedbottom
+\setlength{\textfloatsep}{12pt plus 1pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 1pt minus 2pt}
+\newcommand{\repo}{\url{https://github.com/mvaishak/CausalBridge}}
+
+\begin{document}
+\title{CausalBridge: Do Calculators and Checks Make an LLM's Cause-and-Effect Answers More Trustworthy?}
+
+\author{Arunima Anand, Anish Patnaik, Faizah Kureshi, Kris Dcosta, Vaishak Menon}
+\affiliation{%
+  \institution{University of California San Diego}
+  \city{La Jolla}
+  \state{CA}
+  \country{USA}
+}
+
+\begin{abstract}
+Language models are increasingly asked cause-and-effect questions, where a confident wrong answer can mislead a decision. We built CausalBridge to test whether giving a model a causal calculator and code-based evidence checks makes its answers more trustworthy: more right answers, fewer wrong ones, and an honest abstention when the evidence cannot settle the question. We study two settings: questions about a known causal graph, and deciding the direction of an arrow from data. In the setup fixed in advance, the reasoning model (Luna) answered 68.3 of 90 answerable questions correctly with 0.7 wrong; most of the rest broke the output format. Letting code decide when evidence is missing stopped every answer to an unanswerable question, which protected the non-reasoning model (Grok) but added little for Luna, which already abstained on its own. When given a direction-finding method's output, the model copied it whether it was right or wrong, and verifying its citations did not catch these errors. Tools and checks made answers safer, but accurate citations did not make conclusions correct.
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+% \vldbtopmatter
+%%% VLDB block end %%%
+
+\input{intro}
+
+\input{methods}
+\input{results-a}
+\input{results-b}
+
+\section{Discussion and Limitations}
+
+\textbf{Put the decision to abstain in code.} The most reliable safeguard was the simplest: a rule that withholds an answer when needed evidence is missing. It cannot be argued around, and it covered the non-reasoning model's habit of guessing a positive effect.
+\textbf{Reading the question is the weak point.} Once the question was read correctly, the calculator produced no wrong answers; keyword rules did not transfer to new wording, but an independent second reading did.
+\textbf{Tool evidence is adopted, not judged.} The model followed a method's verdict whether right or wrong, even though abstention was allowed.
+\textbf{Checking citations is not checking conclusions.} A citation checker aids auditing but passes a correct citation of a wrong result.
+
+\textbf{Limitations.} Track A graphs are small, so a reasoning model can do the arithmetic itself. The 150 questions share 30 graphs and the rewordings were not independently reviewed. Strict formatting, the second reader and model-alone runs came after the freeze, and providers and prompts differ, so we do not rank models. T\"ubingen labels were seen before the study, some synthetic mechanisms were revised after inspecting ANM, and Track B has one response per case and condition. Sachs and Chambers pairs are not independent, and real-data references can be wrong~\cite{mooij2016pairs}.
+
+\section{Conclusion}
+
+We asked whether a causal calculator and code-based checks make an LLM's cause-and-effect answers more trustworthy. On known graphs, the setup fixed in advance (Luna R2) answered 68.3 of 90 answerable questions correctly with 0.7 wrong (most of the rest were format failures), and no tool setup answered an unanswerable question; Grok alone answered 19 per run. Luna, however, was as accurate and as cautious without the tools, so on small graphs the tools mainly protect the non-reasoning model (this comparison changes prompt, tools and checks together). The errors that remained came from misreading the question, which a second, independent reading largely caught. On unknown graphs, the model treated a direction-finding method's output as the answer, copying both its correct and its wrong arrows. Screening the method's evidence removed some wrong arrows at a small cost, but checking citations removed none. Our results support placing abstention decisions in code and adding independent reading checks. They do not show that more causal evidence, or verified citations, make conclusions correct. Testing on larger graphs and unseen real data, with a check that evidence supports the conclusion, is the next step.
+
+\begin{acks}
+Arunima Anand: benchmark and Track A. Anish Patnaik: numerical engine and ANM. Vaishak Menon: system integration and LLM experimentation. Kris Dcosta and Faizah Kureshi: evaluation and scoring. AI assistants helped with code, analysis and drafting.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
+\endinput
