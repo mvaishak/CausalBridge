@@ -1,5 +1,20 @@
 # Results summary
 
+## Final study, December 2026 (submitted report)
+
+These are the results in the [submitted final report](../../final-report/v5/report.pdf), from the experimental snapshot `53b5158`. Track A means are over three runs per configuration.
+
+| Study | Independent units and repeated observations | Supported result |
+| --- | --- | --- |
+| Track A holdout, prespecified (Luna R2) | 30 new graph groups, 150 questions (90 answerable, 60 unanswerable), frozen Dec 8; 3 runs | 68.3 right and 0.7 wrong of 90 answerable; the other 21.0 broke the output format. No answer to any unanswerable question. Grok R2: 75.3 right, 11.0 wrong, 3.7 withheld. [Source](../../artifacts/track-a-hosted/README.md). |
+| Track A exploratory checks (post-freeze) | Same 150 questions; offline rescoring and replay | Strict-format Luna R2: 87.0 right, 1.0 wrong. Enforcing the keyword check on Grok R2 stopped 4.0 wrong and withheld 9.0 right. A second reading by Luna stopped 10.0 of Grok's 11.0 wrong and withheld 0 right. With the correct reading supplied (O1), both models released 0 wrong. [Source](../../artifacts/track-a-hosted/README.md). |
+| Track A model alone (D0, post-freeze) | Same 150 questions; 3 runs each for strict-format Luna and Grok | Luna alone: 88.3 right, 0.7 wrong, 0 unanswerable answered. Grok alone: 80.0 right, 10.0 wrong, 19.0 unanswerable answered (always "positive"); wrong share 26.6% vs 12.7% with tools. The comparison changes prompt, tools and checks together. [Source](../../artifacts/track-a-hosted/README.md). |
+| Track B final (Luna, with and without ANM card) | 98 cases, one response per case and condition: 40 synthetic arrows, 30 synthetic controls, 14 Chambers, 14 Sachs (96 scored) | Synthetic: the ANM card raised right arrows 6→22 and wrong 3→13; all 56 arrows with the card matched ANM, including 10 control violations. Screening (exploratory) gave 21 right, 8 wrong, 8 violations. The citation checker stopped no wrong arrow. [Source](track-b-final-consolidation-20261209.md); [replay](track-b-reproducibility-index-20261209.md). |
+
+## Earlier studies
+
+The rows below are the midterm pilot and the exploratory follow-ups that preceded the final study.
+
 | Study | Independent units and repeated observations | Supported result |
 | --- | --- | --- |
 | Track A | 10 graph groups, 50 questions, 102 model stages | 1 correct and 1 wrong release; 21 correct unanswerable abstentions; 24 missed answerable cases without execution error and 3 planning errors. Coverage 2/50. [Source](../reviews/final-track-a-evaluation.md). |

@@ -9,8 +9,8 @@ and the proposed conclusion before answering or abstaining.
 work from the latest `origin/main`. The scientific consolidation branch remains
 available for historical reference.
 
-Start with the [current final report](final-report/v5/report.pdf). The
-[report history](final-report/README.md) links the earlier versions and verification records.
+Start with the [submitted final report](final-report/v5/report.pdf). The
+[report index](final-report/README.md) explains how to build it and where the earlier drafts are.
 
 For the current research, start with the [research index](docs/research/README.md),
 [hosted Track A results](artifacts/track-a-hosted/README.md), and

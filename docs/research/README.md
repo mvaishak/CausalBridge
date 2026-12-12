@@ -1,8 +1,8 @@
 # CausalBridge research index
 
 December 10, 2026: `main` is the authoritative branch. It contains the scientific
-consolidation through PR #29, including the [hosted Track A results](../../artifacts/track-a-hosted/README.md)
-and the Track B publication below. Start new development from `origin/main`;
+consolidation through PR #30 (the Track A model-alone runs), including the [hosted Track A results](../../artifacts/track-a-hosted/README.md)
+and the Track B publication below. The [submitted final report](../../final-report/v5/report.pdf) and the top of the [results summary](results-summary.md) give the final numbers. Start new development from `origin/main`;
 branch names and commit hashes in dated records retain their historical meaning.
 
 Publication follow-up: the [completed Track B publication](../../artifacts/track-b-publication-20261209-01/README.md) provides one offline replay command and a separate archive with explicit omission hashes. See the [publication verification](../reviews/track-b-publication-verification-20261209.md) for resolution of the earlier packaging and source-state issues. Historical reports and readiness records remain unchanged.
