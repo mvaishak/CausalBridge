@@ -1,32 +1,10 @@
 {
-  "independent_builds": [
-    "v1",
-    "v2",
-    "v3",
-    "v4",
-    "v5"
-  ],
-  "v3_pages": 5,
-  "all_v3_pages_visually_inspected": true,
-  "v1_v2_original_pdfs_byte_preserved": true,
-  "numerical_table_blocks_unchanged": true,
-  "supplement_links_embedded": true,
-  "unchanged_manuscript_files_verified": true,
-  "new_experiments": 0,
-  "v4": {
-    "body_pages_including_acknowledgments": 4,
-    "references_only_pages": 1,
-    "track_a_saved_holdout_repeats_reconciled": 42,
-    "track_a_holdout_tests_passed": 12,
-    "track_b_saved_displays_reproduced": true,
-    "v1_v3_original_pdfs_preserved": true,
-    "new_model_calls": 0
-  },
   "v5": {
     "body_pages_including_acknowledgments": 4,
     "references_only_pages": 1,
     "numbers_changed_from_v4": false,
     "track_a_bars_identical_to_v4": true,
     "new_model_calls": 0
-  }
+  },
+  "new_experiments": 0
 }

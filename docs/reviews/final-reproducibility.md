@@ -1,5 +1,7 @@
 # Final reproducibility guide
 
+> **Scope:** this guide covers the midterm-phase pilot (the 50-question Track A pilot and the original 17-pair Track B pilot). To reproduce the results in the [submitted final report](../../final-report/v5/report.pdf), use the [hosted Track A results](../../artifacts/track-a-hosted/README.md) (rebuild the holdout answer key and rescore with `scripts/score_track_a.py`) and the [Track B reproducibility index](../research/track-b-reproducibility-index-20261209.md) (offline replay).
+
 ## Environment and sources
 
 Use Python 3.12, `uv`, and the repository at or after commit `7c7198d`. From the repository root run `uv sync --frozen --dev --extra anm` and `bash scripts/check.sh`. The latter runs lint, format, the full test suite, scripted Track A demos, the synthetic ANM handshake, and both package builds. Scripted output is a software check, not live inference.
